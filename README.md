@@ -5,7 +5,7 @@
 SpinViz fills your screen with classic [MilkDrop](https://en.wikipedia.org/wiki/MilkDrop)-style visuals that dance to whatever's playing on your [Music Assistant](https://music-assistant.io/) system. Thousands of hand-curated presets, hi-res synchronized audio, and a 10-foot interface built for the couch.
 
 [![App Store](https://img.shields.io/badge/App_Store-Submitted_for_Review-000000?style=for-the-badge&logo=apple)](#platforms)
-[![Google Play](https://img.shields.io/badge/Google_Play-Join_the_Test-414141?style=for-the-badge&logo=google-play)](https://play.google.com/apps/testing/co.ecohash.spinviz)
+[![Google Play](https://img.shields.io/badge/Google_Play-Invite--Only_Testing-414141?style=for-the-badge&logo=google-play)](#platforms)
 [![License](https://img.shields.io/badge/License-Apache_2.0-blue?style=for-the-badge)](LICENSE)
 [![Buy Me a Coffee](https://img.shields.io/badge/Buy%20Me%20a%20Coffee-ffdd00?style=for-the-badge&logo=buymeacoffee&logoColor=black)](https://www.buymeacoffee.com/ecohash_co)
 
@@ -92,7 +92,7 @@ So we built SpinViz: point it at your Music Assistant server, and every TV becom
 | Platform | Status |
 |----------|--------|
 | **Apple TV** (tvOS 17+) | ✅ v1.0 (build 70) submitted to App Review — awaiting Apple's review; source in [`apple-tv/SpinVizTV/`](apple-tv/SpinVizTV/) |
-| **Android TV** (Android 9+, Sony BRAVIA / NVIDIA Shield / Google TV) | ✅ Working — in daily use · [join the closed test](https://play.google.com/apps/testing/co.ecohash.spinviz) · source in [`android-tv/`](android-tv/) |
+| **Android TV** (Android 9+, Sony BRAVIA / NVIDIA Shield / Google TV) | ✅ Working — in daily use · Google Play: internal testing (invite only), public release coming soon · source in [`android-tv/`](android-tv/) |
 | **Meta Quest** (VR) | 🧪 Experimental prototype (not in this repository) |
 
 ---
@@ -298,8 +298,8 @@ AI agents: [AGENT-SETUP.md](AGENT-SETUP.md) (raw: [raw.githubusercontent.com/eco
 ## Status
 
 SpinViz v1.0 (build 70) for Apple TV has been submitted to the App Store for review;
-the Android TV build is in Google Play review now — [join the closed test](https://play.google.com/apps/testing/co.ecohash.spinviz)
-in the meantime. The source for both is here. Store badges above will link to the
+the Android TV build is in invite-only internal testing on Google Play, with public
+release coming soon. The source for both is here. Store badges above will link to the
 listings when they go live.
 
 [Privacy Policy](PRIVACY.md) — SpinViz collects no data. · [License](LICENSE) — Apache-2.0. · [Third-party notices](THIRD-PARTY-NOTICES.md). · [Contributing](CONTRIBUTING.md).

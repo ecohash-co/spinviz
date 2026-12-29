@@ -21,7 +21,7 @@ app:
       package_id: co.ecohash.spinviz
       min_android: "9 (API 28)"
       device_type: Android TV / Google TV (TV-only; remote required)
-      store_url: TBD        # Google Play listing coming soon
+      store_url: TBD        # Google Play: internal testing (invite only); public release pending
     apple_tv:
       bundle_id: co.ecohash.spinviz.SpinVizTV
       min_tvos: "17.0"

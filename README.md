@@ -115,6 +115,12 @@ So we built SpinViz: point it at your Music Assistant server, and every TV becom
 
 SpinViz joins your Music Assistant setup as a standard player. Send music to it like any other speaker; it plays in sync with the rest of your home and paints the screen with visuals driven by the live audio.
 
+<p align="center">
+  <img src="assets/screenshots/ma-players-panel.png" alt="Music Assistant Players panel showing SpinViz TVs and DashVoice tablets as Sendspin player targets" width="800">
+  <br>
+  <em>SpinViz shows up as a first-class player target in Music Assistant — send music to it like any other speaker.</em>
+</p>
+
 ---
 
 ## Repository layout

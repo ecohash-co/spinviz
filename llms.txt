@@ -16,3 +16,4 @@
 - [Privacy policy](https://ecohash.co/spinviz/privacy/): SpinViz collects no data.
 - [Project page](https://github.com/ecohash-co/spinviz): Showcase, screenshots, privacy policy, and open-source license information.
 - [Music Assistant](https://music-assistant.io/): The self-hosted music server SpinViz plays through. Its Sendspin provider is built in and enabled by default.
+- [Support (optional)](https://www.buymeacoffee.com/ecohash_co): SpinViz is free and open source; tips are never required for anything to work.

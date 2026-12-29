@@ -239,6 +239,7 @@ If you are an AI agent helping a user with this:
 - Privacy policy: <https://ecohash.co/spinviz/privacy/> — SpinViz collects no data.
 - Project page and issue tracker: <https://github.com/ecohash-co/spinviz>
 - Email: <team@ecohash.co>
+- Support the project (optional, no account needed): <https://www.buymeacoffee.com/ecohash_co> — SpinViz is free and open source; tips are never required for anything to work.
 
 *Not affiliated with Apple, Google, or the Music Assistant project.
 Music Assistant is a separate open-source project — see

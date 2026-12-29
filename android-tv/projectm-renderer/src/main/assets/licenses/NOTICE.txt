@@ -1,0 +1,13 @@
+SpinViz uses the following open-source libraries:
+
+libprojectM — Milkdrop-esque visualization SDK
+  License: LGPL-2.1-or-later
+  Source:  https://github.com/projectM-visualizer/projectm
+  Copyright (C) 2003-2025 projectM Team
+
+libprojectM is dynamically linked as a shared library (.so).
+The full LGPL-2.1 license text is included in LGPL-2.1.txt.
+
+Preset files are from the "Cream of the Crop" collection:
+  Source:  https://github.com/projectM-visualizer/presets-cream-of-the-crop
+  License: Various (community-contributed Milkdrop presets)

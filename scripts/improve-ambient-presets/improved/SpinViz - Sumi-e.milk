@@ -1,0 +1,175 @@
+MILKDROP_PRESET_VERSION=201
+PSVERSION=2
+PSVERSION_WARP=2
+PSVERSION_COMP=2
+[preset00]
+fRating=5.000000
+fGammaAdj=1.000000
+fDecay=0.960000
+fVideoEchoZoom=1.000000
+fVideoEchoAlpha=0.000000
+nVideoEchoOrientation=0
+nWaveMode=0
+bAdditiveWaves=0
+bWaveDots=0
+bWaveThick=0
+bModWaveAlphaByVolume=0
+bMaximizeWaveColor=0
+bTexWrap=0
+bDarkenCenter=0
+bRedBlueStereo=0
+bBrighten=0
+bDarken=0
+bSolarize=0
+bInvert=0
+fWaveAlpha=0.000000
+fWaveScale=0.000000
+fWaveSmoothing=0.000000
+fWaveParam=0.000000
+fModWaveAlphaStart=0.000000
+fModWaveAlphaEnd=0.000000
+fWarpAnimSpeed=1.000000
+fWarpScale=1.000000
+fZoomExponent=1.000000
+fShader=0.000000
+zoom=1.000000
+rot=0.000000
+cx=0.500000
+cy=0.500000
+dx=0.000000
+dy=0.000000
+warp=0.000000
+sx=1.000000
+sy=1.000000
+wave_r=0.000000
+wave_g=0.000000
+wave_b=0.000000
+wave_x=0.500000
+wave_y=0.500000
+ob_size=0.000000
+ob_r=0.000000
+ob_g=0.000000
+ob_b=0.000000
+ob_a=0.000000
+ib_size=0.000000
+ib_r=0.000000
+ib_g=0.000000
+ib_b=0.000000
+ib_a=0.000000
+nMotionVectorsX=0.000000
+nMotionVectorsY=0.000000
+mv_dx=0.000000
+mv_dy=0.000000
+mv_l=0.000000
+mv_r=0.000000
+mv_g=0.000000
+mv_b=0.000000
+mv_a=0.000000
+per_frame_1=q1 = q1*0.93 + bass*0.07;
+per_frame_2=q2 = q2*0.96 + mid*0.04;
+per_frame_3=q3 = q3*0.98 + treb*0.02;
+per_frame_4=q4 = q4*0.95 + vol*0.05;
+per_frame_5=q5 = frac(q5 + 0.001 + q1*0.005);
+per_frame_6=q6 = q6 + 0.002*(0.5 + q2*0.5);
+per_frame_7=q7 = q7*0.90 + (bass-bass_att)*10.0;
+per_frame_8=q7 = saturate(q7*0.98);
+warp_1=`shader_body
+warp_2=`{
+warp_3=`    float2 p = uv;
+warp_4=`    // Drift phase based on smoothed time (q5)
+warp_5=`    float driftTime = q5;
+warp_6=`    // Subtle noise-based displacement (smearing)
+warp_7=`    float2 n = tex2D(sampler_noise_mq, p * 2.5 + driftTime * 0.2).xy;
+warp_8=`    p += (n - 0.5) * 0.015;
+warp_9=`    // Gentle zoom/rotate drift to create trails
+warp_10=`    float zoom = 1.0 - q1 * 0.02;
+warp_11=`    p = (p - 0.5) * zoom + 0.5;
+warp_12=`    float angle = q6;
+warp_13=`    float c = cos(angle*0.1);
+warp_14=`    float s = sin(angle*0.1);
+warp_15=`    p = float2(dot(p-0.5, float2(c, -s)) + 0.5, dot(p-0.5, float2(s, c)) + 0.5);
+warp_16=`    ret = tex2D(sampler_main, p);
+warp_17=`}
+comp_1=`shader_body
+comp_2=`{
+comp_3=`    // Smoothed audio envelopes
+comp_4=`    float bass_e = q1;
+comp_5=`    float mid_e = q2;
+comp_6=`    float treb_e = q3;
+comp_7=`    float vol_e = q4;
+comp_8=`    float accent = q7;
+comp_9=`    float driftX = q5;
+comp_10=`    float driftY = q6;
+comp_11=`    // Rice paper background with slow fiber shift
+comp_12=`    float t = driftX * 0.1;
+comp_13=`    float2 fiberUV = uv * 80.0 + float2(t, t*0.5);
+comp_14=`    float paperNoise = tex2D(sampler_noise_mq, fiberUV).x;
+comp_15=`    float3 paper = float3(0.93, 0.90, 0.83);
+comp_16=`    paper += (paperNoise - 0.5) * 0.02;
+comp_17=`    float3 color = paper;
+comp_18=`    // Ink Wash Domain Warp (Ambient Clouds)
+comp_19=`    float inkScale = 2.0 + bass_e * 0.5;
+comp_20=`    float2 nInk = tex2D(sampler_noise_hq, uv * 2.0 + float2(driftX, driftY)).xy;
+comp_21=`    float field = tex2D(sampler_noise_mq, uv * inkScale + nInk * 2.0).x;
+comp_22=`    field += tex2D(sampler_noise_mq, uv * inkScale * 1.5 + nInk).x * 0.5;
+comp_23=`    field /= 1.5;
+comp_24=`    // Soft ink density (feathered edges)
+comp_25=`    float inkDensity = smoothstep(0.35, 0.65, field);
+comp_26=`    float inkEdge = smoothstep(0.30, 0.35, field) * (1.0 - smoothstep(0.65, 0.70, field));
+comp_27=`    // Ink Colors
+comp_28=`    float3 inkDark = float3(0.05, 0.04, 0.04);
+comp_29=`    float3 inkMed = float3(0.18, 0.16, 0.15);
+comp_30=`    float3 inkLight = float3(0.40, 0.38, 0.35);
+comp_31=`    float3 inkCol = lerp(inkLight, inkMed, inkDensity);
+comp_32=`    inkCol = lerp(inkCol, inkDark, inkDensity * 0.8);
+comp_33=`    // Reactivity: Bass expands ink, Mids fade it slightly
+comp_34=`    float alpha = inkDensity * (0.3 + bass_e * 0.4);
+comp_35=`    alpha += inkEdge * 0.2 * (1.0 + mid_e * 0.5);
+comp_36=`    color = lerp(color, inkCol, alpha);
+comp_37=`    // Drifting Mountain Silhouettes
+comp_38=`    float mtOffset = driftX * 0.2;
+comp_39=`    float mtFar = 0.75 + tex2D(sampler_noise_lq, float2(uv.x * 1.2 + mtOffset, 0.0)).x * 0.15;
+comp_40=`    float mtMask = saturate((uv.y - mtFar) / 0.015);
+comp_41=`    float3 mtCol = lerp(paper, inkMed, 0.2 + mid_e * 0.1);
+comp_42=`    color = lerp(color, mtCol, mtMask * 0.3);
+comp_43=`    float mtMid = 0.82 + tex2D(sampler_noise_lq, float2(uv.x * 2.5 - mtOffset * 0.5, 0.0)).x * 0.1;
+comp_44=`    float mtMask2 = saturate((uv.y - mtMid) / 0.01);
+comp_45=`    mtCol = lerp(paper, inkDark, 0.3 + bass_e * 0.15);
+comp_46=`    color = lerp(color, mtCol, mtMask2 * 0.4);
+comp_47=`    // Waveform "Brush Stroke" (Smooth sine wave)
+comp_48=`    float waveT = driftY * 0.5;
+comp_49=`    float wave = sin(uv.x * 12.0 + waveT * 4.0) * 0.03 * (0.5 + bass_e);
+comp_50=`    wave += sin(uv.x * 25.0 - waveT * 2.0) * 0.01 * mid_e;
+comp_51=`    float brushY = 0.5 + wave;
+comp_52=`    float brushW = 0.008 + treb_e * 0.005;
+comp_53=`    float brushAlpha = smoothstep(brushW, 0.0, abs(uv.y - brushY));
+comp_54=`    brushAlpha *= (0.5 + vol_e * 0.5);
+comp_55=`    color = lerp(color, inkDark, brushAlpha * 0.6);
+comp_56=`    // Red Seal (Hanko) - Slowly fades with volume, never strobes
+comp_57=`    float sealX = abs(uv.x - 0.88);
+comp_58=`    float sealY = abs(uv.y - 0.85);
+comp_59=`    float sealDist = max(sealX, sealY);
+comp_60=`    float seal = smoothstep(0.025, 0.005, sealDist);
+comp_61=`    float3 verm = float3(0.70, 0.15, 0.10);
+comp_62=`    // Seal pulses gently with accents but stays mostly present
+comp_63=`    float sealAlpha = 0.25 + accent * 0.4; 
+comp_64=`    color = lerp(color, verm, seal * sealAlpha);
+comp_65=`    // Accent Splatter (Rare, low-contrast, no sharp steps)
+comp_66=`    float centerDist = length(uv - 0.5);
+comp_67=`    float radialNoise = tex2D(sampler_noise_lq, uv * 50.0).x;
+comp_68=`    float splatter = radialNoise * accent * 0.05;
+comp_69=`    splatter *= smoothstep(0.5, 0.0, centerDist); // Center focused
+comp_70=`    color = lerp(color, inkDark, splatter);
+comp_71=`    // Treble Sparkle (Subtle, noisy dots)
+comp_72=`    float2 speckUV = floor(uv * 80.0 + float2(driftX, driftY));
+comp_73=`    float speck = step(0.96, tex2D(sampler_noise_lq, speckUV).x);
+comp_74=`    float sparkle = speck * treb_e * 0.15;
+comp_75=`    color += sparkle * inkDark;
+comp_76=`    // Vignette
+comp_77=`    float2 center = uv - 0.5;
+comp_78=`    color *= 1.0 - dot(center, center) * 0.25;
+comp_79=`    // Dithering to prevent banding on TV
+comp_80=`    float dither = (tex2D(sampler_noise_lq, uv * texsize.xy / 256.0).x - 0.5) / 128.0;
+comp_81=`    color += dither;
+comp_82=`    ret = color;
+comp_83=`}

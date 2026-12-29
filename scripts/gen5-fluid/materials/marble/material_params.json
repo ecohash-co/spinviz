@@ -1,0 +1,102 @@
+{
+  "material": "marble",
+  "comment": "PAINT POUR / MARBLE \u2014 ambient end of the fluid family. Heavy slow immiscible-looking dyes: near-zero dye dissipation (paint persists), low curl (slow folds), big splat radius (pour cells), 3 quantized paint registers per palette \u2014 ivory / pigment / deep vein, via hue_quantize + hue_sat_ramp + hue_value_ramp. dye_clamp_hue=1 makes the splat ceiling hue-preserving so piled paint saturates FLAT instead of blowing to white. Music mapping is GEOLOGIC: fold rate follows sustained energy (walker_speed_slow_weight), beats tip a subtle pour over the top edge (pulse_edge), sections rotate the palette. Interface crispness, cell lacing and mica flecks live in display_marble.frag.",
+  "sim": {
+    "dye_clamp_hue": 1.0,
+    "splat_radius": 0.013,
+    "splat_force": 3400.0,
+    "dye_max": 1.05,
+    "vel_dissipation_calm": 3.5,
+    "vel_dissipation_loud": 0.3,
+    "dye_dissipation_calm": 0.0,
+    "dye_dissipation_loud": 0.45,
+    "curl_min": 3.0,
+    "curl_max": 26.0
+  },
+  "display": {
+    "bloom_threshold": 0.8,
+    "bloom_intensity": 0.07,
+    "base_glow": 0.45,
+    "vignette": 0.18,
+    "exposure": 1.3,
+    "glow_a": [
+      0.4,
+      0.43,
+      0.5
+    ],
+    "glow_b": [
+      0.32,
+      0.35,
+      0.42
+    ]
+  },
+  "conductor": {
+    "walker_speed_base": 0.08,
+    "walker_speed_music": 0.5,
+    "walker_speed_slow_weight": 0.85,
+    "walker_force_floor": 0.1,
+    "walker_force_music": 0.8,
+    "walker_force_bass": 0.3,
+    "walker_dye_floor": 0.0,
+    "walker_dye_music": 1.25,
+    "walker_hue_spread": 0.52,
+    "lead_centroid_pull": 0.25,
+    "pulse_arms": 5,
+    "pulse_arms_low": 4,
+    "pulse_edge": 1.0,
+    "pulse_edge_spread": 0.8,
+    "pulse_refractory": 1.0,
+    "pulse_strength_base": 0.034,
+    "pulse_strength_bass": 1.122,
+    "pulse_force_min": 300.0,
+    "pulse_force_max": 700.0,
+    "pulse_radius_scale": 2.2,
+    "pulse_dye_dim": 1.0,
+    "burst_flux_gate": 3.0,
+    "burst_refractory": 18.0,
+    "burst_splats_min": 6,
+    "burst_splats_max": 10,
+    "burst_vel": 140.0,
+    "burst_disc_radius": 0.25,
+    "burst_dye": 0.85,
+    "burst_radius_scale": 3.0,
+    "hue_quantize": 3.0,
+    "hue_value_ramp": 0.55,
+    "calm_intensity": 0.0,
+    "calm_speed": 2.5,
+    "calm_curl": 3.0,
+    "dye_bias_slow": 0.0,
+    "temp_drift": 0.06,
+    "temp_tau": 12.0,
+    "hue_sat_ramp": 0.55,
+    "walker_x_amp": 0.46,
+    "walker_y_amp": 0.44,
+    "dye_level_slow_weight": 0.0
+  },
+  "palettes": [
+    {
+      "name": "Lapis Pour",
+      "h0": 0.51,
+      "h1": 0.68,
+      "sat": 0.9
+    },
+    {
+      "name": "Molten Ochre",
+      "h0": 0.14,
+      "h1": -0.015,
+      "sat": 0.9
+    },
+    {
+      "name": "Verdigris",
+      "h0": 0.47,
+      "h1": 0.33,
+      "sat": 0.62
+    },
+    {
+      "name": "Porcelain Rose",
+      "h0": 0.95,
+      "h1": 1.1,
+      "sat": 0.6
+    }
+  ]
+}

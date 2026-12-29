@@ -1,0 +1,39 @@
+# Build artifacts
+android-tv/app/build/
+android-tv/.cxx/
+android-tv/**/.gradle-cache/
+android-tv/**/.gradle/
+android-tv/**/build/
+apple-tv/SpinVizTV/build/
+**/*.apk
+**/*.aab
+**/*.xcarchive
+**/*.ipa
+**/__pycache__/
+**/*.pyc
+node_modules/
+
+# Secrets / signing (never commit)
+**/local.properties
+**/*.keystore
+**/*.jks
+**/*.p8
+**/*.p12
+**/*.mobileprovision
+# Local Android side (xcodegen regenerates the project from project.yml)
+apple-tv/SpinVizTV/*.xcodeproj/
+apple-tv/SpinVizTV/Info.plist
+
+# QA harness output
+scripts/qa/out/
+scripts/gen5-native/*/gate/
+scripts/gen5-native/harness/device_cert/captures/
+scripts/gen5-native/harness/stimulus/out/
+tools/syncmeas/takes/
+android-tv/tools/preset-eval/node_modules/
+android-tv/tools/vibe-classifier/.venv/
+android-tv/projectm-renderer/src/main/jniLibs.4.1.0-baseline/
+android-tv/projectm-upstream/build-android-*/
+
+# Tool debris
+.playwright-mcp/

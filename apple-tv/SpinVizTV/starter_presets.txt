@@ -1,0 +1,215 @@
+# SpinViz starter preset pack v2 (gen-5 curation, 2026-08-31)
+# Format: category/stem (no .milk). Curated from the 9,826-preset reactivity sweep
+# (see scripts/gen5-curation/curation-report.md). Signature vibe = 7 gen-5 heroes +
+# contrast-ordered best-of-pack; those entries repeat presets from their home vibes
+# except the SpinViz - * heroes which ship as new files.
+ambient/SpinViz - Rain on Glass
+ambient/SpinViz - Waveform Pool
+ambient/SpinViz - Rothko
+ambient/SpinViz - Desert Sunset
+ambient/SpinViz - Glacier
+ambient/SpinViz - Forest Canopy
+ambient/SpinViz - Calligraphy
+ambient/SpinViz - Zen Garden
+ambient/SpinViz - Tide Pools
+ambient/SpinViz - Stained Glass
+ambient/SpinViz - Great Wave
+ambient/SpinViz - Cherry Blossoms
+ambient/SpinViz - Chalk
+ambient/SpinViz - Nebula
+ambient/SpinViz - Oil Slick
+ambient/SpinViz - Starfield
+dancer/EoS - glowsticks v2 03 music shifter edit b (Stahl's Reactive RMX) [+ flexi's reflections]_1
+dancer/EoS + Phat - chasers 11 sentinel C_poltergeist_Blue_mix nz+
+dancer/fiShbRaiN - meltdown
+dancer/Flexi, suksma + Martin - the object of the game is also known as eristics and rabulistics
+dancer/Hexcollie - one more Lotus plumage 
+dancer/Inside A Black Whole AdamFX 2 martin - another kind of groove (Ati Fix)Ft Raron Flexi and Rovastar (AdamFX Remix)7
+dancer/LuxXx - CottonCandyTrip
+dancer/LuxXx - The Way God Is Rearranged i
+dancer/Milkdrop Mashup Masters ADAMFX 2 raron + flexi  +  ORB 2 - inf fin bnd
+dancer/$$$ Royal - Mashup (541)
+dancer/Beat it up AdamFX REMIX 2 Zylot - In death there is life (Geiss Layered Mix) Swelling Spiral Including Martin Remix 3
+dancer/EoS + Phat - chasers 14 sentinel 617_beta5_v2_Flowering_Color_pit_mix
+dancer/Isosceles mashup21
+dancer/Stahlregen & Bmelgren + EoS + Geiss + Krash + Rocke + Rovastar - MashUp 7
+dancer/Waltra - Sigma
+dancer/shifter - dark tides (EoS+phat_whisps of doom mix)
+drawing/AdamFX CollaborationFX of the best Remake  - Ft Martin - Orb - Flexi - WitchCraft Infection 
+drawing/Benjam and Zylot - Tie-Dye Supernova (Sunspots Mix) - a million dull personalities nz+3
+drawing/benneton sweater
+drawing/chris grease organiq stymied parchment phlossidite logos holographeme flynn floyd
+drawing/dumpling antler melon sage - awareness is the worst thing
+drawing/fiShbRaiN + Flexi - stitchcraft
+drawing/suksma - damniour bionicks nz
+drawing/midgitstraights of majillaen - fedback re-embowel
+drawing/out of the paradigm nz
+drawing/sawtooth grin
+drawing/shifter + Flexi - liquid circuitry from the hive nz+ puniphai emelnglumb
+drawing/sorry money blaq aeinn ov ngreen globules
+drawing/Stahlregen & fiSHbRaiN + flexi + Geiss + martin + shifter - Stonecraft (martin's metallics)
+drawing/Stahlregen & fiShbRaiN + flexi + Geiss + shifter - Stonecraft (dark tides mix)_2 - adm cork (v) evil (v) (not a verb list)
+drawing/Stahlregen & fishbrain + geiss + martin  - Flowercraft (reflecto upfcku)
+drawing/suksma - coal drapes - mrt fsh shf national offense
+fractal/An AdamFX Mashup 2 martin - Geiss - Psychotic Roulette (AdamFXMashed)B
+fractal/A Ultimate AdamFX 2 Martin - disco mix 6 (UFO RMX)Inside the ship (thereShooting)1
+fractal/Bdrv shifter - pinwheel bdrv etAL
+fractal/BEST OF ADAMFX 2 Flexi + Geiss - Bipolar vs reaction diffusion + Deamon Lord + EOS 29
+fractal/beta106i - Songflower (Cactus Nosegay) prong foot walking electro muffs
+fractal/By Adam FX  EoS + Zylot - skylight (Stained Glass Majesty mix)Insideout2
+fractal/cope - soar (v2-0) - who-r
+fractal/EoS - skylight a00 [bass response]
+fractal/EoS - skylight a3 [trip colors flux2]_phat_remix2
+fractal/EVET - Hexcollie - Infini-Plexxx
+fractal/EVET - Pentacyanide
+fractal/fishbrain and flexi - box of tricks 06 - anti-gravity machinationalist
+fractal/flexci + rovastar + martin + others - 5D snowflake 
+fractal/flexi - a julia fractal for hexcollie embossed (Jelly)
+fractal/AdamFX Enterz Tha Mash With Martin + stahlregen - AdamFX - In Tha Mash Effectz C
+fractal/suksma - family ties (cut knots)
+geometric/akish - placard - do what you say - i can't stand you
+geometric/amandio c - embrace 07 z in the unlikely uneventuality a
+geometric/amandio c - green machinery 1a hell if i could nz+2 why not, right3 say my name dytzopian notzrum
+geometric/amandio c - secret garden 3
+geometric/EoS - matrix cube J convolver matrix
+geometric/fishbrain and flexi - box of tricks 15 polar borders [logarithmic inverse][iterative definition] --- Isosceles edit
+geometric/flexi, martin, stahlregan n hexcollie - hexcollie twizt mushmash
+geometric/Goody + Hexcollie n Fyornulis - Cellsmosis (acid angelated)
+geometric/ORB - Typhoon
+geometric/ORB - World at war2
+geometric/$$$ Royal - Mashup (162)
+geometric/EoS - cubetrace demon B
+geometric/EoS - sarc g_Phats_Zoom_Time_Mix_2b
+geometric/Inside A Black Whole AdamFX 2 martin - another kind of groove (Ati Fix)Ft Raron Flexi and Rovastar (AdamFX Remix)
+geometric/ORB - Waaa (LamersAss Remix 2)
+geometric/suksma - truth, rarity --- Isosceles edit05
+hypnotic/goody + flexi - emotive dissonance - integral anomaly - dissonant rift2
+hypnotic/GreatWho + Flexi - Lasershow [bipolar metabolism party]
+hypnotic/Halfbreak + Phat - Customize Variable Series II
+hypnotic/martin + flexi - carpet weaver bipolar 02
+hypnotic/Milk King to the ExtreemFX flexi - divine struggle - Ft AdamFX n Martin - upside Down silly man 
+hypnotic/Milk King to the ExtreemFX flexi - divine struggle - Ft AdamFX n Martin - Picasso In Milk Molten Meltdown E
+hypnotic/shifter + flexi - liquid circuitry from the fractalism hive
+hypnotic/suksma - dual duel - bmw
+hypnotic/TonyMilkdrop - Angels Of Glory [Flexi - a quite bitter pink + multiverse] --- Isosceles edit
+hypnotic/TonyMilkdrop - Nuclear [Flexi - help out + multiverse]
+hypnotic/xtramartin (879)
+hypnotic/goody + flexi - emotive dissonance - turmoil
+hypnotic/TonyMilkdrop - Dawning The Peacocks [Flexi - quirks + multiverse]
+hypnotic/flexi - blame gravity
+hypnotic/TonyMilkdrop - Tricolors [Flexi - gettogether + multiverse] --- Isosceles edit
+hypnotic/flexi - grind my glitch up [079]
+ink/SpinViz - Autumn Ink
+ink/SpinViz - Beach Ink
+ink/SpinViz - Desert Ink
+ink/SpinViz - Mountain Ink
+ink/SpinViz - Spring Ink
+ink/SpinViz - Summer Ink
+ink/SpinViz - Winter Ink
+particles/$$$ Royal - Mashup (147)
+particles/bdrv + al EoS - more waveforms 5 mx - ver-ing chris lundberg
+particles/Geiss - Cosmic Dust 2 - quasistatic noise desat trails 2
+particles/Martin - Pixies Party (Hakan mash-up) 6-4
+particles/ORB - Fire and Acid
+particles/ORB - Gravity Well
+particles/Stahlregen & Geiss + Zylot - Wall of Glass (Sparkleball)
+particles/suksma - hordes and legions of unborn
+particles/Tripgnosis - Warp 11
+particles/Waltra - Time Travel
+particles/xtramartin (207)
+particles/Border-magic
+particles/Waltra - Sector 9
+particles/Rovastar - Solarized Space --- Isosceles edit
+particles/Martin - QBikal - Surface Turbulence nz+ unlinked error
+particles/stahlregen & EoS + geiss + krash + pieturp + zylot - dandelion (vaque mix)_1
+reaction/$$$ Royal - Mashup (157)
+reaction/all death angel watch
+reaction/amandio c - quiet life 2 shf
+reaction/BEST OF ADAMFX 2 Flexi + Geiss - Bipolar vs reaction diffusion + Aderassi Phat Zylot4 --- Isosceles edit
+reaction/beta106i - Rejoice (Venom for Free) leviathor
+reaction/cope - the drain to heaven - suksma's hm - crowing necra2
+reaction/EoS - particle daemon (forge) - mash0000 - the itchy and scratchy show meets the adam's family
+reaction/fed + flexi + geiss - tokamak repellor tech twist mix
+reaction/Flexi - alien web bouncer [15]
+reaction/flexi - bouncing balls [mindblob terraforming] flx roams domikleasing undergraeduhate
+reaction/BrainStain-fish on
+reaction/Flexi - crush ice 69
+reaction/Flexi, Geiss and Rovastar - tokamak TNG
+reaction/LuxXx - Drive
+reaction/flexi - color strike
+reaction/shifter + Flexi - liquid circuitry from the other kids toys hive
+signature/SpinViz - Ion Tunnel
+signature/Stahlregen & fiShbRaiN + flexi + Geiss + shifter - Stonecraft (dark tides mix)_2 - adm cork (v) evil (v) (not a verb list)
+signature/amandio c - secret garden 3
+signature/SpinViz - Ghost Fluid
+signature/TonyMilkdrop - Dawning The Peacocks [Flexi - quirks + multiverse]
+signature/ORB - Gravity Well
+signature/EVET - Gold Records
+signature/SpinViz - Ninefold Bloom
+signature/Flexi, suksma + Martin - the object of the game is also known as eristics and rabulistics
+signature/LuxXx - Drive
+signature/flexi - blame gravity
+signature/SpinViz - Ember Swarm
+signature/EVET - Spiracology 2
+signature/suksma - truth, rarity --- Isosceles edit05
+signature/$$$ Royal - Mashup (147)
+signature/SpinViz - Silk Ribbon
+signature/Geiss - Confetti (Jelly)
+signature/suksma - damniour bionicks nz
+signature/Stahlregen & Aderrasi + Geiss + Rovastar - Dahlia (MashUp 31)
+signature/SpinViz - Peak Crest
+signature/suksma - movement within the trout - correcting instinct through irractional logic
+signature/suksma - dotes hostile undertake - mash vs expand - flacc
+signature/An AdamFX Mashup 2 martin - Geiss - Psychotic Roulette (AdamFXMashed)B
+signature/SpinViz - Bloom Reactor
+signature/ORB - Typhoon
+signature/Flexi - alien web bouncer [15]
+signature/xtramartin (879)
+sparkle/$$$ Royal - Mashup (279)
+sparkle/cleave and cleave to thine w by simple holistic methods
+sparkle/d.i.c. - reactive molecule v-05c
+sparkle/EVET - Gold Records
+sparkle/goody + martin - crystal palace - schizotoxin - the wild iris bloom - 16 iterations
+sparkle/Goody + martin - crystal palace - Schizotoxin - The Wild Iris Bloom - Darkening mathematics
+sparkle/scared to eat
+sparkle/Serge + martin - crystal palace star003
+sparkle/Stahlregen & bdrv + fiSHbRAiN + flexi + Geiss + shifter - Starcraft ( Hyperion RMX V2) [for the elderly]
+sparkle/suksma - 3125 bad attempts - couldn't not
+sparkle/suksma - broadcloak nz
+sparkle/suksma - dotes hostile undertake - mash vs expand - flacc
+sparkle/$$$ Royal - Mashup (151)
+sparkle/ORB - Acid Bubbles
+sparkle/martin - crystal palace nz+
+sparkle/phat + EoS - Bass_responce_Red_Movements_Disorienting nebula3_fire_works_uninverted
+supernova/$$$ Royal - Mashup (341)
+supernova/EVET - Spiracology 2
+supernova/Geiss - City At Night
+supernova/InCUbuS - Our Destiny
+supernova/ORB - Waaa
+supernova/stahlregen - splash! mexupa yay
+supernova/suksma - m-martin w-geiss wp-m c-m - metatap pataoutto  supraconscious anticosm
+supernova/suksma - movement within the trout - correcting instinct through irractional logic
+supernova/Syst3mFailur - phat - EoS planetfunk-tracers(devilglobe-1)
+supernova/Zylot - Rush
+supernova/Waltra - Furry Synthesis --- Isosceles edit2
+supernova/Hexcollie n EoS - sunburst baboon
+supernova/Future Ligh Show AdamFX 2 martin - Flexi + Lodus + Geiss + Ludicrous speed + Baked + and more + Bmelgren 4
+supernova/$$$ Royal - Mashup (137)
+supernova/EoS - starburst 04 double charge
+supernova/cope + flexi - mother-of-whirl [happy accident]
+waveform/$$$ Royal - Mashup (109)
+waveform/99
+waveform/Aderrasi - Chromatic Abyss (Refined Abyss Mix)
+waveform/AkashaDude & Geiss - DeltaTango
+waveform/blastofftek - Aether generator
+waveform/Bmelgren&krash-rainbo(unknowablemix1)
+waveform/EVET - Fire Continuum
+waveform/EVET - Lovegates
+waveform/Fumbling_Foo & Flexi, Martin, Orb - Star Forge v8c
+waveform/Fvese and Zylot - Snowflake Like (Midnight Twinkle mix) malalol remix3
+waveform/Fvese-mvfun1
+waveform/Geiss - Bas Relief
+waveform/Geiss - Confetti (Jelly)
+waveform/Stahlregen & Aderrasi + Geiss + Rovastar - Dahlia (MashUp 31)
+waveform/fiShbRaiN - one step beyond (alien remix)
+waveform/shifter - lattice (eclipse)

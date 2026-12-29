@@ -1,0 +1,159 @@
+MILKDROP_PRESET_VERSION=201
+PSVERSION=2
+PSVERSION_WARP=2
+PSVERSION_COMP=2
+[preset00]
+fRating=5.000000
+fGammaAdj=1.000000
+fDecay=0.960000
+fVideoEchoZoom=1.000000
+fVideoEchoAlpha=0.000000
+nVideoEchoOrientation=0
+nWaveMode=0
+bAdditiveWaves=0
+bWaveDots=0
+bWaveThick=0
+bModWaveAlphaByVolume=0
+bMaximizeWaveColor=0
+bTexWrap=0
+bDarkenCenter=0
+bRedBlueStereo=0
+bBrighten=0
+bDarken=0
+bSolarize=0
+bInvert=0
+fWaveAlpha=0.000000
+fWaveScale=0.000000
+fWaveSmoothing=0.000000
+fWaveParam=0.000000
+fModWaveAlphaStart=0.000000
+fModWaveAlphaEnd=0.000000
+fWarpAnimSpeed=1.000000
+fWarpScale=1.000000
+fZoomExponent=1.000000
+fShader=0.000000
+zoom=1.000000
+rot=0.000000
+cx=0.500000
+cy=0.500000
+dx=0.000000
+dy=0.000000
+warp=0.000000
+sx=1.000000
+sy=1.000000
+wave_r=0.000000
+wave_g=0.000000
+wave_b=0.000000
+wave_x=0.500000
+wave_y=0.500000
+ob_size=0.000000
+ob_r=0.000000
+ob_g=0.000000
+ob_b=0.000000
+ob_a=0.000000
+ib_size=0.000000
+ib_r=0.000000
+ib_g=0.000000
+ib_b=0.000000
+ib_a=0.000000
+nMotionVectorsX=0.000000
+nMotionVectorsY=0.000000
+mv_dx=0.000000
+mv_dy=0.000000
+mv_l=0.000000
+mv_r=0.000000
+mv_g=0.000000
+mv_b=0.000000
+mv_a=0.000000
+per_frame_1=q1 = q1*0.93 + bass*0.07;
+per_frame_2=q2 = q2*0.93 + mid*0.07;
+per_frame_3=q3 = q3*0.93 + treb*0.07;
+per_frame_4=q4 = q4 + (0.002*(0.5+q1)) ; q4 = frac(q4);
+per_frame_5=q5 = q5*0.98 + sin(time*0.1)*0.02;
+per_pixel_1=c1 = float3(0.6, 0.1, 0.35) + q3*0.15;
+per_pixel_2=c2 = float3(0.85, 0.55, 0.15) + q3*0.1;
+per_pixel_3=c3 = float3(0.3, 0.05, 0.25) + q3*0.15;
+per_pixel_4=c4 = float3(0.9, 0.4, 0.3) + q3*0.1;
+per_pixel_5=c5 = float3(0.7, 0.15, 0.4) + q3*0.15;
+per_pixel_6=c6 = float3(0.8, 0.45, 0.1) + q3*0.1;
+warp_1=`shader_body
+warp_2=`{
+warp_3=`    // Feedback warp with displacement
+warp_4=`    float2 p = uv;
+warp_5=`    // Slow drift
+warp_6=`    float t = q4 + frame*0.0001;
+warp_7=`    p -= 0.5;
+warp_8=`    // Noise-driven displacement
+warp_9=`    float2 noise1 = (tex2D(sampler_noise_mq, p*2.0 + t).xy - 0.5);
+warp_10=`    p += noise1 * 0.03 * q1;
+warp_11=`    // Rotate slightly
+warp_12=`    float angle = sin(t*0.5)*0.05 + q5*0.1;
+warp_13=`    float s = sin(angle); float c = cos(angle);
+warp_14=`    p = float2(p.x*c - p.y*s, p.x*s + p.y*c);
+warp_15=`    p += 0.5;
+warp_16=`    // Subtle zoom/decay loop
+warp_17=`    ret = tex2D(sampler_main, p).xyz * 0.97;
+warp_18=`}
+comp_1=`shader_body
+comp_2=`{
+comp_3=`    float2 p = uv - 0.5;
+comp_4=`    float aspectRatio = texsize.x/texsize.y;
+comp_5=`    p.x *= aspectRatio;
+comp_6=`    // Use smoothed q vars for slow evolution
+comp_7=`    float t = time * 0.06 + q4;
+comp_8=`    // Blob centers on Lissajous paths driven by smoothed bass/mid
+comp_9=`    float2 b1 = float2(0.5*aspectRatio + sin(t*0.7)*0.25, 0.5 + cos(t*0.5)*0.3);
+comp_10=`    float2 b2 = float2(0.5*aspectRatio + cos(t*0.6+1.5)*0.3, 0.5 + sin(t*0.8+0.8)*0.25);
+comp_11=`    float2 b3 = float2(0.5*aspectRatio + sin(t*0.5+3.0)*0.2, 0.5 + cos(t*0.4+2.1)*0.35);
+comp_12=`    float2 b4 = float2(0.5*aspectRatio + cos(t*0.8+4.5)*0.28, 0.5 + sin(t*0.6+3.7)*0.2);
+comp_13=`    float2 b5 = float2(0.5*aspectRatio + sin(t*0.4+5.8)*0.32, 0.5 + cos(t*0.7+5.0)*0.28);
+comp_14=`    float2 b6 = float2(0.5*aspectRatio + cos(t*0.55+7.0)*0.22, 0.5 + sin(t*0.45+6.2)*0.3);
+comp_15=`    // Mid shifts blob positions
+comp_16=`    b1 += float2(sin(t*0.3)*q2*0.06, cos(t*0.25)*q2*0.06);
+comp_17=`    b2 += float2(sin(t*0.3+1.2)*q2*0.06, cos(t*0.25+1.5)*q2*0.06);
+comp_18=`    b3 += float2(sin(t*0.3+2.4)*q2*0.06, cos(t*0.25+3.0)*q2*0.06);
+comp_19=`    b4 += float2(sin(t*0.3+3.6)*q2*0.06, cos(t*0.25+4.5)*q2*0.06);
+comp_20=`    b5 += float2(sin(t*0.3+4.8)*q2*0.06, cos(t*0.25+6.0)*q2*0.06);
+comp_21=`    b6 += float2(sin(t*0.3+6.0)*q2*0.06, cos(t*0.25+7.5)*q2*0.06);
+comp_22=`    // Bass expands radius smoothly
+comp_23=`    float radius = 0.12 + q1 * 0.05;
+comp_24=`    // Varying radii
+comp_25=`    float r1 = radius * 1.1;
+comp_26=`    float r2 = radius * 0.9;
+comp_27=`    float r3 = radius * 1.2;
+comp_28=`    float r4 = radius * 0.85;
+comp_29=`    float r5 = radius * 1.0;
+comp_30=`    float r6 = radius * 0.95;
+comp_31=`    // Metaball field
+comp_32=`    float field = 0.0;
+comp_33=`    float3 colorWeight = float3(0.0, 0.0, 0.0);
+comp_34=`    // Per-pixel c1..c6 are already transformed
+comp_35=`    // Sum inverse-distance contributions
+comp_36=`    float d1 = length(p - b1); field += (r1*r1)/(d1*d1+0.001); colorWeight += c1*(r1*r1)/(d1*d1+0.001);
+comp_37=`    float d2 = length(p - b2); field += (r2*r2)/(d2*d2+0.001); colorWeight += c2*(r2*r2)/(d2*d2+0.001);
+comp_38=`    float d3 = length(p - b3); field += (r3*r3)/(d3*d3+0.001); colorWeight += c3*(r3*r3)/(d3*d3+0.001);
+comp_39=`    float d4 = length(p - b4); field += (r4*r4)/(d4*d4+0.001); colorWeight += c4*(r4*r4)/(d4*d4+0.001);
+comp_40=`    float d5 = length(p - b5); field += (r5*r5)/(d5*d5+0.001); colorWeight += c5*(r5*r5)/(d5*d5+0.001);
+comp_41=`    float d6 = length(p - b6); field += (r6*r6)/(d6*d6+0.001); colorWeight += c6*(r6*r6)/(d6*d6+0.001);
+comp_42=`    // Normalize color
+comp_43=`    colorWeight /= max(field, 0.001);
+comp_44=`    // Metaball threshold
+comp_45=`    float threshold = 1.0;
+comp_46=`    float softness = 0.3;
+comp_47=`    float blob = smoothstep(threshold-softness, threshold+softness, field);
+comp_48=`    // Edge glow
+comp_49=`    float edgeGlow = smoothstep(threshold-softness*2.0, threshold, field) * (1.0 - smoothstep(threshold, threshold+softness*0.5, field));
+comp_50=`    // Combine blob + glow, driven by smoothed vol (q1 approx)
+comp_51=`    float brightness = 0.6 + q1 * 0.4;
+comp_52=`    float3 color = colorWeight * blob * brightness;
+comp_53=`    color += float3(0.95, 0.8, 0.6) * edgeGlow * 0.4;
+comp_54=`    // Dark wine background
+comp_55=`    float3 bg = float3(0.06, 0.02, 0.04);
+comp_56=`    color = lerp(bg, color, blob * 0.85 + edgeGlow * 0.15);
+comp_57=`    // Vignette
+comp_58=`    float vignette = 1.0 - dot(p, p) * 0.5;
+comp_59=`    color *= vignette;
+comp_60=`    // Dithering to prevent TV banding
+comp_61=`    color += (tex2D(sampler_noise_lq, uv*texsize.xy/256.0).x - 0.5) / 128.0;
+comp_62=`    ret = color;
+comp_63=`}

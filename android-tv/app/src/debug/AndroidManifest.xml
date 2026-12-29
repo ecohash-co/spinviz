@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Debug-only manifest additions, merged over src/main for the `debug`
+     build type (the sideloaded builds on Alex's TVs). Nothing here ships in
+     the Play `release` build. -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <application>
+
+        <!-- adb-only Loki configuration (Sync v6 fleet telemetry). DUMP is
+             held by the adb shell and unobtainable by third-party apps, so
+             only an adb session can send this. See LokiConfigReceiver.
+             Debug-only: the published privacy policy promises store builds
+             have remote logging disabled entirely (fail closed), so release
+             must not even expose the switch. The class stays in src/main —
+             unreferenced in release, R8 simply drops it. -->
+        <receiver
+            android:name="com.sendspin.tv.logging.LokiConfigReceiver"
+            android:exported="true"
+            android:permission="android.permission.DUMP">
+            <intent-filter>
+                <action android:name="co.ecohash.spinviz.action.CONFIGURE_LOKI" />
+            </intent-filter>
+        </receiver>
+
+    </application>
+
+</manifest>

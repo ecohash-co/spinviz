@@ -1,0 +1,10 @@
+SCORE	out/ink_r3.tsv	75.3	xcorr=0.252	lag=1	mo=7.06	ratio=23.17	dsil=0.30	rhy=0.240	edge=9.74	lr2=12.23	lum=149.6	decay=1.05	strobe=4.1	flags=-
+SCORE	out/ink_r4.tsv	68.1	xcorr=0.244	lag=1	mo=7.42	ratio=10.92	dsil=0.68	rhy=0.235	edge=10.57	lr2=11.85	lum=148.6	decay=1.04	strobe=3.8	flags=-
+SCORE	out/ink_r5.tsv	68.6	xcorr=0.295	lag=1	mo=6.75	ratio=12.17	dsil=0.55	rhy=0.231	edge=9.29	lr2=14.37	lum=150.8	decay=1.03	strobe=4.4	flags=-
+SCORE	out/ink_r6.tsv	75.6	xcorr=0.277	lag=1	mo=7.20	ratio=22.05	dsil=0.33	rhy=0.277	edge=10.37	lr2=13.46	lum=147.8	decay=1.05	strobe=4.4	flags=-
+SCORE	out/ink_r7.tsv	75.2	xcorr=0.271	lag=1	mo=7.28	ratio=21.22	dsil=0.34	rhy=0.276	edge=10.42	lr2=13.35	lum=148.0	decay=1.04	strobe=4.6	flags=-
+SCORE	out/ink_r8.tsv	76.3	xcorr=0.264	lag=1	mo=7.20	ratio=24.38	dsil=0.30	rhy=0.263	edge=10.09	lr2=13.55	lum=151.9	decay=1.04	strobe=5.1	flags=-
+SCORE	out/ink_r10.tsv	76.4	xcorr=0.271	lag=1	mo=6.52	ratio=27.24	dsil=0.24	rhy=0.260	edge=8.91	lr2=13.76	lum=153.8	decay=1.04	strobe=5.2	flags=-
+SCORE	out/ink_r11.tsv	76.2	xcorr=0.267	lag=1	mo=6.77	ratio=25.68	dsil=0.26	rhy=0.262	edge=9.36	lr2=13.63	lum=153.2	decay=1.04	strobe=5.2	flags=-
+SCORE	out/ink_seed7.tsv	77.3	xcorr=0.336	lag=1	mo=7.24	ratio=25.63	dsil=0.28	rhy=0.292	edge=9.91	lr2=15.74	lum=154.5	decay=0.98	strobe=7.1	flags=-
+SCORE	out/aurora_check.tsv	75.4	xcorr=0.255	lag=1	mo=6.74	ratio=24.83	dsil=0.27	rhy=0.172	edge=9.21	lr2=8.38	lum=86.2	decay=0.83	strobe=2.4	flags=-

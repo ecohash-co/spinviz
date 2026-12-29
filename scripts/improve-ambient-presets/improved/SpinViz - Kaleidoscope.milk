@@ -1,0 +1,147 @@
+MILKDROP_PRESET_VERSION=201
+PSVERSION=2
+PSVERSION_WARP=2
+PSVERSION_COMP=2
+[preset00]
+fRating=5.000000
+fGammaAdj=1.000000
+fDecay=0.920000
+fVideoEchoZoom=1.000000
+fVideoEchoAlpha=0.000000
+nVideoEchoOrientation=0
+nWaveMode=0
+bAdditiveWaves=0
+bWaveDots=0
+bWaveThick=0
+bModWaveAlphaByVolume=0
+bMaximizeWaveColor=0
+bTexWrap=0
+bDarkenCenter=0
+bRedBlueStereo=0
+bBrighten=0
+bDarken=0
+bSolarize=0
+bInvert=0
+fWaveAlpha=0.000000
+fWaveScale=0.000000
+fWaveSmoothing=0.000000
+fWaveParam=0.000000
+fModWaveAlphaStart=0.000000
+fModWaveAlphaEnd=0.000000
+fWarpAnimSpeed=1.000000
+fWarpScale=1.000000
+fZoomExponent=1.000000
+fShader=0.000000
+zoom=1.000000
+rot=0.000000
+cx=0.500000
+cy=0.500000
+dx=0.000000
+dy=0.000000
+warp=0.000000
+sx=1.000000
+sy=1.000000
+wave_r=0.000000
+wave_g=0.000000
+wave_b=0.000000
+wave_x=0.500000
+wave_y=0.500000
+ob_size=0.000000
+ob_r=0.000000
+ob_g=0.000000
+ob_b=0.000000
+ob_a=0.000000
+ib_size=0.000000
+ib_r=0.000000
+ib_g=0.000000
+ib_b=0.000000
+ib_a=0.000000
+nMotionVectorsX=0.000000
+nMotionVectorsY=0.000000
+mv_dx=0.000000
+mv_dy=0.000000
+mv_l=0.000000
+mv_r=0.000000
+mv_g=0.000000
+mv_b=0.000000
+mv_a=0.000000
+warp_1=`shader_body
+warp_2=`{
+warp_3=`    float2 p = uv - 0.5;
+warp_4=`    float aspectRatio = texsize.x / texsize.y;
+warp_5=`    p.x *= aspectRatio;
+warp_6=`    p = p * 0.96 + 0.5; // Subtle decay zoom
+warp_7=`    float2 center = float2(0.5, 0.5);
+warp_8=`    p = p - center;
+warp_9=`    float r = length(p);
+warp_10=`    float theta = atan2(p.y, p.x);
+warp_11=`    // React to bass with slow rotation warp
+warp_12=`    theta += q1 * 0.5; 
+warp_13=`    // Radial drift based on treble q-var
+warp_14=`    r += sin(time * 0.2 + q3 * 6.28) * 0.02;
+warp_15=`    p.x = cos(theta) * r;
+warp_16=`    p.y = sin(theta) * r;
+warp_17=`    p = p + center;
+warp_18=`    ret = tex2D(sampler_main, p).xyz;
+warp_19=`}
+comp_1=`shader_body
+comp_2=`{
+comp_3=`    float2 p = uv - 0.5;
+comp_4=`    float aspectRatio = texsize.x/texsize.y;
+comp_5=`    p.x *= aspectRatio;
+comp_6=`    // Smoothly varying time phase
+comp_7=`    float t = frac(time * 0.05);
+comp_8=`    float PI = 3.14159265;
+comp_9=`    float TAU = 6.2831853;
+comp_10=`    // Polar coordinates
+comp_11=`    float r = length(p);
+comp_12=`    float theta = atan2(p.y, p.x) + PI;
+comp_13=`    // Slow rotation drift driven by smoothed mid-range (q2)
+comp_14=`    float rotSpeed = 0.015 + q2 * 0.02;
+comp_15=`    theta += time * rotSpeed;
+comp_16=`    // 6-fold symmetry with mirror
+comp_17=`    float folds = 6.0;
+comp_18=`    float sector = TAU / folds;
+comp_19=`    theta = fmod(theta, sector);
+comp_20=`    if(theta > sector * 0.5) { theta = sector - theta; }
+comp_21=`    // Breathing scale driven by smoothed bass (q1)
+comp_22=`    float breathe = r * (2.5 + q1 * 1.5) + t;
+comp_23=`    float thetaScale = theta * 2.0;
+comp_24=`    // Noise layers - cheap fBm using sampler_noise_mq
+comp_25=`    float n1 = tex2D(sampler_noise_mq, float2(breathe, thetaScale) * 0.3 + t * 0.1).x;
+comp_26=`    n1 += tex2D(sampler_noise_mq, float2(breathe * 0.7, thetaScale * 0.5) + t * 0.15).x * 0.5;
+comp_27=`    n1 += tex2D(sampler_noise_mq, float2(breathe * 0.5 + 3.0, thetaScale * 1.5 + 5.0) + t * 0.2).x * 0.25;
+comp_28=`    // Concentric rings
+comp_29=`    float rings = sin(r * 8.0 - time * 0.15 + n1 * 3.0) * 0.5 + 0.5;
+comp_30=`    rings *= saturate(r / 0.05); // Fade out center noise
+comp_31=`    // Combine pattern
+comp_32=`    float pattern = n1 * 0.7 + rings * 0.3;
+comp_33=`    // Color palette - cool with copper
+comp_34=`    float3 midnight = float3(0.05, 0.08, 0.15);
+comp_35=`    float3 deepTeal = float3(0.08, 0.25, 0.3);
+comp_36=`    float3 iceBlue = float3(0.4, 0.65, 0.8);
+comp_37=`    float3 copper = float3(0.75, 0.45, 0.2);
+comp_38=`    // Smooth color drift based on q3 (driven by treb/smoothing)
+comp_39=`    float hueShift = frac(time * 0.01 + q3 * 0.5);
+comp_40=`    float3 color = midnight;
+comp_41=`    color = lerp(color, deepTeal, saturate((pattern - 0.2) / 0.3));
+comp_42=`    color = lerp(color, iceBlue, saturate((pattern - 0.4) / 0.3) * (0.8 + hueShift * 0.2));
+comp_43=`    color = lerp(color, copper, saturate((pattern - 0.6) / 0.25) * (0.2 + q1 * 0.3));
+comp_44=`    // Center glow - soft, non-flashy
+comp_45=`    float centerGlow = saturate(1.0 - r / 0.3);
+comp_46=`    // Glow intensity driven by smoothed bass (q1), not raw beat
+comp_47=`    float glowIntensity = 0.3 + q1 * 0.4;
+comp_48=`    color += float3(0.9, 0.85, 0.75) * centerGlow * glowIntensity;
+comp_49=`    // Vignette
+comp_50=`    float vignette = 1.0 - saturate((r - 0.35) / 0.2);
+comp_51=`    color *= vignette;
+comp_52=`    // Dithering to prevent banding on TV
+comp_53=`    float dither = (tex2D(sampler_noise_lq, uv*texsize.xy/256.0).x - 0.5) / 64.0;
+comp_54=`    color += dither;
+comp_55=`    ret = color;
+comp_56=`}
+per_frame_1=`q1 = q1 * 0.94 + bass * 0.06; // Smoothed bass impact
+per_frame_2=`q2 = q2 * 0.95 + mid * 0.05;  // Smoothed mid drift
+per_frame_3=`q3 = q3 * 0.92 + treb * 0.08; // Smoothed treb texture
+per_frame_4=`q1 = q1 * 0.8 + (1.0 - q1) * 0.2; // Slow decay base
+per_frame_5=`q2 = q2 * 0.8 + (1.0 - q2) * 0.2; // Slow decay base

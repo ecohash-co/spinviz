@@ -1,0 +1,119 @@
+MILKDROP_PRESET_VERSION=201
+PSVERSION=2
+PSVERSION_WARP=2
+PSVERSION_COMP=0
+[preset00]
+fRating=5.000000
+fGammaAdj=2.000000
+fDecay=0.965000
+fVideoEchoZoom=1.000000
+fVideoEchoAlpha=0.000000
+nVideoEchoOrientation=0
+nWaveMode=0
+bAdditiveWaves=0
+bWaveDots=0
+bWaveThick=0
+bModWaveAlphaByVolume=0
+bMaximizeWaveColor=0
+bTexWrap=1
+bDarkenCenter=0
+fWaveAlpha=0.500000
+fWaveScale=1.000000
+fWaveSmoothing=0.920000
+fWarpAnimSpeed=1.000000
+fWarpScale=1.331000
+fZoomExponent=1.000000
+fShader=0.000000
+zoom=1.000500
+rot=0.000000
+cx=0.500000
+cy=0.500000
+dx=0.000000
+dy=0.000000
+warp=0.006000
+sx=1.000000
+sy=1.000000
+wave_r=0.520000
+wave_g=0.680000
+wave_b=0.830000
+wave_x=0.500000
+wave_y=0.500000
+ob_size=0.012000
+ob_r=0.000000
+ob_g=0.000000
+ob_b=0.000000
+ob_a=0.000000
+ib_size=0.000000
+ib_r=0.000000
+ib_g=0.000000
+ib_b=0.000000
+ib_a=0.000000
+nMotionVectorsX=0.000000
+nMotionVectorsY=0.000000
+mv_dx=0.000000
+mv_dy=0.000000
+mv_l=0.000000
+mv_r=0.000000
+mv_g=0.000000
+mv_b=0.000000
+mv_a=0.000000
+per_frame_init_1=q1 = 0; q2 = 0; q3 = 0; q4 = 0;
+per_frame_1=q1 = q1*0.92 + bass*0.08;
+per_frame_2=q2 = q2*0.94 + treb*0.06;
+per_frame_3=q3 = q3 + 0.0015*(0.5 + 0.5*sin(0.0001*time));
+per_frame_4=q4 = q4*0.90 + vol*0.10;
+float2 p = uv;
+// Slow drift for "glacial" feel
+float drift = sin(time * 0.05) * 0.02 + q3 * 0.05;
+p.x += drift * sin(p.y * 10.0 + time * 0.1);
+p.y += drift * cos(p.x * 10.0 + time * 0.1);
+// Subtle zoom/rotate to create tunneling/trails
+float angle = time * 0.02 + q3 * 2.0;
+float s = cos(angle) * 0.01;
+float c = sin(angle) * 0.01;
+float2 center = float2(0.5, 0.5);
+p -= center;
+p = float2(p.x * (1.0 + s) - p.y * c, p.x * c + p.y * (1.0 + s));
+p += center;
+// Sample previous frame (feedback)
+ret = tex2D(sampler_main, p);
+`
+// Glacier Theme: Cool blues, cyans, subtle refraction
+float2 p = uv;
+
+// 1. Sample the feedback loop (the "memory" of the visualizer)
+float4 prev = tex2D(sampler_main, p);
+
+// 2. Add subtle internal refraction noise (ice crystals)
+float noiseVal = tex2D(sampler_noise_lq, p * 5.0 + time * 0.01).x;
+float refraction = (noiseVal - 0.5) * 0.02 * (1.0 + q2 * 2.0);
+p += float2(refraction, -refraction);
+
+// 3. Re-sample for detail/trails
+float4 ice = tex2D(sampler_main, p);
+
+// 4. Color mapping: Cool Blues/Cyans
+// Base color from feedback, shifted to glacier palette
+float3 col = ice.rgb;
+col = lerp(col, float3(0.1, 0.3, 0.6), 0.3); // Boost blues
+col = lerp(col, float3(0.4, 0.8, 0.9), 0.2 * (1.0 - q1)); // Brighten with bass
+
+// 5. Reactivity: Bass swells the "ice", Treble adds sparkle
+float bassIntensity = q1;
+float trebIntensity = q2;
+col += trebIntensity * float3(0.2, 0.4, 0.5) * 0.5; // Sparkle
+
+// 6. Vignette and Darken Center (optional, but good for focus)
+float dist = length(p - 0.5);
+col *= 1.0 - dist * 0.5;
+
+// 7. Gamma and Contrast adjustment
+col = pow(col, float3(0.9, 0.9, 0.9));
+
+// 8. Dithering to prevent banding on TV
+float dither = (tex2D(sampler_noise_lq, p * texsize.xy / 256.0).x - 0.5) / 128.0;
+col += dither;
+
+// 9. Output
+ret = float4(col, 1.0);
+`

@@ -1,0 +1,187 @@
+MILKDROP_PRESET_VERSION=201
+PSVERSION=2
+PSVERSION_WARP=2
+PSVERSION_COMP=2
+[preset00]
+fRating=5.000000
+fGammaAdj=1.000000
+fDecay=1.000000
+fVideoEchoZoom=1.000000
+fVideoEchoAlpha=0.000000
+nVideoEchoOrientation=0
+nWaveMode=0
+bAdditiveWaves=0
+bWaveDots=0
+bWaveThick=0
+bModWaveAlphaByVolume=0
+bMaximizeWaveColor=0
+bTexWrap=0
+bDarkenCenter=0
+bRedBlueStereo=0
+bBrighten=0
+bDarken=0
+bSolarize=0
+bInvert=0
+fWaveAlpha=0.000000
+fWaveScale=1.000000
+fWaveSmoothing=0.750000
+fWaveParam=0.000000
+fModWaveAlphaStart=0.750000
+fModWaveAlphaEnd=0.950000
+fWarpAnimSpeed=1.000000
+fWarpScale=1.000000
+fZoomExponent=1.000000
+fShader=0.000000
+zoom=1.000000
+rot=0.000000
+cx=0.500000
+cy=0.500000
+dx=0.000000
+dy=0.000000
+warp=0.000000
+sx=1.000000
+sy=1.000000
+wave_r=0.000000
+wave_g=0.000000
+wave_b=0.000000
+wave_x=0.500000
+wave_y=0.500000
+ob_size=0.000000
+ob_r=0.000000
+ob_g=0.000000
+ob_b=0.000000
+ob_a=0.000000
+ib_size=0.000000
+ib_r=0.000000
+ib_g=0.000000
+ib_b=0.000000
+ib_a=0.000000
+nMotionVectorsX=0.000000
+nMotionVectorsY=0.000000
+mv_dx=0.000000
+mv_dy=0.000000
+mv_l=0.000000
+mv_r=0.000000
+mv_g=0.000000
+mv_b=0.000000
+mv_a=0.000000
+per_frame_1=dfast = pow(0.88, 30/max(fps,10));
+per_frame_2=dslow = pow(0.975, 30/max(fps,10));
+per_frame_3=eb = eb*dfast + bass_att*(1-dfast);
+per_frame_4=em = em*dfast + mid_att*(1-dfast);
+per_frame_5=et = et*dslow + treb_att*(1-dslow);
+per_frame_6=env = (eb+em+et)*0.33333;
+per_frame_7=ck = ck + (0.35 + 0.65*min(env,2.5))/max(fps,10);
+per_frame_8=sd = sd + (0.10 + 0.20*min(env,2))/max(fps,10);
+per_frame_9=lat = above(bass_att,lat)*2 + (1-above(bass_att,lat))*((lat-1.25)*0.96+1.25);
+per_frame_10=acc = acc*pow(0.93, 30/max(fps,10)) + equal(lat,2)*0.6;
+per_frame_11=q1 = eb; q2 = em; q3 = et; q4 = env; q5 = ck; q6 = sd; q7 = min(acc,1); q8 = ck*0.77 + 3.1;
+wavecode_0_enabled=1
+wavecode_0_samples=420
+wavecode_0_sep=0
+wavecode_0_bSpectrum=0
+wavecode_0_bUseDots=0
+wavecode_0_bDrawThick=1
+wavecode_0_bAdditive=0
+wavecode_0_scaling=1.000000
+wavecode_0_smoothing=0.700000
+wavecode_0_r=1.000000
+wavecode_0_g=1.000000
+wavecode_0_b=1.000000
+wavecode_0_a=1.000000
+wave_0_init1=t1 = 0;
+wave_0_per_frame1=t1 = q5;
+wave_0_per_frame2=a = 0.55 + 0.28*min(q7,1);
+wave_0_per_point1=tm = t1 - sample*0.62;
+wave_0_per_point2=px = 0.5 + 0.27*sin(tm*0.93) + 0.13*sin(tm*2.03 + 1.3);
+wave_0_per_point3=py = 0.5 + 0.23*sin(tm*1.21 + 2.0) + 0.11*cos(tm*1.69);
+wave_0_per_point4=x = px + value1*0.012;
+wave_0_per_point5=y = py + value2*0.012;
+wave_0_per_point6=press = sin(sample*3.14159);
+wave_0_per_point7=press = press*(0.75 + 0.25*sin(tm*3.1));
+wave_0_per_point8=a = a*press*press;
+wavecode_1_enabled=1
+wavecode_1_samples=380
+wavecode_1_sep=0
+wavecode_1_bSpectrum=0
+wavecode_1_bUseDots=0
+wavecode_1_bDrawThick=1
+wavecode_1_bAdditive=0
+wavecode_1_scaling=1.000000
+wavecode_1_smoothing=0.800000
+wavecode_1_r=1.000000
+wavecode_1_g=1.000000
+wavecode_1_b=1.000000
+wavecode_1_a=1.000000
+wave_1_init1=t1 = 0;
+wave_1_per_frame1=t1 = q8;
+wave_1_per_frame2=a = 0.14 + 0.10*min(q4,1.5);
+wave_1_per_point1=tm = t1 - sample*0.9;
+wave_1_per_point2=px = 0.5 + 0.31*sin(tm*0.57 + 0.7) + 0.16*sin(tm*1.31);
+wave_1_per_point3=py = 0.5 + 0.26*cos(tm*0.71 + 1.1) + 0.12*sin(tm*1.13 + 0.5);
+wave_1_per_point4=x = px + value2*0.03;
+wave_1_per_point5=y = py + value1*0.03;
+wave_1_per_point6=a = a*sin(sample*3.14159);
+wavecode_2_enabled=1
+wavecode_2_samples=120
+wavecode_2_sep=0
+wavecode_2_bSpectrum=0
+wavecode_2_bUseDots=0
+wavecode_2_bDrawThick=0
+wavecode_2_bAdditive=0
+wavecode_2_scaling=1.000000
+wavecode_2_smoothing=0.500000
+wavecode_2_r=1.000000
+wavecode_2_g=1.000000
+wavecode_2_b=1.000000
+wavecode_2_a=1.000000
+wave_2_init1=t1 = 0;
+wave_2_per_frame1=t1 = q5*1.13 + 7.7;
+wave_2_per_frame2=a = 0.10 + 0.80*min(q7,1);
+wave_2_per_point1=tm = t1 - sample*0.16;
+wave_2_per_point2=px = 0.5 + 0.30*sin(tm*1.87 + 4.0) + 0.10*sin(tm*3.1);
+wave_2_per_point3=py = 0.5 + 0.24*cos(tm*2.23 + 0.9) + 0.09*sin(tm*2.71 + 2.2);
+wave_2_per_point4=x = px + value1*0.010;
+wave_2_per_point5=y = py + value2*0.010;
+wave_2_per_point6=a = a*(1-sample)*(1-sample);
+warp_1=`shader_body
+warp_2=`{
+warp_3=`    float3 winp = tex2D(sampler_fc_main, uv).xyz;
+warp_4=`    float3 wbl = GetBlur1(uv);
+warp_5=`    float3 wgrow = max(winp, wbl*0.975 - 0.030);
+warp_6=`    float2 wnuv = uv_orig*texsize.xy*texsize_noise_lq.zw + rand_frame.xy;
+warp_7=`    float wdit = tex2D(sampler_noise_lq, wnuv).x - 0.5;
+warp_8=`    ret = lerp(winp, wgrow, 0.25) - 0.0018 + wdit*0.005;
+warp_9=`}
+comp_1=`shader_body
+comp_2=`{
+comp_3=`    float2 cuv = uv;
+comp_4=`    float3 cnv = tex2D(sampler_fc_main, cuv).xyz;
+comp_5=`    float inkd = cnv.x;
+comp_6=`    float inkh = GetBlur2(cuv).x;
+comp_7=`    float fib1 = tex2D(sampler_noise_mq, cuv*4.5).x;
+comp_8=`    float fib2 = tex2D(sampler_noise_lq, cuv*16.0 + 37.0).x;
+comp_9=`    float3 pap = float3(0.952, 0.927, 0.862)*(0.965 + fib1*0.045 + fib2*0.02);
+comp_10=`    float mdrift = q6*0.11;
+comp_11=`    float mn1 = tex2D(sampler_noise_mq, float2(cuv.x*0.30 + mdrift, 0.21)).x;
+comp_12=`    float mn1b = tex2D(sampler_noise_mq, float2(cuv.x*0.90 + mdrift*1.7, 0.55)).x;
+comp_13=`    float m1 = 0.34 + (mn1 - 0.5)*0.16 + (mn1b - 0.5)*0.06;
+comp_14=`    float mn2 = tex2D(sampler_noise_mq, float2(cuv.x*0.55 - mdrift*0.6, 0.77)).x;
+comp_15=`    float m2 = 0.20 + (mn2 - 0.5)*0.12;
+comp_16=`    float mist1 = 1.0 - smoothstep(m1 - 0.16, m1 + 0.10, cuv.y);
+comp_17=`    float mist2 = 1.0 - smoothstep(m2 - 0.12, m2 + 0.06, cuv.y);
+comp_18=`    float mtex = tex2D(sampler_noise_mq, cuv*float2(2.2, 3.4) + mdrift*0.3).x;
+comp_19=`    float mabs = mist1*(0.10 + 0.04*min(q2,1.5)) + mist2*(0.16 + 0.04*min(q1,1.5));
+comp_20=`    mabs *= 0.65 + 0.55*mtex;
+comp_21=`    float strk = tex2D(sampler_noise_mq, cuv*float2(1.4, 5.0)).x;
+comp_22=`    float inkshow = inkd*(0.72 + 0.42*strk);
+comp_23=`    float absd = inkshow*2.9 + inkh*0.50 + mabs;
+comp_24=`    float3 col = pap*exp(-absd*float3(1.10, 1.00, 0.88));
+comp_25=`    float2 sedge = abs(cuv - float2(0.885, 0.135));
+comp_26=`    float sealm = 1.0 - smoothstep(0.0205, 0.0235, max(sedge.x, sedge.y*1.4));
+comp_27=`    col = lerp(col, float3(0.72, 0.16, 0.11), sealm*(0.62 + 0.18*min(q7,1.0)));
+comp_28=`    float2 vc = cuv - 0.5;
+comp_29=`    col *= 1.0 - dot(vc, vc)*0.16;
+comp_30=`    col += (tex2D(sampler_noise_lq, cuv*texsize.xy/256.0).x - 0.5)/96.0;
+comp_31=`    ret = col;
+comp_32=`}

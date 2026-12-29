@@ -1,0 +1,196 @@
+MILKDROP_PRESET_VERSION=201
+PSVERSION=2
+PSVERSION_WARP=2
+PSVERSION_COMP=2
+[preset00]
+fRating=5.000000
+fGammaAdj=1.000000
+fDecay=1.000000
+fVideoEchoZoom=1.000000
+fVideoEchoAlpha=0.000000
+nVideoEchoOrientation=0
+nWaveMode=0
+bAdditiveWaves=0
+bWaveDots=0
+bWaveThick=0
+bModWaveAlphaByVolume=0
+bMaximizeWaveColor=0
+bTexWrap=0
+bDarkenCenter=0
+bRedBlueStereo=0
+bBrighten=0
+bDarken=0
+bSolarize=0
+bInvert=0
+fWaveAlpha=0.000000
+fWaveScale=1.000000
+fWaveSmoothing=0.500000
+fWaveParam=0.000000
+fModWaveAlphaStart=0.750000
+fModWaveAlphaEnd=0.950000
+fWarpAnimSpeed=1.000000
+fWarpScale=1.000000
+fZoomExponent=1.000000
+fShader=0.000000
+zoom=1.000000
+rot=0.000000
+cx=0.500000
+cy=0.500000
+dx=0.000000
+dy=0.000000
+warp=0.000000
+sx=1.000000
+sy=1.000000
+wave_r=0.500000
+wave_g=0.500000
+wave_b=0.500000
+wave_x=0.500000
+wave_y=0.500000
+ob_size=0.000000
+ob_r=0.000000
+ob_g=0.000000
+ob_b=0.000000
+ob_a=0.000000
+ib_size=0.000000
+ib_r=0.000000
+ib_g=0.000000
+ib_b=0.000000
+ib_a=0.000000
+nMotionVectorsX=0.000000
+nMotionVectorsY=0.000000
+mv_dx=0.000000
+mv_dy=0.000000
+mv_l=0.000000
+mv_r=0.000000
+mv_g=0.000000
+mv_b=0.000000
+mv_a=0.000000
+per_frame_1=dt = 1/max(fps,15);
+per_frame_2=sb = sb*0.96 + bass_att*0.04; sm = sm*0.96 + mid_att*0.04; st = st*0.94 + treb_att*0.06;
+per_frame_3=en = (sb+sm+st)*0.3333;
+per_frame_4=clk = clk + dt*(0.35 + 0.65*min(en,2));
+per_frame_5=q1=sb; q2=sm; q3=st; q4=en; q5=clk;
+shapecode_0_enabled=1
+shapecode_0_sides=4
+shapecode_0_additive=0
+shapecode_0_thickOutline=0
+shapecode_0_textured=0
+shapecode_0_num_inst=8
+shapecode_0_x=0.500000
+shapecode_0_y=0.500000
+shapecode_0_rad=0.015000
+shapecode_0_ang=0.000000
+shapecode_0_r=1.000000
+shapecode_0_g=0.780000
+shapecode_0_b=0.840000
+shapecode_0_a=0.450000
+shapecode_0_r2=0.950000
+shapecode_0_g2=0.550000
+shapecode_0_b2=0.700000
+shapecode_0_a2=0.000000
+shapecode_0_border_a=0.000000
+shape_0_init1=t1 = 0;
+shape_0_per_frame1=sd = (instance + t1)*7.31;
+shape_0_per_frame2=fall = q5*(0.045 + 0.028*sin(sd*3.7)) + sd*0.617;
+shape_0_per_frame3=yy = fall - floor(fall);
+shape_0_per_frame4=x = 0.06 + 0.88*(0.5 + 0.5*sin(sd*12.9)) + 0.05*sin(q5*0.31 + sd*5.0);
+shape_0_per_frame5=y = yy*1.3 - 0.15;
+shape_0_per_frame6=rad = 0.011 + 0.007*(0.5 + 0.5*sin(sd*9.1));
+shape_0_per_frame7=ang = q5*(0.35 + 0.30*sin(sd*4.3)) + sd;
+shape_0_per_frame8=a = 0.45*min(1, yy*8)*min(1, (1-yy)*5)*(0.7 + 0.3*sin(sd*2.2));
+shape_0_per_frame9=g = 0.70 + 0.16*sin(sd*6.1);
+shapecode_1_enabled=1
+shapecode_1_sides=4
+shapecode_1_additive=0
+shapecode_1_thickOutline=0
+shapecode_1_textured=0
+shapecode_1_num_inst=8
+shapecode_1_x=0.500000
+shapecode_1_y=0.500000
+shapecode_1_rad=0.013000
+shapecode_1_ang=0.000000
+shapecode_1_r=1.000000
+shapecode_1_g=0.930000
+shapecode_1_b=0.950000
+shapecode_1_a=0.400000
+shapecode_1_r2=0.980000
+shapecode_1_g2=0.720000
+shapecode_1_b2=0.800000
+shapecode_1_a2=0.000000
+shapecode_1_border_a=0.000000
+shape_1_init1=t1 = 11;
+shape_1_per_frame1=sd = (instance + t1)*7.31;
+shape_1_per_frame2=fall = q5*(0.038 + 0.024*sin(sd*3.7)) + sd*0.617;
+shape_1_per_frame3=yy = fall - floor(fall);
+shape_1_per_frame4=x = 0.06 + 0.88*(0.5 + 0.5*sin(sd*12.9)) + 0.06*sin(q5*0.27 + sd*5.0);
+shape_1_per_frame5=y = yy*1.3 - 0.15;
+shape_1_per_frame6=rad = 0.009 + 0.006*(0.5 + 0.5*sin(sd*9.1));
+shape_1_per_frame7=ang = q5*(0.30 + 0.25*sin(sd*4.3)) + sd;
+shape_1_per_frame8=a = 0.40*min(1, yy*8)*min(1, (1-yy)*5)*(0.7 + 0.3*sin(sd*2.2));
+shapecode_2_enabled=1
+shapecode_2_sides=4
+shapecode_2_additive=0
+shapecode_2_thickOutline=0
+shapecode_2_textured=0
+shapecode_2_num_inst=8
+shapecode_2_x=0.500000
+shapecode_2_y=0.500000
+shapecode_2_rad=0.018000
+shapecode_2_ang=0.000000
+shapecode_2_r=0.920000
+shapecode_2_g=0.560000
+shapecode_2_b=0.680000
+shapecode_2_a=0.380000
+shapecode_2_r2=0.800000
+shapecode_2_g2=0.380000
+shapecode_2_b2=0.520000
+shapecode_2_a2=0.000000
+shapecode_2_border_a=0.000000
+shape_2_init1=t1 = 23;
+shape_2_per_frame1=sd = (instance + t1)*7.31;
+shape_2_per_frame2=fall = q5*(0.055 + 0.030*sin(sd*3.7)) + sd*0.617;
+shape_2_per_frame3=yy = fall - floor(fall);
+shape_2_per_frame4=x = 0.06 + 0.88*(0.5 + 0.5*sin(sd*12.9)) + 0.045*sin(q5*0.36 + sd*5.0);
+shape_2_per_frame5=y = yy*1.3 - 0.15;
+shape_2_per_frame6=rad = 0.013 + 0.008*(0.5 + 0.5*sin(sd*9.1));
+shape_2_per_frame7=ang = q5*(0.42 + 0.30*sin(sd*4.3)) + sd;
+shape_2_per_frame8=a = 0.38*min(1, yy*8)*min(1, (1-yy)*5)*(0.7 + 0.3*sin(sd*2.2));
+warp_1=`shader_body
+warp_2=`{
+warp_3=`    // silky ghost trails for the falling petals
+warp_4=`    float2 pp = uv;
+warp_5=`    float2 nz = tex2D(sampler_noise_lq, pp*3.0 + q5*0.01).xy - 0.5;
+warp_6=`    pp += nz*0.0022;
+warp_7=`    pp = (pp - 0.5)*0.9990 + 0.5;
+warp_8=`    float3 smp = tex2D(sampler_main, pp).xyz;
+warp_9=`    ret = smp*0.88;
+warp_10=`}
+comp_1=`shader_body
+comp_2=`{
+comp_3=`    float aR = texsize.x/texsize.y;
+comp_4=`    float2 pp = (uv - 0.5)*float2(aR, 1.0);
+comp_5=`    float vy = uv.y;
+comp_6=`    // twilight sakura sky: plum above, warm rose glow low
+comp_7=`    float3 col = lerp(float3(0.14,0.07,0.19), float3(0.33,0.14,0.26), smoothstep(0.0, 0.75, vy));
+comp_8=`    col = lerp(col, float3(0.52,0.25,0.30), smoothstep(0.55, 1.0, vy)*0.8);
+comp_9=`    // soft moon upper right with halo
+comp_10=`    float2 mp = pp - float2(0.30, -0.28);
+comp_11=`    float md = length(mp);
+comp_12=`    col += float3(0.95,0.90,0.85)*exp(-md*md*260.0)*0.85;
+comp_13=`    col += float3(0.65,0.50,0.58)*(1.0/(1.0 + md*md*30.0))*0.35;
+comp_14=`    // distant blossom masses, drifting almost imperceptibly
+comp_15=`    float cn = tex2D(sampler_noise_mq, float2(uv.x*1.6 + q5*0.004, uv.y*1.6)).x;
+comp_16=`    float clump = smoothstep(0.55, 0.85, cn)*smoothstep(0.15, 0.55, vy);
+comp_17=`    col = lerp(col, float3(0.40,0.17,0.27), clump*0.5);
+comp_18=`    // petals + their ghost trails from the accumulation buffer
+comp_19=`    float3 fb = GetPixel(uv);
+comp_20=`    float3 bloomv = GetBlur1(uv);
+comp_21=`    col += fb*0.95;
+comp_22=`    col += bloomv*float3(0.55,0.38,0.45)*(0.35 + 0.5*saturate(q1 - 0.8));
+comp_23=`    // gentle vignette + filmic rolloff
+comp_24=`    float2 vc = uv - float2(0.5, 0.45);
+comp_25=`    col *= 1.0 - dot(vc, vc)*0.55;
+comp_26=`    col = 1.0 - exp(-1.7*col);
+comp_27=`    col += (tex2D(sampler_noise_lq, uv*texsize.xy/256.0).x - 0.5)/128.0;
+comp_28=`    ret = col;
+comp_29=`}

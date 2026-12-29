@@ -1,0 +1,120 @@
+MILKDROP_PRESET_VERSION=201
+PSVERSION=2
+PSVERSION_WARP=2
+PSVERSION_COMP=0
+[preset00]
+fRating=5.000000
+fGammaAdj=1.800000
+fDecay=0.975000
+fVideoEchoZoom=1.000000
+fVideoEchoAlpha=0.000000
+nVideoEchoOrientation=1
+nWaveMode=0
+bAdditiveWaves=0
+bWaveDots=0
+bWaveThick=0
+bModWaveAlphaByVolume=0
+bMaximizeWaveColor=0
+bTexWrap=1
+bDarkenCenter=1
+fWaveAlpha=0.100000
+fWaveScale=1.000000
+fWaveSmoothing=0.600000
+fWarpAnimSpeed=0.500000
+fWarpScale=1.000000
+fZoomExponent=1.000000
+fShader=0.000000
+zoom=1.001000
+rot=0.000000
+cx=0.500000
+cy=0.500000
+dx=0.000000
+dy=0.000000
+warp=0.000000
+sx=1.000000
+sy=1.000000
+wave_r=1.000000
+wave_g=0.750000
+wave_b=0.500000
+wave_x=0.500000
+wave_y=0.500000
+ob_size=0.000000
+ob_r=0.000000
+ob_g=0.000000
+ob_b=0.000000
+ob_a=0.000000
+ib_size=0.000000
+ib_r=0.000000
+ib_g=0.000000
+ib_b=0.000000
+ib_a=0.000000
+nMotionVectorsX=0.000000
+nMotionVectorsY=0.000000
+mv_dx=0.000000
+mv_dy=0.000000
+mv_l=0.000000
+mv_r=0.000000
+mv_g=0.000000
+mv_b=0.000000
+mv_a=0.000000
+per_frame_init_1=q1 = 0; q2 = 0; q3 = 0; q4 = 0;
+per_frame_1=q1 = q1 * 0.92 + bass * 0.08;
+per_frame_2=q2 = q2 * 0.90 + mid * 0.10;
+per_frame_3=q3 = q3 * 0.88 + treb * 0.12;
+per_frame_4=q4 = q4 * 0.95 + vol * 0.05;
+per_frame_5=time_wrap = frac(time * 0.1);
+per_pixel_1=// No per_pixel needed for ambient loop
+
+float2 p = uv;
+// Subtle noise-driven displacement for ambient drift
+float n1 = tex2D(sampler_noise_lq, p * 2.0).x - 0.5;
+float n2 = tex2D(sampler_noise_mq, p * 1.5).x - 0.5;
+p += float2(n1, n2) * 0.015;
+
+// Sample previous frame with decay
+float4 prev = tex2D(sampler_main, p);
+
+// Apply slight zoom/rotate drift based on smoothed energy
+float drift = q4 * 0.02;
+p = (p - 0.5) * (1.0 + drift) + 0.5;
+prev = tex2D(sampler_main, p);
+
+// Return attenuated previous frame to build trails
+return prev * 0.98; // Decay handled by engine fDecay + this factor
+`
+
+// Desert Sunset Palette
+float3 c1 = float3(0.85, 0.2, 0.1); // Deep Orange
+float3 c2 = float3(0.95, 0.6, 0.2); // Golden Yellow
+float3 c3 = float3(0.4, 0.1, 0.2);  // Deep Purple/Red
+
+// Read feedback
+float4 fb = tex2D(sampler_main, uv);
+
+// Base gradient based on Y
+float y = uv.y;
+float3 col = lerp(c3, c1, smoothstep(0.0, 0.6, y));
+col = lerp(col, c2, smoothstep(0.6, 1.0, y));
+
+// React to smoothed audio (q-variables)
+// Bass expands the center glow
+float glow = smoothstep(0.3, 0.7, length(uv - 0.5) - q1 * 0.1);
+col += float3(0.2, 0.1, 0.0) * glow * q4;
+
+// Mid adds warm hue shift
+col += c2 * q2 * 0.15;
+
+// Treb adds subtle sparkle
+float sparkle = step(0.98, tex2D(sampler_noise_lq, uv * 10.0).x);
+col += float3(1.0, 0.9, 0.7) * sparkle * q3 * 0.3;
+
+// Vignette
+float vig = 1.0 - length(uv - 0.5) * 0.8;
+col *= vig;
+
+// Dithering to prevent banding on TV
+float dith = (tex2D(sampler_noise_lq, uv * texsize.xy / 256.0).x - 0.5) / 128.0;
+col += dith;
+
+return float4(col, 1.0);
+`

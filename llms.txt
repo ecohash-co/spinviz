@@ -1,0 +1,18 @@
+# SpinViz
+
+> SpinViz is a music visualizer for Android TV and Apple TV that plays music as a
+> synchronized Sendspin player from Music Assistant. It renders projectM
+> (MilkDrop-compatible) and custom visuals that react to the real audio. It
+> collects no data, requires no account, and works only on the user's local
+> network.
+
+## Setup
+
+- [SpinViz + Music Assistant setup guide](https://github.com/ecohash-co/spinviz/blob/main/AGENT-SETUP.md): Requirements, network facts (mDNS `_sendspin._tcp`, TCP 8928/8927, UDP 5353), step-by-step install and configuration, verification, comfort controls, troubleshooting, and a machine-readable facts block at the top. Written for people and for AI agents.
+- [Plain-markdown copy of the setup guide](https://raw.githubusercontent.com/ecohash-co/spinviz/main/AGENT-SETUP.md): Same content as raw Markdown, for agents that prefer it.
+
+## Optional
+
+- [Privacy policy](https://ecohash.co/spinviz/privacy/): SpinViz collects no data.
+- [Project page](https://github.com/ecohash-co/spinviz): Showcase, screenshots, privacy policy, and open-source license information.
+- [Music Assistant](https://music-assistant.io/): The self-hosted music server SpinViz plays through. Its Sendspin provider is built in and enabled by default.

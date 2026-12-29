@@ -1,0 +1,78 @@
+{
+  "material": "cafe",
+  "_comment": "CAF\u00c9 CON LECHE \u2014 espresso cup with a thin cortado pour. Coffee dominates; milk is translucent brown wisps, never a white flood. Dye dissipates into the brew.",
+  "sim": {
+    "dye_max": 1.8,
+    "curl_min": 8.0,
+    "curl_max": 32.0,
+    "dye_dissipation_loud": 1.55,
+    "dye_dissipation_calm": 0.55,
+    "vel_dissipation_calm": 1.35,
+    "splat_radius": 0.014,
+    "splat_force": 2200.0
+  },
+  "display": {
+    "bloom_threshold": 0.0,
+    "bloom_intensity": 0.14,
+    "base_glow": 0.05,
+    "vignette": 0.34,
+    "exposure": 1.02,
+    "dither": 0.35,
+    "glow_a": [
+      0.045,
+      0.024,
+      0.012
+    ],
+    "glow_b": [
+      0.1,
+      0.052,
+      0.024
+    ]
+  },
+  "conductor": {
+    "hue_quantize": 2.0,
+    "walker_hue_spread": 0.08,
+    "pulse_arms": 4,
+    "pulse_arms_low": 3,
+    "pulse_force_min": 160.0,
+    "pulse_force_max": 520.0,
+    "pulse_radius_scale": 3.6,
+    "pulse_dye_dim": 0.85,
+    "walker_dye_floor": 0.02,
+    "walker_dye_music": 0.22,
+    "burst_dye": 0.32,
+    "burst_radius_scale": 1.8,
+    "calm_intensity": 0.06,
+    "calm_speed": 0.55,
+    "calm_curl": 11.0,
+    "pulse_strength_bass": 1.635,
+    "calm_walkers": 1.0,
+    "walker_force_floor": 0.32,
+    "dye_bias_slow": 0.12,
+    "silence_delay": 1.4,
+    "silence_blend": 1.2,
+    "walker_speed_base": 0.09,
+    "walker_speed_music": 0.48,
+    "pulse_strength_base": 0.049
+  },
+  "palettes": [
+    {
+      "name": "Espresso",
+      "h0": 0.05,
+      "h1": 0.07,
+      "sat": 0.42
+    },
+    {
+      "name": "Ristretto",
+      "h0": 0.04,
+      "h1": 0.06,
+      "sat": 0.38
+    },
+    {
+      "name": "Cortado",
+      "h0": 0.06,
+      "h1": 0.09,
+      "sat": 0.34
+    }
+  ]
+}

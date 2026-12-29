@@ -1,0 +1,80 @@
+{
+  "material": "smoke",
+  "sim": {
+    "splat_force": 11000.0,
+    "dye_max": 1.6,
+    "vel_dissipation_calm": 1.6,
+    "vel_dissipation_loud": 0.15,
+    "dye_dissipation_calm": 1.1,
+    "dye_dissipation_loud": 0.9,
+    "curl_min": 3.0,
+    "curl_max": 50.0
+  },
+  "display": {
+    "bloom_threshold": 0.85,
+    "bloom_intensity": 0.42,
+    "base_glow": 0.2,
+    "exposure": 1.25,
+    "glow_a": [
+      0.34,
+      0.34,
+      0.36
+    ],
+    "glow_b": [
+      0.13,
+      0.145,
+      0.19
+    ]
+  },
+  "conductor": {
+    "walker_dye_floor": 0.04,
+    "walker_dye_music": 0.34,
+    "pulse_dye_dim": 0.6,
+    "burst_dye": 0.4,
+    "calm_intensity": 0.2,
+    "calm_curl": 0.5,
+    "walker_x_amp": 0.4,
+    "walker_y_amp": 0.14,
+    "walker_y_center": 0.26,
+    "buoyancy_bass": 210.0,
+    "buoyancy_floor": 30.0,
+    "buoyancy_calm": 34.0,
+    "pulse_ember": 0.85,
+    "burst_ember": 0.6,
+    "ember_hue": 0.045,
+    "ember_sat": 0.95,
+    "calm_walkers": 2.0,
+    "walker_radius_calm": 0.14,
+    "silence_slow_gate": 0.28,
+    "silence_delay": 0.7,
+    "silence_blend": 1.2,
+    "pulse_strength_base": 0.04,
+    "pulse_strength_bass": 1.346
+  },
+  "palettes": [
+    {
+      "name": "Smoke Body",
+      "h0": 0.58,
+      "h1": 0.62,
+      "sat": 0.05
+    },
+    {
+      "name": "Smoke Ash",
+      "h0": 0.6,
+      "h1": 0.66,
+      "sat": 0.035
+    },
+    {
+      "name": "Smoke Silver",
+      "h0": 0.56,
+      "h1": 0.6,
+      "sat": 0.04
+    },
+    {
+      "name": "Smoke Cool",
+      "h0": 0.55,
+      "h1": 0.6,
+      "sat": 0.07
+    }
+  ]
+}

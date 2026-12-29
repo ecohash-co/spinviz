@@ -1,0 +1,131 @@
+MILKDROP_PRESET_VERSION=201
+PSVERSION=2
+PSVERSION_WARP=2
+PSVERSION_COMP=2
+[preset00]
+fRating=5.000000
+fGammaAdj=1.000000
+fDecay=1.000000
+fVideoEchoZoom=1.000000
+fVideoEchoAlpha=0.000000
+nVideoEchoOrientation=0
+nWaveMode=0
+bAdditiveWaves=0
+bWaveDots=0
+bWaveThick=0
+bModWaveAlphaByVolume=0
+bMaximizeWaveColor=0
+bTexWrap=1
+bDarkenCenter=0
+bRedBlueStereo=0
+bBrighten=0
+bDarken=0
+bSolarize=0
+bInvert=0
+fWaveAlpha=0.000000
+fWaveScale=1.000000
+fWaveSmoothing=0.500000
+fWaveParam=0.000000
+fModWaveAlphaStart=0.750000
+fModWaveAlphaEnd=0.950000
+fWarpAnimSpeed=1.000000
+fWarpScale=1.000000
+fZoomExponent=1.400000
+fShader=0.000000
+zoom=1.003200
+rot=0.000000
+cx=0.500000
+cy=0.500000
+dx=0.000000
+dy=0.000000
+warp=0.000000
+sx=1.000000
+sy=1.000000
+wave_r=0.000000
+wave_g=0.000000
+wave_b=0.000000
+wave_x=0.500000
+wave_y=0.500000
+ob_size=0.000000
+ob_r=0.000000
+ob_g=0.000000
+ob_b=0.000000
+ob_a=0.000000
+ib_size=0.000000
+ib_r=0.000000
+ib_g=0.000000
+ib_b=0.000000
+ib_a=0.000000
+nMotionVectorsX=0.000000
+nMotionVectorsY=0.000000
+mv_dx=0.000000
+mv_dy=0.000000
+mv_l=0.000000
+mv_r=0.000000
+mv_g=0.000000
+mv_b=0.000000
+mv_a=0.000000
+per_frame_init_1=pb=0; pe=0.5; clk=0; phu=0;
+per_frame_1=df = pow(0.90, 30/max(fps,10));
+per_frame_2=ds = pow(0.985, 30/max(fps,10));
+per_frame_3=pb = pb*df + (1-df)*min(bass_att,3);
+per_frame_4=pe = pe*ds + (1-ds)*min((bass_att+mid_att+treb_att)*0.333,3);
+per_frame_5=clk = clk + (0.20 + 0.55*min(pe,2))/max(fps,10);
+per_frame_6=clk = clk - 6283.185307*above(clk,6283.185307);
+per_frame_7=phu = phu + (0.002 + 0.004*min(pe,2))/max(fps,10);
+per_frame_8=phu = phu - int(phu);
+per_frame_9=zoom = 1.0011 + 0.0010*min(pb,2);
+per_frame_10=q1 = min(pb,2); q4 = clk; q7 = phu; q8 = min(pe,2);
+per_pixel_1=zoom = zoom + rad*0.004;
+per_pixel_2=rot = 0.00035*sin(q4*0.07)*(1-rad);
+wavecode_0_enabled=1
+wavecode_0_samples=180
+wavecode_0_sep=0
+wavecode_0_bSpectrum=0
+wavecode_0_bUseDots=1
+wavecode_0_bDrawThick=1
+wavecode_0_bAdditive=1
+wavecode_0_scaling=1.000000
+wavecode_0_smoothing=0.400000
+wavecode_0_r=1.000000
+wavecode_0_g=1.000000
+wavecode_0_b=1.000000
+wavecode_0_a=1.000000
+wave_0_per_point1=tm = q4*0.55 - sample*0.85;
+wave_0_per_point2=x = 0.5 + 0.42*sin(tm*1.07 + 0.4)*cos(tm*0.31);
+wave_0_per_point3=y = 0.5 + 0.38*cos(tm*0.91 + 1.1);
+wave_0_per_point4=a = (0.04 + 0.06*min(q1,1.5))*(1-sample)*(1-sample);
+wave_0_per_point5=r = 0.85; g = 0.90; b = 1.00;
+warp_1=`shader_body
+warp_2=`{
+warp_3=`    float2 sp = uv - 0.5*texsize.zw;
+warp_4=`    float3 col = tex2D(sampler_main, sp).xyz;
+warp_5=`    col = lerp(col, GetBlur1(sp), 0.06);
+warp_6=`    float s1 = smoothstep(0.9972, 0.9996, tex2D(sampler_noise_hq, uv_orig*7.4 + float2(q4*0.0012, 0.13)).x);
+warp_7=`    float s2 = smoothstep(0.9980, 0.9998, tex2D(sampler_noise_hq, uv_orig*13.0 + float2(-q4*0.0018, 0.71)).x);
+warp_8=`    col += s1*0.045*float3(0.75, 0.82, 1.00);
+warp_9=`    col += s2*0.070*float3(1.00, 0.94, 0.86);
+warp_10=`    col = col*0.978 - 0.0010;
+warp_11=`    float2 dith = uv_orig*texsize.xy*texsize_noise_lq.zw + rand_frame.xy;
+warp_12=`    col += (tex2D(sampler_noise_lq, dith).xyz - 0.5)*0.0010;
+warp_13=`    ret = max(col, float3(0.0, 0.0, 0.0));
+warp_14=`}
+comp_1=`shader_body
+comp_2=`{
+comp_3=`    float axy = texsize.x/texsize.y;
+comp_4=`    float2 pp = uv - 0.5;
+comp_5=`    pp.x *= axy;
+comp_6=`    float3 fbk = tex2D(sampler_main, uv).xyz;
+comp_7=`    float3 b1 = GetBlur1(uv);
+comp_8=`    float3 col = float3(0.006, 0.008, 0.018);
+comp_9=`    col += fbk*0.90 + b1*0.25;
+comp_10=`    float sFar = smoothstep(0.996, 0.9995, tex2D(sampler_noise_hq, uv*5.2 + float2(q4*0.006, 0.21)).x);
+comp_11=`    float hide = saturate(1.0 - lum(fbk)*3.0);
+comp_12=`    col += sFar*hide*0.22*float3(0.70, 0.78, 1.00);
+comp_13=`    col *= 0.90 + 0.06*min(q8, 1.6);
+comp_14=`    col = 1.0 - exp(-2.4*col);
+comp_15=`    float vig = saturate(1.0 - dot(pp, pp)*0.38);
+comp_16=`    col *= vig;
+comp_17=`    col += (tex2D(sampler_noise_lq, uv*texsize.xy*texsize_noise_lq.zw + rand_frame.zw).x - 0.5)/192.0;
+comp_18=`    ret = col;
+comp_19=`}

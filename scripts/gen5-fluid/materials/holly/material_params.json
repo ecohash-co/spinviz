@@ -1,0 +1,90 @@
+{
+  "material": "holly",
+  "_comment": "HOLLY BERRY \u2014 Christmas greens and reds as pigment on WHITE cotton paper. Two registers, both live at once: hue_quantize 2 samples the palette window at u=0.25 and u=0.75, and the window is chosen so those two quantiles land on green (0.33) and red (0.98) rather than on intermediate hues. Pigment is read through Beer-Lambert absorbance over a bright cold-white sheet (see display_holly.frag) \u2014 the engine's luminous dye convention is untouched, only the display pass knows about paper. Reeds of gold glitter ride the bloom path. Deep saturated pigment, crisp tide lines, paper never stains gray. WALKER SPREAD: hue_quantize 2 snaps the window position into two registers. walker_hue_spread offsets the walkers across that window, so a spread of 0.36 makes them STRADDLE the register boundary instead of all landing in one bucket: green and red are on the sheet at the SAME time, which is what makes it read as holly rather than as alternating single-hue washes.",
+  "sim": {
+    "dye_clamp_hue": 1.0,
+    "dye_max": 1.35,
+    "splat_radius": 0.011,
+    "splat_force": 3600.0,
+    "vel_dissipation_calm": 2.2,
+    "vel_dissipation_loud": 0.22,
+    "dye_dissipation_calm": 0.42,
+    "dye_dissipation_loud": 1.7,
+    "curl_min": 6.0,
+    "curl_max": 34.0
+  },
+  "display": {
+    "bloom_threshold": 0.0,
+    "bloom_intensity": 0.26,
+    "base_glow": 0.22,
+    "vignette": 0.1,
+    "exposure": 1.16,
+    "dither": 0.35,
+    "glow_a": [
+      0.965,
+      0.972,
+      0.98
+    ],
+    "glow_b": [
+      0.9,
+      0.918,
+      0.938
+    ]
+  },
+  "conductor": {
+    "hue_quantize": 4.0,
+    "walker_hue_spread": 0.375,
+    "pulse_arms": 5,
+    "pulse_arms_low": 4,
+    "pulse_force_min": 240.0,
+    "pulse_force_max": 760.0,
+    "pulse_radius_scale": 4.2,
+    "pulse_dye_dim": 1.0,
+    "walker_dye_floor": 0.015,
+    "walker_dye_music": 0.3,
+    "burst_dye": 0.55,
+    "burst_radius_scale": 2.4,
+    "burst_flux_gate": 3.0,
+    "burst_refractory": 16.0,
+    "burst_splats_min": 5,
+    "burst_splats_max": 9,
+    "burst_vel": 150.0,
+    "burst_disc_radius": 0.24,
+    "calm_intensity": 0.05,
+    "calm_speed": 0.7,
+    "calm_curl": 14.0,
+    "pulse_strength_bass": 1.683,
+    "calm_walkers": 1.0,
+    "walker_force_floor": 0.3,
+    "dye_bias_slow": 0.05,
+    "silence_delay": 1.2,
+    "silence_blend": 1.3,
+    "walker_speed_base": 0.1,
+    "walker_speed_music": 0.52,
+    "palette_fade": 0.1,
+    "temp_drift": 0.0,
+    "hue_value_ramp": 0.0,
+    "hue_sat_ramp": 0.0,
+    "pulse_strength_base": 0.05
+  },
+  "palettes": [
+    {
+      "name": "Crimson, Gold, Holly, Silver",
+      "h0": 0.853,
+      "h1": 1.654,
+      "sat": 0.86
+    },
+    {
+      "name": "Berry, Amber, Pine, Frost",
+      "h0": 0.82,
+      "h1": 1.62,
+      "sat": 0.86
+    },
+    {
+      "name": "Scarlet, Brass, Fir, Ice",
+      "h0": 0.88,
+      "h1": 1.68,
+      "sat": 0.86
+    }
+  ]
+}

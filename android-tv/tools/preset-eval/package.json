@@ -1,0 +1,18 @@
+{
+  "name": "preset-eval",
+  "version": "1.0.0",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "description": "",
+  "dependencies": {
+    "butterchurn": "^2.6.7",
+    "butterchurn-presets": "^2.4.7",
+    "milkdrop-preset-converter": "^0.1.2",
+    "milkdrop-preset-utils": "^0.2.1"
+  }
+}

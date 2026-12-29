@@ -1,0 +1,17 @@
+{
+  "platform": "tvos-simulator",
+  "host": "build-mac",
+  "udid": "4303592E-B3E7-418B-B820-5499C30C019B",
+  "bundle": "co.ecohash.spinviz.SpinVizTV",
+  "installed": "Bundle = \"file:///Users/agent/Library/Developer/CoreSimulator/Devices/4303592E-B3E7-418B-B820-5499C30C019B/data/Containers/Bundle/Application/218FF946-DD7F-4402-991F-324F0D1070A5/SpinVizTV.app/\";\n        CFBundleShortVersionString = \"1.0\";\n        CFBundleVersion = 69;\n        Bundle = \"file:///Library/Developer/CoreSimulator/Volumes/tvOS_23K51/Library/Developer/CoreSimulator/Profiles/Runtimes/tvOS%2026.2.simruntime/Contents/Resources/RuntimeRoot/Applications/NowPlayingCap.app/\";",
+  "state": "fluid-aurora",
+  "launch": "xcrun simctl terminate 4303592E-B3E7-418B-B820-5499C30C019B co.ecohash.spinviz.SpinVizTV 2>/dev/null; sleep 1; xcrun simctl launch 4303592E-B3E7-418B-B820-5499C30C019B co.ecohash.spinviz.SpinVizTV -spinviz.vibeId ambient -spinviz.cinematicAmbient YES -spinviz.vibeShuffleMode off -spinviz.vibeShuffleDuration 45 -spinviz.autoDemo YES -spinviz.showNowPlayingOverlay NO -spinviz.serverAddress '' -spinviz.navHintDismissed YES -spinviz.fluidMaterial aurora",
+  "pid_line": "co.ecohash.spinviz.SpinVizTV: 4225",
+  "delay_s": 34.0,
+  "captured_at": "2026-12-28T14:02:37-0600",
+  "note": "simulator renders on the Mac GPU; visual performance != Apple TV hardware",
+  "raw_png": "./scripts/gen5-native/harness/device_cert/captures/20261228-140235-tvos-fluid-aurora/raw.png",
+  "golden_png": "./scripts/gen5-native/harness/device_cert/captures/20261228-140235-tvos-fluid-aurora/fluid-aurora.png",
+  "golden_bytes": 286164,
+  "raw_bytes": 5744814
+}

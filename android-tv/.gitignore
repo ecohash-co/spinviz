@@ -1,0 +1,37 @@
+*.iml
+.gradle/
+.gradle-cache/
+/local.properties
+.idea/
+/build/
+/app/build/
+/sendspin-core/build/
+/visualizer-core/build/
+/projectm-renderer/build/
+/captures
+.externalNativeBuild
+.cxx
+local.properties
+.build-history.log
+# Gradle wrapper is committed (./gradlew works out of the box);
+# the wrapper jar + properties live in gradle/wrapper/.
+/gradle/**/build/
+/gradle/.tmp/
+# Signing
+*.jks
+*.keystore
+keystore.properties
+tools/preset-eval/node_modules/
+tools/preset-eval/package-lock.json
+tools/preset-eval/eel_test.json
+tools/preset-eval/current_preset.json
+/common-logging/build/
+
+# Local backup of 4.1.0 prebuilt binaries (kept for diff/rollback; not shipped).
+/projectm-renderer/src/main/jniLibs.4.1.0-baseline/
+
+# Vendored submodule build outputs (cross-compile artefacts).
+/projectm-upstream/build-android-*/
+
+# Vibe-classifier venv (created by run.sh on demand).
+/tools/vibe-classifier/.venv/

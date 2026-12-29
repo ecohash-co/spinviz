@@ -1,0 +1,144 @@
+MILKDROP_PRESET_VERSION=201
+PSVERSION=3
+PSVERSION_WARP=2
+PSVERSION_COMP=0
+[preset00]
+fRating=5.000000
+fGammaAdj=2.000000
+fDecay=0.965000
+fVideoEchoZoom=1.000000
+fVideoEchoAlpha=0.000000
+nVideoEchoOrientation=0
+nWaveMode=0
+bAdditiveWaves=0
+bWaveDots=0
+bWaveThick=0
+bModWaveAlphaByVolume=0
+bMaximizeWaveColor=0
+bTexWrap=1
+bDarkenCenter=0
+fWaveAlpha=0.000000
+fWaveScale=1.000000
+fWaveSmoothing=0.920000
+fWarpAnimSpeed=1.000000
+fWarpScale=1.000000
+fZoomExponent=1.000000
+fShader=0.000000
+zoom=1.001000
+rot=0.000000
+cx=0.500000
+cy=0.500000
+dx=0.000000
+dy=0.000000
+warp=0.008000
+sx=1.000000
+sy=1.000000
+wave_r=0.500000
+wave_g=0.600000
+wave_b=0.800000
+wave_x=0.500000
+wave_y=0.500000
+ob_size=0.000000
+ob_r=0.000000
+ob_g=0.000000
+ob_b=0.000000
+ob_a=0.000000
+ib_size=0.000000
+ib_r=0.000000
+ib_g=0.000000
+ib_b=0.000000
+ib_a=0.000000
+nMotionVectorsX=0.000000
+nMotionVectorsY=0.000000
+mv_dx=0.000000
+mv_dy=0.000000
+mv_l=0.000000
+mv_r=0.000000
+mv_g=0.000000
+mv_b=0.000000
+mv_a=0.000000
+per_frame_init_1=q1 = 0.0; q2 = 0.0; q3 = 0.0; q4 = 0.0; q5 = 0.0;
+per_frame_1=q1 = q1 * 0.94 + bass * 0.06;
+per_frame_2=q2 = q2 * 0.92 + mid * 0.08;
+per_frame_3=q3 = q3 * 0.90 + treb * 0.10;
+per_frame_4=q4 = q4 + 0.0015;
+per_frame_5=q5 = q5 + 0.0008;
+per_frame_6=vol = max(bass, max(mid, treb));
+per_frame_7=fDecay = 0.965 - (q1 * 0.015);
+per_frame_8=q1 = saturate(q1); q2 = saturate(q2); q3 = saturate(q3);
+void main()
+{
+    float2 p = uv;
+    
+    // Soft swirl based on smoothed bass (q1) and time
+    float angle = dot(p, vec2(6.28)) + q4;
+    float s = sin(angle * 0.5);
+    float c = cos(angle * 0.5);
+    mat2 rot = mat2(c, -s, s, c);
+    
+    // Displacement driven by smoothed mid frequencies (q2)
+    float2 offset = vec2(sin(q5 * 3.14 + p.x * 4.0), cos(q5 * 3.14 + p.y * 4.0)) * 0.05 * q2;
+    
+    p = (p - 0.5) * rot;
+    p = p + 0.5 + offset;
+    
+    // Sample the previous frame with a slight scale for "zooming" feedback
+    // k controls the trail length: 1.0 = no trail, < 1.0 = zoom out/trails
+    float k = 1.0 - (0.02 + q1 * 0.05);
+    p = (p - 0.5) * k + 0.5;
+    
+    vec4 prev = tex2D(sampler_main, p);
+    
+    // Attenuate to create fade/trail
+    ret = prev * 0.95;
+}
+`
+void main()
+{
+    float2 p = uv;
+    
+    // --- Impressionist Color Mapping ---
+    
+    // Base sky gradient (soft blues/lavenders) driven by time and bass
+    float skyT = p.y + sin(q4 * 0.5) * 0.1;
+    vec3 col = mix(vec3(0.1, 0.15, 0.25), vec3(0.4, 0.3, 0.5), smoothstep(0.0, 1.0, skyT));
+    
+    // "Water" reflection (warm golds/soft whites) reacting to bass (q1)
+    float waterLine = 0.5 + sin(q4 * 0.2) * 0.1;
+    float dist = abs(p.y - waterLine);
+    float waterGlow = exp(-dist * 8.0) * (0.5 + q1 * 0.5);
+    col += vec3(0.9, 0.7, 0.4) * waterGlow * 0.3;
+    
+    // --- Feedback Sampling (The "Paint") ---
+    
+    // Sample main texture with slight blur for soft edges
+    vec4 feedback = tex2D(sampler_main, p);
+    
+    // Blend feedback with the base scene
+    // High bass (q1) increases contrast/brightness of the "paint"
+    float intensity = length(feedback.rgb);
+    col = mix(col, feedback.rgb, 0.8 + q1 * 0.2);
+    
+    // --- Mid Frequency Accents (q2) ---
+    // Add subtle "clouds" or soft blooms based on mids
+    float cloud = sin(p.x * 10.0 + q4) * sin(p.y * 10.0 - q4 * 0.5);
+    cloud = smoothstep(0.3, 0.8, cloud) * q2;
+    col += vec3(0.2, 0.3, 0.4) * cloud * 0.15;
+    
+    // --- High Frequency Sparkle (q3) ---
+    // Rare, sharp highlights only when treble is present
+    float sparkle = pow(fract(sin(dot(p * 100.0, vec2(12.9898, 78.233))) * 43758.5453), 20.0);
+    col += vec3(1.0) * sparkle * q3 * 0.5;
+    
+    // --- Vignette ---
+    float vig = 1.0 - length(p - 0.5) * 0.8;
+    col *= vig;
+    
+    // --- Dithering (Anti-Banding) ---
+    float dither = (tex2D(sampler_noise_lq, uv * texsize.xy / 256.0).x - 0.5) / 128.0;
+    col += dither;
+    
+    // --- Final Output ---
+    ret = vec4(saturate(col), 1.0);
+}
+`

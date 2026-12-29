@@ -1,0 +1,137 @@
+MILKDROP_PRESET_VERSION=201
+PSVERSION=2
+PSVERSION_WARP=2
+PSVERSION_COMP=2
+[preset00]
+fRating=5.000000
+fGammaAdj=1.000000
+fDecay=0.950000
+fVideoEchoZoom=1.000000
+fVideoEchoAlpha=0.000000
+nVideoEchoOrientation=0
+nWaveMode=1
+bAdditiveWaves=0
+bWaveDots=0
+bWaveThick=0
+bModWaveAlphaByVolume=0
+bMaximizeWaveColor=0
+bTexWrap=0
+bDarkenCenter=0
+bRedBlueStereo=0
+bBrighten=0
+bDarken=0
+bSolarize=0
+bInvert=0
+fWaveAlpha=0.000000
+fWaveScale=0.000000
+fWaveSmoothing=0.000000
+fWaveParam=0.000000
+fModWaveAlphaStart=0.000000
+fModWaveAlphaEnd=0.000000
+fWarpAnimSpeed=0.500000
+fWarpScale=1.000000
+fZoomExponent=1.000000
+fShader=0.000000
+zoom=1.000000
+rot=0.000000
+cx=0.500000
+cy=0.500000
+dx=0.000000
+dy=0.000000
+warp=0.000000
+sx=1.000000
+sy=1.000000
+wave_r=0.000000
+wave_g=0.000000
+wave_b=0.000000
+wave_x=0.500000
+wave_y=0.500000
+ob_size=0.000000
+ob_r=0.000000
+ob_g=0.000000
+ob_b=0.000000
+ob_a=0.000000
+ib_size=0.000000
+ib_r=0.000000
+ib_g=0.000000
+ib_b=0.000000
+ib_a=0.000000
+nMotionVectorsX=0.000000
+nMotionVectorsY=0.000000
+mv_dx=0.000000
+mv_dy=0.000000
+mv_l=0.000000
+mv_r=0.000000
+mv_g=0.000000
+mv_b=0.000000
+mv_a=0.000000
+per_frame_1=q1 = q1*0.98 + bass*0.02;
+per_frame_2=q2 = q2*0.95 + mid*0.05;
+per_frame_3=q3 = q3*0.90 + treb*0.10;
+per_frame_4=q4 = frac(q4 + 0.001*(0.5+q2*0.5));
+warp_1=`shader_body
+warp_2=`{
+warp_3=`    float2 p = uv;
+warp_4=`    // Slow rotation based on smoothed audio and time
+warp_5=`    float angle = q4 * 6.28;
+warp_6=`    float s = sin(angle);
+warp_7=`    float c = cos(angle);
+warp_8=`    // Polar transform center
+warp_9=`    p -= 0.5;
+warp_10=`    float r = length(p);
+warp_11=`    float theta = atan2(p.y, p.x);
+warp_12=`    // Audio-reactive zoom/spiral
+warp_13=`    theta += q1 * 0.5;
+warp_14=`    r += q2 * 0.02;
+warp_15=`    p = float2(cos(theta), sin(theta)) * r;
+warp_16=`    p += 0.5;
+warp_17=`    // Sample previous frame
+warp_18=`    float3 prev = tex2D(sampler_main, p).xyz;
+warp_19=`    // Feedback decay (creates trails)
+warp_20=`    ret = prev * 0.97; 
+warp_21=`}
+comp_1=`shader_body
+comp_2=`{
+comp_3=`    float t = time * 0.05;
+comp_4=`    // Smoothed Audio Envelopes (from per_frame)
+comp_5=`    float bassEnv = q1; // 0.0 - 1.0 smoothed
+comp_6=`    float midEnv = q2;  // 0.0 - 1.0 smoothed
+comp_7=`    float trebEnv = q3; // 0.0 - 1.0 smoothed
+comp_8=`    float phase = q4;
+comp_9=`    // Pool Colors
+comp_10=`    float3 deepWater = float3(0.01, 0.03, 0.08);
+comp_11=`    float3 shallowWater = float3(0.02, 0.12, 0.18);
+comp_12=`    float3 highlight = float3(0.1, 0.4, 0.6);
+comp_13=`    float3 surface = float3(0.05, 0.2, 0.35);
+comp_14=`    // Base Gradient
+comp_15=`    float3 color = lerp(deepWater, shallowWater, uv.y);
+comp_16=`    // Caustic Generation using noise distortion
+comp_17=`    float2 uvCaustic = uv * 2.5;
+comp_18=`    float2 noiseUV = uvCaustic + phase + t;
+comp_19=`    // Layer 1: Large slow caustics
+comp_20=`    float n1 = tex2D(sampler_noise_lq, noiseUV + midEnv * 0.5).x;
+comp_21=`    float c1 = pow(n1, 3.0);
+comp_22=`    // Layer 2: Distorted detail
+comp_23=`    float2 noiseUV2 = noiseUV * 1.5 + float2(c1, c1) * 0.5;
+comp_24=`    float n2 = tex2D(sampler_noise_mq, noiseUV2 + phase * 2.0).x;
+comp_25=`    float c2 = pow(n2, 4.0);
+comp_26=`    // Combine Caustics
+comp_27=`    float causticPattern = max(c1 * 0.7, c2 * 0.5);
+comp_28=`    // Reactivity
+comp_29=`    // Bass widens the glow (shallow water brightness)
+comp_30=`    float brightness = 0.5 + bassEnv * 0.5;
+comp_31=`    color = lerp(deepWater, surface, brightness * 0.6);
+comp_32=`    // Apply Caustics
+comp_33=`    float3 causticCol = highlight * causticPattern * (0.4 + trebEnv * 0.6);
+comp_34=`    color += causticCol;
+comp_35=`    // Subtle shimmer from treble
+comp_36=`    float shimmer = pow(causticPattern, 6.0) * trebEnv;
+comp_37=`    color += float3(0.2, 0.4, 0.5) * shimmer;
+comp_38=`    // Vignette
+comp_39=`    float2 vc = uv - 0.5;
+comp_40=`    color *= 1.0 - dot(vc, vc) * 0.8;
+comp_41=`    // Ordered Dithering for TV Banding prevention
+comp_42=`    float dither = (tex2D(sampler_noise_lq, uv * texsize.xy / 128.0).x - 0.5) / 128.0;
+comp_43=`    color += dither;
+comp_44=`    ret = color;
+comp_45=`}

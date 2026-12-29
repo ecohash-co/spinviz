@@ -1,0 +1,139 @@
+MILKDROP_PRESET_VERSION=201
+PSVERSION=2
+PSVERSION_WARP=2
+PSVERSION_COMP=2
+[preset00]
+fRating=5.000000
+fGammaAdj=1.000000
+fDecay=1.000000
+fVideoEchoZoom=1.000000
+fVideoEchoAlpha=0.000000
+nVideoEchoOrientation=0
+nWaveMode=0
+bAdditiveWaves=0
+bWaveDots=0
+bWaveThick=0
+bModWaveAlphaByVolume=0
+bMaximizeWaveColor=0
+bTexWrap=0
+bDarkenCenter=0
+bRedBlueStereo=0
+bBrighten=0
+bDarken=0
+bSolarize=0
+bInvert=0
+fWaveAlpha=0.000000
+fWaveScale=1.000000
+fWaveSmoothing=0.500000
+fWaveParam=0.000000
+fModWaveAlphaStart=0.750000
+fModWaveAlphaEnd=0.950000
+fWarpAnimSpeed=1.000000
+fWarpScale=1.000000
+fZoomExponent=1.000000
+fShader=0.000000
+zoom=1.000000
+rot=0.000000
+cx=0.500000
+cy=0.500000
+dx=0.000000
+dy=0.000000
+warp=0.000000
+sx=1.000000
+sy=1.000000
+wave_r=0.500000
+wave_g=0.500000
+wave_b=0.500000
+wave_x=0.500000
+wave_y=0.500000
+ob_size=0.000000
+ob_r=0.000000
+ob_g=0.000000
+ob_b=0.000000
+ob_a=0.000000
+ib_size=0.000000
+ib_r=0.000000
+ib_g=0.000000
+ib_b=0.000000
+ib_a=0.000000
+nMotionVectorsX=0.000000
+nMotionVectorsY=0.000000
+mv_dx=0.000000
+mv_dy=0.000000
+mv_l=0.000000
+mv_r=0.000000
+mv_g=0.000000
+mv_b=0.000000
+mv_a=0.000000
+per_frame_1=dt = 1/max(fps,15);
+per_frame_2=sb = sb*0.96 + bass_att*0.04; sm = sm*0.96 + mid_att*0.04; st = st*0.94 + treb_att*0.06;
+per_frame_3=en = (sb+sm+st)*0.3333;
+per_frame_4=clk = clk + dt*(0.35 + 0.65*min(en,2));
+per_frame_5=q1=sb; q2=sm; q3=st; q4=en; q5=clk;
+wavecode_0_enabled=1
+wavecode_0_samples=48
+wavecode_0_sep=0
+wavecode_0_bSpectrum=0
+wavecode_0_bUseDots=1
+wavecode_0_bDrawThick=1
+wavecode_0_bAdditive=1
+wavecode_0_scaling=1.000000
+wavecode_0_smoothing=0.000000
+wavecode_0_r=1.000000
+wavecode_0_g=0.850000
+wavecode_0_b=0.550000
+wavecode_0_a=0.300000
+wave_0_per_point1=sd = sample*61.7;
+wave_0_per_point2=rise = q5*(0.010 + 0.008*sin(sd*3.1)) + sd*0.713;
+wave_0_per_point3=yy = rise - floor(rise);
+wave_0_per_point4=x = 0.05 + 0.90*(0.5 + 0.5*sin(sd*17.3)) + 0.012*sin(q5*0.9 + sd*7.0);
+wave_0_per_point5=y = 1.0 - yy;
+wave_0_per_point6=a = 0.30*min(1, yy*6)*min(1, (1-yy)*6)*(0.70 + 0.30*min(q3,1.5));
+warp_1=`shader_body
+warp_2=`{
+warp_3=`    // gentle canopy sway on the mote trails
+warp_4=`    float2 pp = uv;
+warp_5=`    float swy = tex2D(sampler_noise_lq, float2(uv.y*2.0, q5*0.02)).x - 0.5;
+warp_6=`    pp.x += swy*0.0024;
+warp_7=`    pp.y += 0.0002;
+warp_8=`    ret = tex2D(sampler_main, pp).xyz*0.90;
+warp_9=`}
+comp_1=`shader_body
+comp_2=`{
+comp_3=`    float aR = texsize.x/texsize.y;
+comp_4=`    float2 pp = (uv - 0.5)*float2(aR, 1.0);
+comp_5=`    // low sun upper-left
+comp_6=`    float2 sp = pp - float2(-0.38, -0.32);
+comp_7=`    float sd = length(sp);
+comp_8=`    float tt = q5*0.010;
+comp_9=`    float swell = saturate(q1 - 0.8);
+comp_10=`    // continuous multi-octave foliage field - soft billowing leaf masses, no hard patches
+comp_11=`    float L1 = tex2D(sampler_noise_mq, uv*float2(0.25*aR, 0.25) + float2(tt*0.7, tt*0.09) + 3.7).x;
+comp_12=`    float L2 = tex2D(sampler_noise_mq, uv*float2(0.50*aR, 0.50) + float2(-tt*1.1, tt*0.15)).x;
+comp_13=`    float ltx = tex2D(sampler_noise_hq, uv*float2(1.40*aR, 1.40) + float2(tt*2.2, tt*0.3) + 5.1).x;
+comp_14=`    float fol = saturate(0.36*L1 + 0.30*L2 + 0.26*ltx);
+comp_15=`    float shade = pow(fol, 2.2);
+comp_16=`    float3 lit = lerp(float3(0.095, 0.185, 0.070), float3(0.30, 0.34, 0.12), exp(-sd*sd*1.8));
+comp_17=`    float3 col = lerp(float3(0.016, 0.038, 0.022), lit, shade);
+comp_18=`    // golden radiance pooled tightly around the sun, breathing with the low end
+comp_19=`    col += float3(1.00, 0.88, 0.60)*exp(-sd*sd*2.2)*(0.55 + 0.18*swell)*(0.30 + 0.70*shade);
+comp_20=`    col += float3(1.00, 0.85, 0.50)*exp(-sd*sd*7.0)*0.55;
+comp_21=`    // broad slowly-wheeling beams (low harmonics of angle: seamless, soft)
+comp_22=`    float th = atan2(sp.y, sp.x);
+comp_23=`    float rays = pow(0.5 + 0.5*cos(th*3.0 - q5*0.06), 6.0)*0.7
+comp_24=`               + pow(0.5 + 0.5*cos(th*5.0 + 1.7 + q5*0.04), 10.0)*0.5;
+comp_25=`    col += float3(0.95, 0.78, 0.42)*rays*exp(-sd*1.6)*smoothstep(0.03, 0.14, sd)*(0.45 + 0.25*swell);
+comp_26=`    // soft bokeh dapples, strictly inside the pool of sunlight
+comp_27=`    float dap = tex2D(sampler_noise_hq, uv*float2(1.3*aR, 1.3) + float2(tt*2.6, -tt*0.4) + 8.8).x;
+comp_28=`    float spots = pow(saturate((dap - 0.60)/0.40), 5.0);
+comp_29=`    col += float3(1.00, 0.90, 0.62)*spots*exp(-sd*sd*3.0)*(0.75 + 0.35*swell);
+comp_30=`    // dust motes riding the light (accumulation buffer + soft glow)
+comp_31=`    col += GetPixel(uv)*0.8;
+comp_32=`    col += GetBlur1(uv)*float3(0.85, 0.72, 0.40)*0.30;
+comp_33=`    // vignette + filmic
+comp_34=`    float2 vc = uv - 0.5;
+comp_35=`    col *= 1.0 - dot(vc, vc)*0.5;
+comp_36=`    col = 1.0 - exp(-1.6*col);
+comp_37=`    col += (tex2D(sampler_noise_lq, uv*texsize.xy/256.0).x - 0.5)/128.0;
+comp_38=`    ret = col;
+comp_39=`}

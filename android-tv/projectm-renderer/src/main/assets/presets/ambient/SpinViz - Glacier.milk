@@ -1,0 +1,156 @@
+MILKDROP_PRESET_VERSION=201
+PSVERSION=2
+PSVERSION_WARP=2
+PSVERSION_COMP=2
+[preset00]
+fRating=5.000000
+fGammaAdj=1.000000
+fDecay=1.000000
+fVideoEchoZoom=1.000000
+fVideoEchoAlpha=0.000000
+nVideoEchoOrientation=0
+nWaveMode=0
+bAdditiveWaves=0
+bWaveDots=0
+bWaveThick=0
+bModWaveAlphaByVolume=0
+bMaximizeWaveColor=0
+bTexWrap=0
+bDarkenCenter=0
+bRedBlueStereo=0
+bBrighten=0
+bDarken=0
+bSolarize=0
+bInvert=0
+fWaveAlpha=0.000000
+fWaveScale=1.000000
+fWaveSmoothing=0.500000
+fWaveParam=0.000000
+fModWaveAlphaStart=0.750000
+fModWaveAlphaEnd=0.950000
+fWarpAnimSpeed=1.000000
+fWarpScale=1.000000
+fZoomExponent=1.000000
+fShader=0.000000
+zoom=1.000000
+rot=0.000000
+cx=0.500000
+cy=0.500000
+dx=0.000000
+dy=0.000000
+warp=0.000000
+sx=1.000000
+sy=1.000000
+wave_r=0.000000
+wave_g=0.000000
+wave_b=0.000000
+wave_x=0.500000
+wave_y=0.500000
+ob_size=0.000000
+ob_r=0.000000
+ob_g=0.000000
+ob_b=0.000000
+ob_a=0.000000
+ib_size=0.000000
+ib_r=0.000000
+ib_g=0.000000
+ib_b=0.000000
+ib_a=0.000000
+nMotionVectorsX=0.000000
+nMotionVectorsY=0.000000
+mv_dx=0.000000
+mv_dy=0.000000
+mv_l=0.000000
+mv_r=0.000000
+mv_g=0.000000
+mv_b=0.000000
+mv_a=0.000000
+wavecode_0_enabled=1
+wavecode_0_samples=256
+wavecode_0_sep=0
+wavecode_0_bSpectrum=1
+wavecode_0_bUseDots=0
+wavecode_0_bDrawThick=1
+wavecode_0_bAdditive=1
+wavecode_0_scaling=1.000
+wavecode_0_smoothing=0.800
+wavecode_0_r=1.000
+wavecode_0_g=1.000
+wavecode_0_b=1.000
+wavecode_0_a=0.200
+wave_0_per_point1=x = sample;
+wave_0_per_point2=und = 0.05*sin(sample*4.2 + q5*0.7) + 0.035*sin(sample*9.3 - q5*0.45) + 0.02*sin(sample*17.0 + q5*1.1);
+wave_0_per_point3=y = 0.70 + und + min(abs(value1)*0.25, 0.05);
+wave_0_per_point4=r = 0.10 + 0.22*(0.5 + 0.5*sin(q5*0.5 + sample*3.0));
+wave_0_per_point5=g = 0.55;
+wave_0_per_point6=b = 0.30 + 0.35*(0.5 + 0.5*sin(q5*0.4 + sample*3.0 + 2.0));
+wave_0_per_point7=a = 0.14*q6*(0.6 + 0.4*sin(sample*23.0 + q5*0.8));
+per_frame_init_1=pv1=0; pv2=0; pv3=0; pve=0.5; pvc=0; pva=0;
+per_frame_1=pv1 = pv1*0.95 + min(bass_att,4)*0.05;
+per_frame_2=pv2 = pv2*0.95 + min(mid_att,4)*0.05;
+per_frame_3=pv3 = pv3*0.92 + min(treb_att,4)*0.08;
+per_frame_4=pve = pve*0.97 + 0.03*min((bass_att+mid_att+treb_att)*0.333,2);
+per_frame_5=pvc = pvc + (0.006 + 0.006*min(pve,2))/max(fps,15);
+per_frame_6=pva = pva + (0.15 + 0.20*min(pv2,2))/max(fps,15);
+per_frame_7=q1 = min(pv1,2); q2 = min(pv2,2); q3 = min(pv3,2);
+per_frame_8=q4 = pvc; q5 = pva; q6 = 0.3 + 0.7*min(pv2,1.5);
+warp_1=`shader_body
+warp_2=`{
+warp_3=`    float shear = tex2D(sampler_noise_lq, float2(uv.x*0.11, 0.47)).x - 0.5;
+warp_4=`    float2 sp = uv;
+warp_5=`    sp.y += 0.0015;
+warp_6=`    sp.x += shear*0.0022 + 0.0006*sin(uv.y*10.0 + q5*0.6);
+warp_7=`    sp += (tex2D(sampler_noise_mq, uv*0.4 + q5*0.03).xy - 0.5)*0.0012;
+warp_8=`    float3 fb = tex2D(sampler_main, sp).xyz;
+warp_9=`    fb *= float3(0.955, 0.972, 0.968);
+warp_10=`    fb *= smoothstep(-0.06, 0.16, uv.y);
+warp_11=`    ret = max(fb - 0.0016, float3(0.0, 0.0, 0.0));
+warp_12=`}
+comp_1=`shader_body
+comp_2=`{
+comp_3=`    float hh = 1.0 - uv.y;
+comp_4=`    float axy = texsize.x/texsize.y;
+comp_5=`    // polar night sky with a cold glow at the horizon
+comp_6=`    float3 sky = lerp(float3(0.010, 0.018, 0.045), float3(0.055, 0.085, 0.13), saturate((0.95 - hh)*1.7));
+comp_7=`    sky += float3(0.10, 0.14, 0.16)*exp(-(hh - 0.45)*9.0)*step(0.45, hh);
+comp_8=`    float stn = tex2D(sampler_pc_noise_lq, uv*float2(1.8, 1.0)).x;
+comp_9=`    float star = pow(saturate((stn - 0.995)/0.005), 1.5);
+comp_10=`    sky += float3(0.85, 0.90, 1.0)*star*(0.40 + 0.18*sin(q5*3.0 + stn*80.0));
+comp_11=`    // aurora curtains from the feedback buffer
+comp_12=`    float3 fbk = tex2D(sampler_main, uv).xyz;
+comp_13=`    float2 g1 = texsize.zw*3.5;
+comp_14=`    float2 g2 = texsize.zw*9.0;
+comp_15=`    float3 ab1 = (tex2D(sampler_main, uv+float2(g1.x,0)).xyz + tex2D(sampler_main, uv-float2(g1.x,0)).xyz + tex2D(sampler_main, uv+float2(0,g1.y)).xyz + tex2D(sampler_main, uv-float2(0,g1.y)).xyz)*0.25;
+comp_16=`    float3 ab2 = (tex2D(sampler_main, uv+float2(g2.x,0)).xyz + tex2D(sampler_main, uv-float2(g2.x,0)).xyz + tex2D(sampler_main, uv+float2(0,g2.y)).xyz + tex2D(sampler_main, uv-float2(0,g2.y)).xyz)*0.25;
+comp_17=`    float3 aur = fbk*1.3 + ab1*1.0 + ab2*float3(0.5, 0.9, 0.7)*0.9;
+comp_18=`    // the ice: ridged fBm with pseudo-perspective and low-sun shading
+comp_19=`    float dep = saturate((0.45 - hh)/0.45);
+comp_20=`    float2 ic = float2((uv.x - 0.5)*lerp(0.60, 0.17, pow(dep, 0.7)), lerp(0.42, 0.0, pow(dep, 0.6)) - q4*0.7);
+comp_21=`    float f1 = tex2D(sampler_noise_mq, ic*0.5 + 1.3).x;
+comp_22=`    float f2 = tex2D(sampler_noise_mq, ic*1.1 + 3.7).x;
+comp_23=`    float f3 = tex2D(sampler_noise_hq, ic*2.6 + 8.1).x;
+comp_24=`    float fbm = f1*0.5 + f2*0.32 + f3*0.18;
+comp_25=`    float2 icx = ic + float2(0.014, 0.0);
+comp_26=`    float fbmx = tex2D(sampler_noise_mq, icx*0.5 + 1.3).x*0.5 + tex2D(sampler_noise_mq, icx*1.1 + 3.7).x*0.32 + tex2D(sampler_noise_hq, icx*2.6 + 8.1).x*0.18;
+comp_27=`    float slope = (fbmx - fbm)*9.0;
+comp_28=`    float ridge = 1.0 - abs(fbm*2.0 - 1.0);
+comp_29=`    float crev = pow(saturate(ridge*1.25 - 0.30), 3.0);
+comp_30=`    float3 icecol = lerp(float3(0.55, 0.68, 0.82), float3(0.90, 0.95, 1.0), saturate(fbm*1.3 - 0.15));
+comp_31=`    icecol += float3(0.85, 0.92, 1.0)*saturate(slope)*0.30;
+comp_32=`    icecol -= float3(0.28, 0.22, 0.10)*saturate(-slope)*0.55;
+comp_33=`    icecol = lerp(icecol, float3(0.045, 0.16, 0.42), saturate(crev*1.5));
+comp_34=`    icecol += float3(0.05, 0.30, 0.50)*crev*(0.35 + 0.55*min(q1, 1.3));
+comp_35=`    // treble frost glints
+comp_36=`    float glt = tex2D(sampler_pc_noise_lq, ic*1.2 + 5.0).x;
+comp_37=`    icecol += float3(0.90, 0.97, 1.0)*pow(saturate((glt - 0.86)/0.14), 3.0)*0.4*min(0.3 + q3*0.5, 0.9);
+comp_38=`    // atmospheric haze toward the horizon
+comp_39=`    icecol = lerp(float3(0.28, 0.38, 0.52), icecol, saturate(dep*1.6 + 0.10));
+comp_40=`    // compose above/below horizon
+comp_41=`    float hor = smoothstep(0.44, 0.465, hh);
+comp_42=`    float3 col = lerp(icecol + aur*0.14, sky + aur, hor);
+comp_43=`    col = 1.0 - exp(-2.2*col);
+comp_44=`    float2 vg = (uv - 0.5)*float2(axy, 1.0);
+comp_45=`    col *= 1.0 - 0.18*dot(vg, vg);
+comp_46=`    col += (tex2D(sampler_noise_lq, uv*texsize.xy*texsize_noise_lq.zw + rand_frame.zw).x - 0.5)/128.0;
+comp_47=`    ret = col;
+comp_48=`}

@@ -1,0 +1,137 @@
+MILKDROP_PRESET_VERSION=201
+PSVERSION=2
+PSVERSION_WARP=2
+PSVERSION_COMP=2
+[preset00]
+fRating=5.000000
+fGammaAdj=1.000000
+fDecay=1.000000
+fVideoEchoZoom=1.000000
+fVideoEchoAlpha=0.000000
+nVideoEchoOrientation=0
+nWaveMode=0
+bAdditiveWaves=0
+bWaveDots=0
+bWaveThick=0
+bModWaveAlphaByVolume=0
+bMaximizeWaveColor=0
+bTexWrap=0
+bDarkenCenter=0
+bRedBlueStereo=0
+bBrighten=0
+bDarken=0
+bSolarize=0
+bInvert=0
+fWaveAlpha=0.000000
+fWaveScale=1.000000
+fWaveSmoothing=0.500000
+fWaveParam=0.000000
+fModWaveAlphaStart=0.750000
+fModWaveAlphaEnd=0.950000
+fWarpAnimSpeed=1.000000
+fWarpScale=1.000000
+fZoomExponent=1.000000
+fShader=0.000000
+zoom=1.000000
+rot=0.000000
+cx=0.500000
+cy=0.500000
+dx=0.000000
+dy=0.000000
+warp=0.000000
+sx=1.000000
+sy=1.000000
+wave_r=0.500000
+wave_g=0.500000
+wave_b=0.500000
+wave_x=0.500000
+wave_y=0.500000
+ob_size=0.000000
+ob_r=0.000000
+ob_g=0.000000
+ob_b=0.000000
+ob_a=0.000000
+ib_size=0.000000
+ib_r=0.000000
+ib_g=0.000000
+ib_b=0.000000
+ib_a=0.000000
+nMotionVectorsX=0.000000
+nMotionVectorsY=0.000000
+mv_dx=0.000000
+mv_dy=0.000000
+mv_l=0.000000
+mv_r=0.000000
+mv_g=0.000000
+mv_b=0.000000
+mv_a=0.000000
+per_frame_1=dt = 1/max(fps,15);
+per_frame_2=sb = sb*0.96 + bass_att*0.04; sm = sm*0.96 + mid_att*0.04; st = st*0.94 + treb_att*0.06;
+per_frame_3=en = (sb+sm+st)*0.3333;
+per_frame_4=clk = clk + dt*(0.30 + 0.70*min(en,2));
+per_frame_5=ph = min(1, progress*1.15);
+per_frame_6=q1=sb; q2=sm; q3=st; q4=en; q5=clk; q6=ph;
+warp_1=`shader_body
+warp_2=`{
+warp_3=`    ret = tex2D(sampler_main, uv).xyz*0.90;
+warp_4=`}
+comp_1=`shader_body
+comp_2=`{
+comp_3=`    float aR = texsize.x/texsize.y;
+comp_4=`    float sph = saturate(q6);
+comp_5=`    // heat shimmer: rising haze band above the horizon, breathing with the mids
+comp_6=`    float haze = tex2D(sampler_noise_hq, float2(uv.x*1.0*aR, uv.y*2.2 - q5*0.10)).x - 0.5;
+comp_7=`    float hband = smoothstep(0.45, 0.66, uv.y)*(1.0 - smoothstep(0.70, 0.90, uv.y));
+comp_8=`    float2 sc = uv + float2(haze, 0.0)*0.005*hband*(0.4 + 0.6*saturate(q2 - 0.7));
+comp_9=`    float vy = sc.y;
+comp_10=`    // dune ridgelines (two, for parallax) - smooth low-frequency curves
+comp_11=`    float d1n = (tex2D(sampler_noise_hq, float2(sc.x*0.16*aR + 3.1, 0.35)).x - 0.5)*1.4
+comp_12=`              + (tex2D(sampler_noise_hq, float2(sc.x*0.48*aR + 6.3, 0.58)).x - 0.5)*0.35;
+comp_13=`    float d2n = (tex2D(sampler_noise_hq, float2(sc.x*0.22*aR + 7.7, 0.62)).x - 0.5)*1.4
+comp_14=`              + (tex2D(sampler_noise_hq, float2(sc.x*0.60*aR + 1.9, 0.21)).x - 0.5)*0.35;
+comp_15=`    float ridge1 = 0.66 + d1n*0.075;
+comp_16=`    float ridge2 = 0.80 + d2n*0.085;
+comp_17=`    float dune1 = smoothstep(ridge1 - 0.004, ridge1 + 0.004, vy);
+comp_18=`    float dune2 = smoothstep(ridge2 - 0.004, ridge2 + 0.004, vy);
+comp_19=`    // sky keyframed by the sunset phase: golden hour -> crimson -> dusk
+comp_20=`    float3 zenC = lerp(float3(0.25,0.33,0.55), float3(0.05,0.06,0.16), sph);
+comp_21=`    float3 midC = lerp(float3(0.92,0.48,0.22), float3(0.45,0.12,0.22), sph);
+comp_22=`    float3 horC = lerp(float3(1.00,0.80,0.42), float3(0.62,0.16,0.10), sph);
+comp_23=`    float skyv = saturate(vy/max(ridge1, 0.001));
+comp_24=`    float3 col = lerp(zenC, midC, smoothstep(0.25, 0.75, skyv));
+comp_25=`    col = lerp(col, horC, smoothstep(0.62, 0.98, skyv));
+comp_26=`    // stratified cloud banks catching the light, drifting on the music clock
+comp_27=`    float2 sunv = (sc - float2(0.62, 0.44 + sph*0.26))*float2(aR, 1.0);
+comp_28=`    float sdst = length(sunv);
+comp_29=`    float cl = tex2D(sampler_noise_mq, float2(sc.x*0.11*aR + q5*0.006, vy*1.6)).x*0.65
+comp_30=`             + tex2D(sampler_noise_mq, float2(sc.x*0.26*aR - q5*0.004 + 4.0, vy*2.6)).x*0.35;
+comp_31=`    float clband = smoothstep(0.10, 0.40, vy)*(1.0 - smoothstep(0.45, 0.68, vy));
+comp_32=`    float cloud = smoothstep(0.44, 0.74, cl)*clband*(1.0 - 0.6*exp(-sdst*sdst*7.0));
+comp_33=`    float3 cloudLit = lerp(float3(1.00,0.72,0.45), float3(0.55,0.22,0.30), sph);
+comp_34=`    float3 cloudShade = lerp(float3(0.55,0.35,0.35), float3(0.16,0.10,0.20), sph);
+comp_35=`    col = lerp(col, lerp(cloudShade, cloudLit, smoothstep(0.40, 0.78, cl)), cloud*0.65);
+comp_36=`    // the sun sinks toward the dunes as the phase advances
+comp_37=`    float3 sunCol = lerp(float3(1.0,0.92,0.72), float3(1.0,0.45,0.20), sph);
+comp_38=`    col += sunCol*(1.0/(1.0 + sdst*sdst*55.0))*(0.55 + 0.20*saturate(q1 - 0.8));
+comp_39=`    col = lerp(col, sunCol*1.35, (1.0 - smoothstep(0.042, 0.050, sdst))*0.9);
+comp_40=`    // a few first stars as dusk deepens (sparse, gentle twinkle)
+comp_41=`    float2 sg = floor(uv*float2(320.0, 180.0))/float2(320.0, 180.0);
+comp_42=`    float stn = tex2D(sampler_noise_lq, sg*1.7).x;
+comp_43=`    float star = step(0.994, stn)*(0.6 + 0.4*sin(q5*1.5 + stn*90.0));
+comp_44=`    col += float3(0.9,0.9,1.0)*star*0.6*saturate((sph - 0.6)*2.5)*(1.0 - smoothstep(0.40, 0.55, vy));
+comp_45=`    // dunes: silhouettes darken with dusk; crests keep a rim of sun
+comp_46=`    float rip = tex2D(sampler_noise_hq, float2(sc.x*1.5*aR, vy*3.5) + d1n*0.3).x - 0.5;
+comp_47=`    float3 sand1 = lerp(float3(0.60,0.34,0.20), float3(0.15,0.09,0.13), sph);
+comp_48=`    float3 sand2 = lerp(float3(0.38,0.20,0.14), float3(0.08,0.05,0.09), sph);
+comp_49=`    float rim1 = (1.0 - smoothstep(ridge1, ridge1 + 0.030, vy))*dune1;
+comp_50=`    float rim2 = (1.0 - smoothstep(ridge2, ridge2 + 0.035, vy))*dune2;
+comp_51=`    col = lerp(col, sand1*(1.0 + rip*0.35), dune1);
+comp_52=`    col += sunCol*rim1*0.35*(1.0 - sph*0.55);
+comp_53=`    col = lerp(col, sand2*(0.92 + rip*0.30), dune2);
+comp_54=`    col += sunCol*rim2*0.25*(1.0 - sph*0.55);
+comp_55=`    // vignette + dither
+comp_56=`    float2 vc = uv - float2(0.55, 0.50);
+comp_57=`    col *= 1.0 - dot(vc, vc)*0.30;
+comp_58=`    col += (tex2D(sampler_noise_lq, uv*texsize.xy/256.0).x - 0.5)/128.0;
+comp_59=`    ret = col;
+comp_60=`}

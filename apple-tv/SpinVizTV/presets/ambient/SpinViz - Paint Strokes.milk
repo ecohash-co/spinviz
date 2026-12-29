@@ -1,0 +1,204 @@
+MILKDROP_PRESET_VERSION=201
+PSVERSION=2
+PSVERSION_WARP=2
+PSVERSION_COMP=2
+[preset00]
+fRating=5.000000
+fGammaAdj=1.000000
+fDecay=0.960000
+fVideoEchoZoom=1.000000
+fVideoEchoAlpha=0.000000
+nVideoEchoOrientation=0
+nWaveMode=1
+bAdditiveWaves=0
+bWaveDots=0
+bWaveThick=0
+bModWaveAlphaByVolume=0
+bMaximizeWaveColor=0
+bTexWrap=0
+bDarkenCenter=0
+bRedBlueStereo=0
+bBrighten=0
+bDarken=0
+bSolarize=0
+bInvert=0
+fWaveAlpha=0.500000
+fWaveScale=2.500000
+fWaveSmoothing=0.500000
+fWaveParam=0.000000
+fModWaveAlphaStart=0.500000
+fModWaveAlphaEnd=0.900000
+fWarpAnimSpeed=1.000000
+fWarpScale=1.000000
+fZoomExponent=1.000000
+fShader=0.000000
+zoom=1.000000
+rot=0.000000
+cx=0.500000
+cy=0.500000
+dx=0.000000
+dy=0.000000
+warp=1.000000
+sx=1.000000
+sy=1.000000
+wave_r=0.720000
+wave_g=0.580000
+wave_b=0.440000
+wave_x=0.500000
+wave_y=0.500000
+ob_size=0.000000
+ob_r=0.000000
+ob_g=0.000000
+ob_b=0.000000
+ob_a=0.000000
+ib_size=0.000000
+ib_r=0.000000
+ib_g=0.000000
+ib_b=0.000000
+ib_a=0.000000
+nMotionVectorsX=0.000000
+nMotionVectorsY=0.000000
+mv_dx=0.000000
+mv_dy=0.000000
+mv_l=0.000000
+mv_r=0.000000
+mv_g=0.000000
+mv_b=0.000000
+mv_a=0.000000
+per_frame_1=dpf = pow(0.88, 30/max(fps,10));
+per_frame_2=dps = pow(0.965, 30/max(fps,10));
+per_frame_3=pv1 = pv1*dpf + bass_att*(1-dpf);
+per_frame_4=pv2 = pv2 + (0.11 + 0.11*min(pv1,2))/max(fps,10);
+per_frame_5=pv3 = pv3*dps + treb_att*(1-dps);
+per_frame_6=pv4 = pv4*dps + mid_att*(1-dps);
+per_frame_7=lat = above(bass_att,lat)*2 + (1-above(bass_att,lat))*((lat-1.25)*0.96+1.25);
+per_frame_8=acc = acc*pow(0.93, 30/max(fps,10)) + equal(lat,2)*0.6;
+per_frame_9=q1 = pv1; q2 = pv2; q3 = pv3; q4 = pv4; q5 = min(acc,1); q6 = pv2*0.77 + 2.0;
+wavecode_0_enabled=1
+wavecode_0_samples=400
+wavecode_0_sep=0
+wavecode_0_bSpectrum=0
+wavecode_0_bUseDots=0
+wavecode_0_bDrawThick=1
+wavecode_0_bAdditive=0
+wavecode_0_scaling=1.000000
+wavecode_0_smoothing=0.700000
+wavecode_0_r=0.920000
+wavecode_0_g=0.520000
+wavecode_0_b=0.300000
+wavecode_0_a=1.000000
+wave_0_init1=t1 = 0;
+wave_0_per_frame1=t1 = q2*1.9;
+wave_0_per_frame2=a = 0.38 + 0.26*min(q1,1.3);
+wave_0_per_point1=flp = flp + 1; flp = flp*below(flp,2);
+wave_0_per_point2=tm = t1 - sample*1.1;
+wave_0_per_point3=px = 0.5 + 0.42*sin(tm*0.83) + 0.20*sin(tm*1.79 + 1.1);
+wave_0_per_point4=py = 0.5 + 0.25*sin(tm*1.09 + 0.5) + 0.12*cos(tm*1.87);
+wave_0_per_point5=x = px + (flp - 0.5)*0.012;
+wave_0_per_point6=y = py + (flp - 0.5)*0.008 + value1*0.02;
+wave_0_per_point7=a = a*sin(sample*3.14159);
+wavecode_1_enabled=1
+wavecode_1_samples=340
+wavecode_1_sep=0
+wavecode_1_bSpectrum=0
+wavecode_1_bUseDots=0
+wavecode_1_bDrawThick=1
+wavecode_1_bAdditive=0
+wavecode_1_scaling=1.000000
+wavecode_1_smoothing=0.750000
+wavecode_1_r=0.380000
+wavecode_1_g=0.470000
+wavecode_1_b=0.620000
+wavecode_1_a=1.000000
+wave_1_init1=t1 = 0;
+wave_1_per_frame1=t1 = q6*1.6 + 4.4;
+wave_1_per_frame2=a = 0.30 + 0.18*min(max(q4, q1*0.7),1.3);
+wave_1_per_point1=tm = t1 - sample*1.4;
+wave_1_per_point2=px = 0.5 + 0.46*sin(tm*0.61 + 2.1) + 0.21*sin(tm*1.43);
+wave_1_per_point3=py = 0.5 + 0.27*cos(tm*0.79 + 0.7) + 0.13*sin(tm*1.51 + 1.6);
+wave_1_per_point4=x = px + value2*0.02;
+wave_1_per_point5=y = py + value1*0.015;
+wave_1_per_point6=a = a*sin(sample*3.14159);
+wavecode_2_enabled=1
+wavecode_2_samples=360
+wavecode_2_sep=0
+wavecode_2_bSpectrum=0
+wavecode_2_bUseDots=0
+wavecode_2_bDrawThick=1
+wavecode_2_bAdditive=0
+wavecode_2_scaling=1.000000
+wavecode_2_smoothing=0.700000
+wavecode_2_r=0.900000
+wavecode_2_g=0.780000
+wavecode_2_b=0.520000
+wavecode_2_a=1.000000
+wave_2_init1=t1 = 0;
+wave_2_per_frame1=t1 = q2*1.4 + 8.8;
+wave_2_per_frame2=a = 0.30 + 0.22*min(q1,1.3);
+wave_2_per_point1=tm = t1 - sample*1.2;
+wave_2_per_point2=px = 0.5 + 0.43*sin(tm*0.71 + 4.2) + 0.20*sin(tm*1.57 + 0.9);
+wave_2_per_point3=py = 0.5 + 0.26*sin(tm*0.93 + 2.8) + 0.12*cos(tm*1.69 + 1.3);
+wave_2_per_point4=x = px + value1*0.018;
+wave_2_per_point5=y = py + value2*0.015;
+wave_2_per_point6=a = a*sin(sample*3.14159);
+warp_1=`shader_body
+warp_2=`{
+warp_3=`    // Feedback pass: displace UVs for liquid paint trails
+warp_4=`    float2 p = uv;
+warp_5=`    // Gentle inward stream: bass swells it, capped so paint survives loud passages
+warp_6=`    float pzm = 1.005 + 0.012 * min(q1, 1.5);
+warp_7=`    p = (p - 0.5) * pzm + 0.5;
+warp_8=`    // q2 (audio clock) drives slow rotation
+warp_9=`    float prt = q2 * 0.005;
+warp_10=`    float psn = sin(prt);
+warp_11=`    float pcs = cos(prt);
+warp_12=`    p = float2(dot(p - 0.5, float2(pcs, -psn)), dot(p - 0.5, float2(psn, pcs))) + 0.5;
+warp_13=`    // Liquid marbling: spatially SMOOTH displacement field (low-freq noise),
+warp_14=`    // always-on floor, treble is a bonus (gate audio has no treble)
+warp_15=`    float phs = frac(time * 0.03) * 10.0;
+warp_16=`    float2 pnd;
+warp_17=`    pnd.x = tex2D(sampler_noise_mq, p * 1.3 + phs).x - 0.5;
+warp_18=`    pnd.y = tex2D(sampler_noise_mq, p * 1.3 + float2(0.41, 0.73) + phs).x - 0.5;
+warp_19=`    p += pnd * (0.006 + 0.012 * min(q3, 1.5));
+warp_20=`    // Sample & decay
+warp_21=`    ret = tex2D(sampler_main, p).xyz;
+warp_22=`    ret *= 0.988;
+warp_23=`}
+comp_1=`shader_body
+comp_2=`{
+comp_3=`    float2 p_uv = uv;
+comp_4=`    float2 pctr = p_uv - 0.5;
+comp_5=`    // 1. Ambient background (warm paper tone)
+comp_6=`    float3 bgColor = float3(0.17, 0.14, 0.12);
+comp_7=`    float pdst = length(pctr);
+comp_8=`    float3 glow = float3(0.4, 0.25, 0.15) * saturate(q4 * 1.5);
+comp_9=`    bgColor += glow * (0.5 - pdst);
+comp_10=`    // 2. Paint strokes via feedback
+comp_11=`    float3 ink = tex2D(sampler_main, p_uv).xyz;
+comp_12=`    float inkVal = dot(ink, float3(0.33, 0.34, 0.33));
+comp_13=`    // 3. Palette (pastel earth tones)
+comp_14=`    float3 cDark = float3(0.15, 0.10, 0.12);
+comp_15=`    float3 cMed = float3(0.45, 0.30, 0.25);
+comp_16=`    float3 cLight = float3(0.80, 0.65, 0.55);
+comp_17=`    float3 cAccent = float3(0.60, 0.50, 0.40);
+comp_18=`    float blendk = q1 * 0.8;
+comp_19=`    float3 col = lerp(cMed, cLight, saturate(inkVal * 2.0 + blendk * 0.5));
+comp_20=`    col = lerp(cDark, col, saturate(inkVal * 3.0));
+comp_21=`    // Warm ambient ground shows through where there is no paint
+comp_22=`    col += bgColor * (1.0 - saturate(inkVal * 2.5)) * 0.5;
+comp_23=`    // Let the canvas hue carry through so families stay distinct (no mud)
+comp_24=`    float3 chroma = min(ink / max(inkVal, 0.10), 2.0);
+comp_25=`    col = lerp(col, col * chroma, 0.45);
+comp_26=`    // 4. Subtle bloom for the wet-paint feel
+comp_27=`    float3 pblr = tex2D(sampler_blur1, p_uv).xyz;
+comp_28=`    col = lerp(col, pblr, 0.18);
+comp_29=`    // Accent sheen swells briefly with musical accents (q5), never strobes
+comp_30=`    col += cAccent * saturate(inkVal * 2.0) * q5 * 0.10;
+comp_31=`    // 5. Vignette
+comp_32=`    float vig = 1.0 - dot(pctr, pctr) * 0.62;
+comp_33=`    col *= vig;
+comp_34=`    // 6. Dither against TV banding
+comp_35=`    float pdith = (tex2D(sampler_noise_lq, p_uv * texsize.xy / 256.0).x - 0.5) / 128.0;
+comp_36=`    col += pdith;
+comp_37=`    ret = saturate(col);
+comp_38=`}

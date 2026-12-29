@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <radialGradient id="bg2" cx="50%" cy="50%" r="60%">
+      <stop offset="0%" stop-color="#080c18"/>
+      <stop offset="100%" stop-color="#020306"/>
+    </radialGradient>
+    
+    <!-- Flowing aurora colors -->
+    <linearGradient id="flow1" x1="0%" y1="30%" x2="100%" y2="70%">
+      <stop offset="0%" stop-color="#0cebaa"/>
+      <stop offset="35%" stop-color="#2d7fdb"/>
+      <stop offset="65%" stop-color="#8b5cf6"/>
+      <stop offset="100%" stop-color="#d946a8"/>
+    </linearGradient>
+    
+    <linearGradient id="flow2" x1="100%" y1="20%" x2="0%" y2="80%">
+      <stop offset="0%" stop-color="#06d6a0"/>
+      <stop offset="50%" stop-color="#4361ee"/>
+      <stop offset="100%" stop-color="#7209b7"/>
+    </linearGradient>
+
+    <linearGradient id="flow3" x1="30%" y1="0%" x2="70%" y2="100%">
+      <stop offset="0%" stop-color="#48cae4"/>
+      <stop offset="50%" stop-color="#7b2ff7"/>
+      <stop offset="100%" stop-color="#f72585"/>
+    </linearGradient>
+    
+    <filter id="glow2" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="8" result="blur"/>
+      <feComposite in="SourceGraphic" in2="blur" operator="over"/>
+    </filter>
+    
+    <filter id="bigGlow" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="25"/>
+    </filter>
+
+    <filter id="medGlow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="6" result="blur"/>
+      <feComposite in="SourceGraphic" in2="blur" operator="over"/>
+    </filter>
+
+    <clipPath id="iconClip2">
+      <rect x="0" y="0" width="512" height="512" rx="112" ry="112"/>
+    </clipPath>
+  </defs>
+  
+  <g clip-path="url(#iconClip2)">
+    <!-- Deep background -->
+    <rect width="512" height="512" fill="url(#bg2)"/>
+    
+    <!-- Ambient background glow -->
+    <ellipse cx="230" cy="220" rx="140" ry="120" fill="#0cebaa" opacity="0.06" filter="url(#bigGlow)"/>
+    <ellipse cx="290" cy="300" rx="130" ry="110" fill="#8b5cf6" opacity="0.05" filter="url(#bigGlow)"/>
+    
+    <!-- Outer orbital ring - thin, glowing -->
+    <circle cx="256" cy="256" r="175" fill="none" stroke="url(#flow1)" stroke-width="1.5" opacity="0.25"/>
+    
+    <!-- Main ring - the "record groove" / orbital ring -->
+    <circle cx="256" cy="256" r="150" fill="none" stroke="url(#flow1)" stroke-width="6" opacity="0.8" filter="url(#glow2)"/>
+    
+    <!-- Secondary ring -->
+    <circle cx="256" cy="256" r="138" fill="none" stroke="url(#flow2)" stroke-width="2" opacity="0.4"/>
+    
+    <!-- Inner ring -->
+    <circle cx="256" cy="256" r="118" fill="none" stroke="url(#flow3)" stroke-width="1.5" opacity="0.3"/>
+    
+    <!-- Center dot - the record spindle / focal point -->
+    <circle cx="256" cy="256" r="8" fill="url(#flow1)" opacity="0.9" filter="url(#medGlow)"/>
+    <circle cx="256" cy="256" r="4" fill="#0cebaa" opacity="1"/>
+    
+    <!-- Flowing aurora wave through the center -->
+    <!-- This is the key differentiator - an organic wave that suggests both music and aurora -->
+    <path d="M 106,256 
+             C 136,220 166,280 196,240 
+             S 236,210 256,256 
+             S 296,320 326,270 
+             S 366,230 406,256" 
+          fill="none" stroke="url(#flow1)" stroke-width="4" stroke-linecap="round" 
+          opacity="0.85" filter="url(#glow2)"/>
+    
+    <!-- Secondary wave - offset, softer -->
+    <path d="M 116,256 
+             C 146,275 176,235 206,265 
+             S 246,295 266,256 
+             S 296,215 326,245 
+             S 366,275 396,256" 
+          fill="none" stroke="url(#flow2)" stroke-width="2.5" stroke-linecap="round" 
+          opacity="0.45" filter="url(#glow2)"/>
+    
+    <!-- Tertiary wave - very subtle -->
+    <path d="M 126,256 
+             C 156,238 186,272 216,248 
+             S 256,228 276,256 
+             S 316,282 346,260 
+             S 376,240 396,256" 
+          fill="none" stroke="url(#flow3)" stroke-width="1.5" stroke-linecap="round" 
+          opacity="0.25"/>
+    
+    <!-- Floating particles along the ring -->
+    <circle cx="152" cy="114" r="3" fill="#0cebaa" opacity="0.6" filter="url(#medGlow)"/>
+    <circle cx="390" cy="170" r="2.5" fill="#8b5cf6" opacity="0.5" filter="url(#medGlow)"/>
+    <circle cx="370" cy="370" r="2" fill="#d946a8" opacity="0.4" filter="url(#medGlow)"/>
+    <circle cx="120" cy="340" r="2.8" fill="#4361ee" opacity="0.45" filter="url(#medGlow)"/>
+    <circle cx="256" cy="102" r="3.5" fill="#48cae4" opacity="0.55" filter="url(#medGlow)"/>
+    <circle cx="330" cy="400" r="2" fill="#06d6a0" opacity="0.35" filter="url(#medGlow)"/>
+  </g>
+</svg>

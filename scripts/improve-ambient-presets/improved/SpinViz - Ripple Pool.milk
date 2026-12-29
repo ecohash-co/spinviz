@@ -1,0 +1,149 @@
+MILKDROP_PRESET_VERSION=201
+PSVERSION=2
+PSVERSION_WARP=2
+PSVERSION_COMP=2
+[preset00]
+fRating=5.000000
+fGammaAdj=1.000000
+fDecay=0.940000
+fVideoEchoZoom=1.000000
+fVideoEchoAlpha=0.000000
+nVideoEchoOrientation=0
+nWaveMode=0
+bAdditiveWaves=0
+bWaveDots=0
+bWaveThick=0
+bModWaveAlphaByVolume=0
+bMaximizeWaveColor=0
+bTexWrap=0
+bDarkenCenter=0
+bRedBlueStereo=0
+bBrighten=0
+bDarken=0
+bSolarize=0
+bInvert=0
+fWaveAlpha=0.000000
+fWaveScale=0.000000
+fWaveSmoothing=0.000000
+fWaveParam=0.000000
+fModWaveAlphaStart=0.000000
+fModWaveAlphaEnd=0.000000
+fWarpAnimSpeed=1.000000
+fWarpScale=1.000000
+fZoomExponent=1.000000
+fShader=0.000000
+zoom=1.000000
+rot=0.000000
+cx=0.500000
+cy=0.500000
+dx=0.000000
+dy=0.000000
+warp=0.000000
+sx=1.000000
+sy=1.000000
+wave_r=0.000000
+wave_g=0.000000
+wave_b=0.000000
+wave_x=0.500000
+wave_y=0.500000
+ob_size=0.000000
+ob_r=0.000000
+ob_g=0.000000
+ob_b=0.000000
+ob_a=0.000000
+ib_size=0.000000
+ib_r=0.000000
+ib_g=0.000000
+ib_b=0.000000
+ib_a=0.000000
+nMotionVectorsX=0.000000
+nMotionVectorsY=0.000000
+mv_dx=0.000000
+mv_dy=0.000000
+mv_l=0.000000
+mv_r=0.000000
+mv_g=0.000000
+mv_b=0.000000
+mv_a=0.000000
+per_frame_1=q1 = q1 * 0.94 + bass * 0.06;
+per_frame_2=q2 = q2 * 0.96 + mid * 0.04;
+per_frame_3=q3 = q3 * 0.92 + treb * 0.08;
+per_frame_4=q4 = frac(q4 + 0.001 * (0.5 + q1));
+per_frame_5=q5 = frac(q5 + 0.0005 * (0.5 + q2));
+per_frame_6=q6 = q6 * 0.97 + vol * 0.03;
+warp_1=`shader_body
+warp_2=`{
+warp_3=`    float2 p = uv - 0.5;
+warp_4=`    // Radial zoom-out: ripples push outward over time
+warp_5=`    float zoom = 1.002 + q1 * 0.004;
+warp_6=`    p *= zoom;
+warp_7=`    // Slow rotation drift (ambient, barely perceptible)
+warp_8=`    float ang = q5 * 0.015;
+warp_9=`    float ca = cos(ang);
+warp_10=`    float sa = sin(ang);
+warp_11=`    p = float2(p.x * ca - p.y * sa, p.x * sa + p.y * ca);
+warp_12=`    // Noise wobble: water-surface distortion, amplitude driven by bass
+warp_13=`    float2 nuv = (uv + q4) * 3.0;
+warp_14=`    float nx = tex2D(sampler_noise_lq, nuv).x - 0.5;
+warp_15=`    float ny = tex2D(sampler_noise_lq, nuv + 7.31).x - 0.5;
+warp_16=`    p += float2(nx, ny) * (0.002 + q1 * 0.004);
+warp_17=`    p += 0.5;
+warp_18=`    ret = tex2D(sampler_main, p) * 0.995;
+warp_19=`}
+comp_1=`shader_body
+comp_2=`{
+comp_3=`    // Feedback: accumulated warped scene from previous frame
+comp_4=`    float3 feedback = tex2D(sampler_main, uv).rgb;
+comp_5=`    // Polar coordinates
+comp_6=`    float2 p = uv - 0.5;
+comp_7=`    float ar = texsize.x / texsize.y;
+comp_8=`    p.x *= ar;
+comp_9=`    float r = length(p);
+comp_10=`    float angle = atan2(p.y, p.x);
+comp_11=`    // --- Concentric ripple rings (phase from q4 accumulator) ---
+comp_12=`    float ringGlow = 0.0;
+comp_13=`    for (int i = 0; i < 3; i++) {
+comp_14=`        float fi = float(i);
+comp_15=`        float phase = frac(q4 * 0.7 + fi * 0.333);
+comp_16=`        float ringR = phase * 0.45 + 0.03;
+comp_17=`        float wobble = sin(angle * (3.0 + fi * 2.0) + q4 * 6.2832) * (0.012 + q1 * 0.018);
+comp_18=`        float dr = abs(r - (ringR + wobble));
+comp_19=`        float ringFade = saturate(1.0 - ringR * 2.2);
+comp_20=`        ringGlow += (saturate(1.0 - dr / 0.004) * 0.5 + saturate(1.0 - dr / 0.018) * 0.15) * ringFade;
+comp_21=`    }
+comp_22=`    // --- Caustic light patterns (slow drift via q4) ---
+comp_23=`    float2 cuv = p * (2.0 + q1 * 0.8);
+comp_24=`    float ct = q4 * 2.5;
+comp_25=`    float c1 = tex2D(sampler_noise_mq, cuv + ct).x;
+comp_26=`    c1 = pow(c1, 2.2);
+comp_27=`    float c2 = tex2D(sampler_noise_mq, cuv * 1.5 + 5.2 - ct * 0.6).x;
+comp_28=`    c2 = pow(c2, 2.5);
+comp_29=`    float caustic = max(c1 * 0.7, c2 * 0.5) * saturate(1.0 - r / 0.55);
+comp_30=`    // --- Water base color ---
+comp_31=`    float3 deep = float3(0.008, 0.03, 0.08);
+comp_32=`    float3 shallow = float3(0.02, 0.10, 0.18);
+comp_33=`    float3 base = lerp(shallow, deep, saturate((r - 0.05) / 0.4));
+comp_34=`    // Mid drives a subtle green-blue temperature shift
+comp_35=`    base += float3(0.0, q2 * 0.03, q2 * 0.05) * (1.0 - r * 1.5);
+comp_36=`    // --- Compose: feedback dominates, base provides floor ---
+comp_37=`    float3 color = feedback * 0.85 + base * 0.3;
+comp_38=`    // Caustics (bounded by smoothed mid)
+comp_39=`    float3 causticCol = float3(0.05, 0.3, 0.45);
+comp_40=`    color += causticCol * caustic * (0.3 + q2 * 0.5);
+comp_41=`    color += float3(0.4, 0.7, 0.85) * pow(caustic, 3.0) * 0.15;
+comp_42=`    // Ripple rings (bounded by smoothed bass)
+comp_43=`    float3 ringCol = float3(0.25, 0.65, 0.8);
+comp_44=`    color += ringCol * ringGlow * (0.4 + q1 * 0.6);
+comp_45=`    // Treble sparkle (subtle, bounded by smoothed treble)
+comp_46=`    float2 sUV = floor(p * 16.0) + q4 * 4.0;
+comp_47=`    float spark = step(0.985, tex2D(sampler_noise_lq, sUV).x);
+comp_48=`    color += float3(0.5, 0.8, 0.9) * spark * q3 * 0.3 * saturate(1.0 - r * 2.5);
+comp_49=`    // Gentle vignette
+comp_50=`    float vig = 1.0 - saturate((r - 0.32) / 0.22) * 0.7;
+comp_51=`    color *= vig;
+comp_52=`    // Bounded overall level (smoothed volume)
+comp_53=`    color *= 0.7 + q6 * 0.3;
+comp_54=`    // Dithering: breaks up TV-panel banding in smooth gradients
+comp_55=`    color += (tex2D(sampler_noise_lq, uv * texsize.xy / 256.0).x - 0.5) / 128.0;
+comp_56=`    ret = color;
+comp_57=`}

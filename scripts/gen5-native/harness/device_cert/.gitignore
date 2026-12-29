@@ -1,0 +1,3 @@
+# raw capture runs (large full-size PNGs); golden/ is the small curated set
+captures/
+__pycache__/

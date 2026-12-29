@@ -1,0 +1,129 @@
+MILKDROP_PRESET_VERSION=201
+PSVERSION=2
+PSVERSION_WARP=2
+PSVERSION_COMP=2
+[preset00]
+fRating=5.000000
+fGammaAdj=1.000000
+fDecay=0.960000
+fVideoEchoZoom=1.000000
+fVideoEchoAlpha=0.000000
+nVideoEchoOrientation=0
+nWaveMode=1
+bAdditiveWaves=0
+bWaveDots=0
+bWaveThick=0
+bModWaveAlphaByVolume=0
+bMaximizeWaveColor=0
+bTexWrap=0
+bDarkenCenter=0
+bRedBlueStereo=0
+bBrighten=0
+bDarken=0
+bSolarize=0
+bInvert=0
+fWaveAlpha=0.500000
+fWaveScale=2.500000
+fWaveSmoothing=0.500000
+fWaveParam=0.000000
+fModWaveAlphaStart=0.500000
+fModWaveAlphaEnd=0.900000
+fWarpAnimSpeed=1.000000
+fWarpScale=1.000000
+fZoomExponent=1.000000
+fShader=0.000000
+zoom=1.000000
+rot=0.000000
+cx=0.500000
+cy=0.500000
+dx=0.000000
+dy=0.000000
+warp=1.000000
+sx=1.000000
+sy=1.000000
+wave_r=0.500000
+wave_g=0.500000
+wave_b=0.500000
+wave_x=0.500000
+wave_y=0.500000
+ob_size=0.000000
+ob_r=0.000000
+ob_g=0.000000
+ob_b=0.000000
+ob_a=0.000000
+ib_size=0.000000
+ib_r=0.000000
+ib_g=0.000000
+ib_b=0.000000
+ib_a=0.000000
+nMotionVectorsX=0.000000
+nMotionVectorsY=0.000000
+mv_dx=0.000000
+mv_dy=0.000000
+mv_l=0.000000
+mv_r=0.000000
+mv_g=0.000000
+mv_b=0.000000
+mv_a=0.000000
+warp_1=`shader_body
+warp_2=`{
+warp_3=`    // 1. Feedback Pass: Displace UVs for liquid trails
+warp_4=`    float2 p = uv;
+warp_5=`    float2 center = p - 0.5;
+warp_6=`    // 2. Audio-driven Warp
+warp_7=`    // Use q1 (smooth bass) for zoom/swirl
+warp_8=`    float zoom = 1.05 + q1 * 0.15;
+warp_9=`    p = (p - 0.5) * zoom + 0.5;
+warp_10=`    // Use q2 (smooth mid) for rotation
+warp_11=`    float rot = q2 * 0.005;
+warp_12=`    float s = sin(rot);
+warp_13=`    float c = cos(rot);
+warp_14=`    p = float2(dot(p - 0.5, float2(c, -s)), dot(p - 0.5, float2(s, c))) + 0.5;
+warp_15=`    // Use q3 (smooth treb) for noise displacement
+warp_16=`    // Wrap time to keep precision high
+warp_17=`    float phase = frac(time * 0.1) * 100.0;
+warp_18=`    float noiseDisp = (tex2D(sampler_noise_lq, p * 4.0 + phase).x - 0.5) * q3 * 0.08;
+warp_19=`    p += noiseDisp;
+warp_20=`    // 3. Sample & Decay
+warp_21=`    ret = tex2D(sampler_main, p);
+warp_22=`    ret *= 0.98;
+warp_23=`}
+per_frame_1=`q1 = q1 * 0.94 + bass * 0.06;
+per_frame_2=`q2 = q2 + 0.005 * (0.5 + q1);
+per_frame_3=`q3 = q3 * 0.96 + treb * 0.04;
+per_frame_4=`q4 = q4 * 0.98 + mid * 0.02;
+comp_1=`shader_body
+comp_2=`{
+comp_3=`    float2 p_uv = uv;
+comp_4=`    float2 center = p_uv - 0.5;
+comp_5=`    // 1. Ambient Background (Warm Paper Tone)
+comp_6=`    float3 bgColor = float3(0.15, 0.12, 0.10);
+comp_7=`    // Slow radial gradient using q4 (smooth mid drift)
+comp_8=`    float dist = length(center);
+comp_9=`    float3 glow = float3(0.4, 0.25, 0.15) * saturate(q4 * 1.5);
+comp_10=`    bgColor += glow * (0.5 - dist);
+comp_11=`    // 2. Ink/Paint Strokes via Feedback
+comp_12=`    // Read the warped frame to get trails
+comp_13=`    float3 ink = tex2D(sampler_main, p_uv).xyz;
+comp_14=`    // 3. Color Map: Map ink values to palette based on q1/q2
+comp_15=`    float inkVal = dot(ink, float3(0.33, 0.34, 0.33));
+comp_16=`    // Palette Definition (Pastel Earth Tones)
+comp_17=`    float3 cDark = float3(0.15, 0.10, 0.12);
+comp_18=`    float3 cMed = float3(0.45, 0.30, 0.25);
+comp_19=`    float3 cLight = float3(0.80, 0.65, 0.55);
+comp_20=`    float3 cAccent = float3(0.60, 0.50, 0.40);
+comp_21=`    // Dynamic blending of palette based on audio energy (q1)
+comp_22=`    float blend = q1 * 0.8;
+comp_23=`    float3 col = lerp(cMed, cLight, saturate(inkVal * 2.0 + blend * 0.5));
+comp_24=`    col = lerp(cDark, col, saturate(inkVal * 3.0));
+comp_25=`    // 4. Subtle Bloom/Blur effect for "paint" feel
+comp_26=`    float3 blur = tex2D(sampler_blur1, p_uv).xyz;
+comp_27=`    col = lerp(col, blur, 0.3);
+comp_28=`    // 5. Vignette
+comp_29=`    float vig = 1.0 - dot(center, center) * 0.8;
+comp_30=`    col *= vig;
+comp_31=`    // 6. Dithering to prevent TV banding
+comp_32=`    float dither = (tex2D(sampler_noise_lq, p_uv * texsize.xy / 256.0).x - 0.5) / 128.0;
+comp_33=`    col += dither;
+comp_34=`    ret = saturate(col);
+comp_35=`}

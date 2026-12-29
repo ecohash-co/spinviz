@@ -1,0 +1,139 @@
+MILKDROP_PRESET_VERSION=201
+PSVERSION=2
+PSVERSION_WARP=2
+PSVERSION_COMP=2
+[preset00]
+fRating=5.000000
+fGammaAdj=1.000000
+fDecay=0.935
+fVideoEchoZoom=1.000000
+fVideoEchoAlpha=0.000000
+nVideoEchoOrientation=0
+nWaveMode=0
+bAdditiveWaves=0
+bWaveDots=0
+bWaveThick=0
+bModWaveAlphaByVolume=0
+bMaximizeWaveColor=0
+bTexWrap=0
+bDarkenCenter=0
+bRedBlueStereo=0
+bBrighten=0
+bDarken=0
+bSolarize=0
+bInvert=0
+fWaveAlpha=0.000000
+fWaveScale=0.000000
+fWaveSmoothing=0.000000
+fWaveParam=0.000000
+fModWaveAlphaStart=0.000000
+fModWaveAlphaEnd=0.000000
+fWarpAnimSpeed=1.000000
+fWarpScale=1.000000
+fZoomExponent=1.000000
+fShader=0.000000
+zoom=1.000000
+rot=0.000000
+cx=0.500000
+cy=0.500000
+dx=0.000000
+dy=0.000000
+warp=0.000000
+sx=1.000000
+sy=1.000000
+wave_r=0.000000
+wave_g=0.000000
+wave_b=0.000000
+wave_x=0.500000
+wave_y=0.500000
+ob_size=0.000000
+ob_r=0.000000
+ob_g=0.000000
+ob_b=0.000000
+ob_a=0.000000
+ib_size=0.000000
+ib_r=0.000000
+ib_g=0.000000
+ib_b=0.000000
+ib_a=0.000000
+nMotionVectorsX=0.000000
+nMotionVectorsY=0.000000
+mv_dx=0.000000
+mv_dy=0.000000
+mv_l=0.000000
+mv_r=0.000000
+mv_g=0.000000
+mv_b=0.000000
+mv_a=0.000000
+per_frame_1=q1 = q1*0.95 + bass*0.05; // Bass pressure
+per_frame_2=q2 = q2*0.95 + mid*0.05;   // Mid warmth
+per_frame_3=q3 = q3*0.98 + (bass+treb)*0.02; // General energy
+per_frame_4=q4 = q4 + 0.001 + q1*0.002; // Slow phase drift
+per_frame_5=q5 = q5*0.99 + treb*0.01;    // Treb sparkle
+per_frame_6=q6 = frac(q6 + 0.015 + q2*0.005); // Hue wheel
+per_frame_7=q7 = q7*0.98 + (q4 > 0.9)? 1.0 : 0.0; // Trigger on loop wrap
+warp_1=`shader_body
+warp_2=`{
+warp_3=`    // Real Feedback Warp: Drift and Decay
+warp_4=`    float2 p = uv - 0.5;
+warp_5=`    // Rotate slowly based on phase q4
+warp_6=`    float angle = q4 * 3.14159;
+warp_7=`    float s = sin(angle);
+warp_8=`    float c = cos(angle);
+warp_9=`    p = float2(dot(p, float2(c, -s)), dot(p, float2(s, c)));
+warp_10=`    // Subtle breathing zoom based on bass (q1)
+warp_11=`    float zoom = 1.02 + q1 * 0.04;
+warp_12=`    p *= zoom;
+warp_13=`    p += 0.5;
+warp_14=`    // Sample previous frame and decay
+warp_15=`    // We multiply by ~0.96 here, but the engine fDecay=0.935 also applies
+warp_16=`    ret = tex2D(sampler_main, p) * 0.97; 
+warp_17=`    // Add subtle noise displacement to the coordinates (motion blur effect)
+warp_18=`    float noiseVal = tex2D(sampler_noise_lq, uv * texsize.xy * 0.5).x;
+warp_19=`    ret += (noiseVal - 0.5) * 0.02;
+warp_20=`}
+comp_1=`shader_body
+comp_2=`{
+comp_3=`    // Smooth Chalk Theme with Accumulated Feedback
+comp_4=`    // 1. Chalkboard Base with Dithering
+comp_5=`    // Use low frequency noise for grain to avoid TV banding artifacts
+comp_6=`    float grain = tex2D(sampler_noise_lq, uv * 40.0).x;
+comp_7=`    float3 boardBase = float3(0.12, 0.14, 0.16);
+comp_8=`    float3 color = boardBase + grain * 0.02;
+comp_9=`    // Add dithering to smooth gradients
+comp_10=`    float dither = (tex2D(sampler_noise_lq, uv * texsize.xy * 0.1).x - 0.5) / 128.0;
+comp_11=`    color += dither;
+comp_12=`    // 2. Draw Soft "Chalk" Trails using smoothed q-variables
+comp_13=`    // We draw multiple layers that look like faint chalk dust
+comp_14=`    // Layer 1: Low bass waves (structural)
+comp_15=`    float y1 = 0.5 + sin(q4 * 5.0) * 0.15 + q1 * 0.1;
+comp_16=`    float dist1 = abs(uv.y - y1);
+comp_17=`    float trail1 = exp(-dist1 * 40.0) * q1 * 0.6;
+comp_18=`    // Chalk color: Pale Pink
+comp_19=`    float3 col1 = float3(1.0, 0.85, 0.9) * trail1;
+comp_20=`    color += col1;
+comp_21=`    // Layer 2: Mid-frequency swirls (warmth)
+comp_22=`    float x2 = 0.5 + sin(q4 * 3.0 + 1.5) * 0.2;
+comp_23=`    float dist2 = abs(uv.x - x2);
+comp_24=`    float trail2 = exp(-dist2 * 30.0) * q2 * 0.4;
+comp_25=`    // Chalk color: Warm White/Green
+comp_26=`    float3 col2 = float3(0.9, 1.0, 0.85) * trail2;
+comp_27=`    color += col2;
+comp_28=`    // Layer 3: Treb sparkle (highlights)
+comp_29=`    float sparkle = tex2D(sampler_noise_lq, uv * texsize.xy * 2.0 + q4).x;
+comp_30=`    sparkle = step(0.92, sparkle) * q5 * 0.8;
+comp_31=`    // Chalk color: Bright White/Yellow
+comp_32=`    color += float3(1.0, 0.95, 0.8) * sparkle;
+comp_33=`    // 3. Composite the feedback (warp pass result)
+comp_34=`    // This blends the "new" chalk drawing over the "old" distorted trails
+comp_35=`    float3 prev = tex2D(sampler_main, uv).xyz;
+comp_36=`    // Mix the new drawing into the accumulated history
+comp_37=`    // High q3 (energy) makes the feedback brighter/more visible
+comp_38=`    float feedbackMix = 0.7 + q3 * 0.3;
+comp_39=`    color = lerp(prev, color, feedbackMix);
+comp_40=`    // 4. Subtle Vignette
+comp_41=`    float2 center = uv - 0.5;
+comp_42=`    float vig = 1.0 - dot(center, center) * 0.6;
+comp_43=`    color *= vig;
+comp_44=`    ret = saturate(color);
+comp_45=`}

@@ -1,0 +1,136 @@
+MILKDROP_PRESET_VERSION=201
+PSVERSION=2
+PSVERSION_WARP=2
+PSVERSION_COMP=2
+[preset00]
+fRating=5.000000
+fGammaAdj=1.000000
+fDecay=0.970000
+fVideoEchoZoom=1.000000
+fVideoEchoAlpha=0.000000
+nVideoEchoOrientation=0
+nWaveMode=0
+bAdditiveWaves=0
+bWaveDots=0
+bWaveThick=0
+bModWaveAlphaByVolume=0
+bMaximizeWaveColor=0
+bTexWrap=0
+bDarkenCenter=0
+bRedBlueStereo=0
+bBrighten=0
+bDarken=0
+bSolarize=0
+bInvert=0
+fWaveAlpha=0.000000
+fWaveScale=0.000000
+fWaveSmoothing=0.000000
+fWaveParam=0.000000
+fModWaveAlphaStart=0.000000
+fModWaveAlphaEnd=0.000000
+fWarpAnimSpeed=1.000000
+fWarpScale=1.000000
+fZoomExponent=1.000000
+fShader=0.000000
+zoom=1.000000
+rot=0.000000
+cx=0.500000
+cy=0.500000
+dx=0.000000
+dy=0.000000
+warp=1.000000
+sx=1.000000
+sy=1.000000
+wave_r=0.000000
+wave_g=0.000000
+wave_b=0.000000
+wave_x=0.500000
+wave_y=0.500000
+ob_size=0.000000
+ob_r=0.000000
+ob_g=0.000000
+ob_b=0.000000
+ob_a=0.000000
+ib_size=0.000000
+ib_r=0.000000
+ib_g=0.000000
+ib_b=0.000000
+ib_a=0.000000
+nMotionVectorsX=0.000000
+nMotionVectorsY=0.000000
+mv_dx=0.000000
+mv_dy=0.000000
+mv_l=0.000000
+mv_r=0.000000
+mv_g=0.000000
+mv_b=0.000000
+mv_a=0.000000
+per_frame_1=q1 = q1*0.92 + bass*0.08;
+per_frame_2=q2 = q2*0.95 + mid*0.05;
+per_frame_3=q3 = q3*0.98 + treb*0.02;
+per_frame_4=q4 = q4 + 0.001 * (0.5 + q1);
+per_frame_5=q5 = q5 + 0.0005 * (1.0 - q2);
+per_frame_6=phase = frac(phase + 0.0002 * (1.0 + q3));
+warp_1=`shader_body
+warp_2=`{
+warp_3=`    float2 p = uv;
+warp_4=`    p -= 0.5;
+warp_5=`    // Audio-reactive displacement
+warp_6=`    float distort = 0.2 + q1 * 0.3;
+warp_7=`    float angle = atan2(p.y, p.x) + q4;
+warp_8=`    float r = length(p);
+warp_9=`    // Noise-driven swirl
+warp_10=`    float noiseVal = tex2D(sampler_noise_lq, p * 2.0 + q5).x;
+warp_11=`    p.x += sin(angle * 3.0 + r * 10.0 + noiseVal * 6.28) * distort * 0.1;
+warp_12=`    p.y += cos(angle * 3.0 + r * 10.0 + noiseVal * 6.28) * distort * 0.1;
+warp_13=`    // Zoom drift
+warp_14=`    p *= 0.98 + q2 * 0.02;
+warp_15=`    p += 0.5;
+warp_16=`    // Sample and decay
+warp_17=`    ret = tex2D(sampler_main, p).xyz;
+warp_18=`    ret *= 0.96;
+warp_19=`}
+comp_1=`shader_body
+comp_2=`{
+comp_3=`    float2 p = uv - 0.5;
+comp_4=`    float aspectRatio = texsize.x/texsize.y;
+comp_5=`    p.x *= aspectRatio;
+comp_6=`    // Polar coordinates for nebula structure
+comp_7=`    float r = length(p);
+comp_8=`    float theta = atan2(p.y, p.x);
+comp_9=`    // Nebula Cloud Density
+comp_10=`    float cloud1 = sin(r * 8.0 + q2 * 2.0 - theta * 2.0);
+comp_11=`    cloud1 = pow(abs(cloud1), 3.0);
+comp_12=`    float cloud2 = sin(r * 15.0 + q1 * 1.5 + theta * 4.0 + q5 * 10.0);
+comp_13=`    cloud2 = pow(abs(cloud2), 4.0);
+comp_14=`    float cloud3 = sin(r * 5.0 - q3 * 3.0 + theta * 1.5);
+comp_15=`    cloud3 = pow(abs(cloud3), 2.0);
+comp_16=`    float density = cloud1 * 0.4 + cloud2 * 0.3 + cloud3 * 0.3;
+comp_17=`    density = saturate(density * 1.5);
+comp_18=`    // Color Palette
+comp_19=`    float3 deepSpace = float3(0.005, 0.005, 0.015);
+comp_20=`    float3 nebulaCore = float3(0.15, 0.05, 0.3); // Purple
+comp_21=`    float3 nebulaMid = float3(0.05, 0.15, 0.25); // Blue/Cyan
+comp_22=`    float3 nebulaEdge = float3(0.2, 0.05, 0.15); // Red/Magenta
+comp_23=`    float3 brightStar = float3(0.8, 0.85, 1.0);
+comp_24=`    // Mix colors based on density and audio
+comp_25=`    float3 color = deepSpace;
+comp_26=`    // Base nebula color
+comp_27=`    color = lerp(color, nebulaCore, saturate(density * 0.5));
+comp_28=`    color = lerp(color, nebulaMid, saturate(density * 0.8) * (0.7 + q2 * 0.3));
+comp_29=`    color = lerp(color, nebulaEdge, saturate(density * 1.2) * (0.5 + q1 * 0.5));
+comp_30=`    // Bright spots / Stars
+comp_31=`    float starField = step(0.95, tex2D(sampler_noise_lq, uv * 100.0).x);
+comp_32=`    float starTwinkle = 0.5 + 0.5 * sin(time * 2.0 + starField * 10.0);
+comp_33=`    color += brightStar * starField * starTwinkle * (0.3 + q3 * 0.7);
+comp_34=`    // Accents
+comp_35=`    float accent = pow(density, 5.0) * (1.0 + q1 * 2.0);
+comp_36=`    color += float3(0.3, 0.1, 0.2) * accent;
+comp_37=`    // Vignette
+comp_38=`    float vignette = 1.0 - dot(p, p) * 0.4;
+comp_39=`    color *= vignette;
+comp_40=`    // Dithering to prevent banding
+comp_41=`    float dither = (tex2D(sampler_noise_lq, uv * texsize.xy / 256.0).x - 0.5) / 128.0;
+comp_42=`    color += dither;
+comp_43=`    ret = color;
+comp_44=`}

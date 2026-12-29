@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<network-security-config>
+    <!-- SpinViz communicates only with local network devices (Music Assistant,
+         Home Assistant imageproxy, mDNS). Allow cleartext for all connections
+         since artwork URLs and SendSpin streams use HTTP on the LAN.
+         HA base-URL cleartext is further constrained in code (HaBaseUrlPolicy)
+         because this config cannot express RFC1918 / .local-only HTTP. -->
+    <base-config cleartextTrafficPermitted="true">
+        <trust-anchors>
+            <certificates src="system" />
+        </trust-anchors>
+    </base-config>
+</network-security-config>

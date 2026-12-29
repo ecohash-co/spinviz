@@ -1,0 +1,154 @@
+MILKDROP_PRESET_VERSION=201
+PSVERSION=2
+PSVERSION_WARP=2
+PSVERSION_COMP=2
+[preset00]
+fRating=5.000000
+fGammaAdj=1.000000
+fDecay=1.000000
+fVideoEchoZoom=1.000000
+fVideoEchoAlpha=0.000000
+nVideoEchoOrientation=0
+nWaveMode=0
+bAdditiveWaves=0
+bWaveDots=0
+bWaveThick=0
+bModWaveAlphaByVolume=0
+bMaximizeWaveColor=0
+bTexWrap=0
+bDarkenCenter=0
+bRedBlueStereo=0
+bBrighten=0
+bDarken=0
+bSolarize=0
+bInvert=0
+fWaveAlpha=0.000000
+fWaveScale=1.000000
+fWaveSmoothing=0.500000
+fWaveParam=0.000000
+fModWaveAlphaStart=0.750000
+fModWaveAlphaEnd=0.950000
+fWarpAnimSpeed=1.000000
+fWarpScale=1.000000
+fZoomExponent=1.000000
+fShader=0.000000
+zoom=1.000000
+rot=0.000000
+cx=0.500000
+cy=0.500000
+dx=0.000000
+dy=0.000000
+warp=0.000000
+sx=1.000000
+sy=1.000000
+wave_r=0.500000
+wave_g=0.500000
+wave_b=0.500000
+wave_x=0.500000
+wave_y=0.500000
+ob_size=0.000000
+ob_r=0.000000
+ob_g=0.000000
+ob_b=0.000000
+ob_a=0.000000
+ib_size=0.000000
+ib_r=0.000000
+ib_g=0.000000
+ib_b=0.000000
+ib_a=0.000000
+nMotionVectorsX=0.000000
+nMotionVectorsY=0.000000
+mv_dx=0.000000
+mv_dy=0.000000
+mv_l=0.000000
+mv_r=0.000000
+mv_g=0.000000
+mv_b=0.000000
+mv_a=0.000000
+per_frame_1=dt = 1/max(fps,15);
+per_frame_2=sb = sb*0.97 + bass_att*0.03; sm = sm*0.97 + mid_att*0.03; st = st*0.96 + treb_att*0.04;
+per_frame_3=en = (sb+sm+st)*0.3333;
+per_frame_4=clk = clk + dt*(0.30 + 0.55*min(en,2));
+per_frame_5=rk = rk + dt*(0.10 + 0.25*min(max(sb-0.9,0),1.5));
+per_frame_6=q1=sb; q2=sm; q3=st; q4=en; q5=clk; q6=rk;
+shapecode_0_enabled=1
+shapecode_0_sides=4
+shapecode_0_additive=0
+shapecode_0_thickOutline=0
+shapecode_0_textured=0
+shapecode_0_num_inst=1
+shapecode_0_x=0.500000
+shapecode_0_y=0.500000
+shapecode_0_rad=0.014000
+shapecode_0_ang=0.000000
+shapecode_0_r=0.980000
+shapecode_0_g=0.780000
+shapecode_0_b=0.820000
+shapecode_0_a=0.550000
+shapecode_0_r2=0.900000
+shapecode_0_g2=0.600000
+shapecode_0_b2=0.680000
+shapecode_0_a2=0.000000
+shapecode_0_border_a=0.000000
+shape_0_per_frame1=ph = q5*0.020;
+shape_0_per_frame2=xx = ph*0.83 - floor(ph*0.83);
+shape_0_per_frame3=x = xx*1.1 - 0.05;
+shape_0_per_frame4=y = 0.15 + 0.55*(ph*0.31 - floor(ph*0.31));
+shape_0_per_frame5=ang = q5*0.5;
+shape_0_per_frame6=a = 0.55*min(1, min(xx, 1-xx)*10);
+warp_1=`shader_body
+warp_2=`{
+warp_3=`    // the drifting petal leaves only the faintest ghost
+warp_4=`    ret = tex2D(sampler_main, uv).xyz*0.85;
+warp_5=`}
+comp_1=`shader_body
+comp_2=`{
+comp_3=`    float aR = texsize.x/texsize.y;
+comp_4=`    float2 pp = (uv - 0.5)*float2(aR, 1.0);
+comp_5=`    // three stones
+comp_6=`    float2 s1 = float2(-0.16, -0.06);
+comp_7=`    float2 s2 = float2(0.20, 0.12);
+comp_8=`    float2 s3 = float2(0.05, -0.22);
+comp_9=`    float d1 = length(pp - s1);
+comp_10=`    float d2 = length(pp - s2);
+comp_11=`    float d3 = length(pp - s3)*1.15;
+comp_12=`    float dnear = min(d1, min(d2, d3));
+comp_13=`    // raked sand: straight furrows yielding to rings around the stones
+comp_14=`    float wob = (tex2D(sampler_noise_lq, uv*1.1).x - 0.5)*0.02;
+comp_15=`    float straightR = sin((pp.y + wob)*90.0);
+comp_16=`    float ringsR = sin(dnear*95.0);
+comp_17=`    float ringw = saturate((exp(-d1*3.2) + exp(-d2*3.2) + exp(-d3*3.2))*1.6);
+comp_18=`    float rake = lerp(straightR, ringsR, ringw);
+comp_19=`    // a slow ripple ring, paced by the low end, radiating from the second stone
+comp_20=`    float rip = sin(d2*46.0 - q6*6.2832)*exp(-d2*3.0)*smoothstep(0.02, 0.20, d2);
+comp_21=`    rake += rip*(0.5 + 1.4*saturate(q1 - 0.85));
+comp_22=`    // warm sand with fine grain and a drifting cloud-light
+comp_23=`    float grain = tex2D(sampler_noise_hq, uv*9.0).x - 0.5;
+comp_24=`    float3 col = float3(0.66, 0.585, 0.46)*(0.90 + rake*0.10 + grain*0.05);
+comp_25=`    float cloudsh = tex2D(sampler_noise_mq, uv*0.9 + q5*0.004).x;
+comp_26=`    col *= 0.88 + 0.16*cloudsh;
+comp_27=`    // contact shadows beneath the stones
+comp_28=`    float shd = (1.0 - smoothstep(0.05, 0.12, length(pp - s1 - float2(0.014, 0.016))))
+comp_29=`              + (1.0 - smoothstep(0.06, 0.14, length(pp - s2 - float2(0.014, 0.016))))
+comp_30=`              + (1.0 - smoothstep(0.045, 0.10, length(pp - s3 - float2(0.012, 0.014))));
+comp_31=`    col *= 1.0 - saturate(shd)*0.28;
+comp_32=`    // the stones themselves, dark basalt with a soft top-left light
+comp_33=`    float st1 = 1.0 - smoothstep(0.078, 0.086, d1);
+comp_34=`    float st2 = 1.0 - smoothstep(0.098, 0.106, d2);
+comp_35=`    float st3 = 1.0 - smoothstep(0.068, 0.076, d3);
+comp_36=`    float stmask = max(st1, max(st2, st3));
+comp_37=`    col = lerp(col, float3(0.155, 0.150, 0.145), stmask);
+comp_38=`    float hlt = exp(-length(pp - s1 + float2(0.025, 0.028))*60.0)*st1
+comp_39=`              + exp(-length(pp - s2 + float2(0.028, 0.032))*50.0)*st2
+comp_40=`              + exp(-length(pp - s3 + float2(0.022, 0.026))*70.0)*st3;
+comp_41=`    col += float3(0.34, 0.34, 0.33)*hlt;
+comp_42=`    // moss tinge at the big stone's base
+comp_43=`    col = lerp(col, float3(0.20, 0.30, 0.16), st2*smoothstep(0.0, 0.06, pp.y - s2.y)*0.35);
+comp_44=`    // the wandering petal and its ghost
+comp_45=`    col += GetPixel(uv)*0.85;
+comp_46=`    // vignette + dither
+comp_47=`    float2 vc = uv - 0.5;
+comp_48=`    col *= 1.0 - dot(vc, vc)*0.42;
+comp_49=`    col += (tex2D(sampler_noise_lq, uv*texsize.xy/256.0).x - 0.5)/128.0;
+comp_50=`    ret = col;
+comp_51=`}

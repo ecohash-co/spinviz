@@ -1,0 +1,74 @@
+{
+  "material": "ink",
+  "_comment": "INK IN WATER \u2014 overlay over the canonical Aurora table (only overridden keys). The beat drops ink (a fat, slow, dye-rich blot that blooms outward), mids comb and shear it via the walkers, and quiet passages let the stains keep drifting and folding into ghostly veils instead of settling into dead blots. Ground is dark ink on warm washi paper; see display_ink.frag for the Beer-Lambert pigment pass. Palette is deliberately two ink registers per scene (hue_quantize 2) \u2014 sumi/aizumi, iron/vermillion, tea/sepia \u2014 never a rainbow.",
+  "sim": {
+    "dye_max": 2.6,
+    "curl_min": 10.0,
+    "curl_max": 46.0,
+    "dye_dissipation_loud": 1.9,
+    "dye_dissipation_calm": 0.9,
+    "vel_dissipation_calm": 0.9
+  },
+  "display": {
+    "bloom_threshold": 0.0,
+    "bloom_intensity": 0.3,
+    "base_glow": 0.07,
+    "vignette": 0.26,
+    "exposure": 1.0,
+    "dither": 0.4,
+    "glow_a": [
+      0.8,
+      0.775,
+      0.71
+    ],
+    "glow_b": [
+      0.945,
+      0.925,
+      0.865
+    ]
+  },
+  "conductor": {
+    "hue_quantize": 2.0,
+    "walker_hue_spread": 0.3,
+    "pulse_arms": 7,
+    "pulse_arms_low": 5,
+    "pulse_force_min": 250.0,
+    "pulse_force_max": 900.0,
+    "pulse_radius_scale": 5.0,
+    "pulse_dye_dim": 1.15,
+    "walker_dye_floor": 0.015,
+    "walker_dye_music": 0.32,
+    "burst_dye": 0.7,
+    "burst_radius_scale": 2.6,
+    "calm_intensity": 0.03,
+    "calm_speed": 0.85,
+    "calm_curl": 20.0,
+    "pulse_strength_bass": 1.683,
+    "calm_walkers": 1.0,
+    "walker_force_floor": 0.35,
+    "dye_bias_slow": 0.06,
+    "silence_delay": 1.0,
+    "silence_blend": 1.5,
+    "pulse_strength_base": 0.05
+  },
+  "palettes": [
+    {
+      "name": "Sumi & Aizumi",
+      "h0": 0.53,
+      "h1": 0.7,
+      "sat": 0.62
+    },
+    {
+      "name": "Iron & Vermillion",
+      "h0": 0.94,
+      "h1": 1.1,
+      "sat": 0.72
+    },
+    {
+      "name": "Tea & Sepia",
+      "h0": 0.05,
+      "h1": 0.13,
+      "sat": 0.45
+    }
+  ]
+}

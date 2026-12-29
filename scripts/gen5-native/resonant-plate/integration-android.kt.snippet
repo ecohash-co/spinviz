@@ -1,0 +1,10 @@
+// Android integration (visualizer-core) — mechanical steps:
+//
+// 1. Copy resonant_plate.glsl (byte-identical canonical file) to:
+//      android-tv/visualizer-core/src/main/assets/shaders/resonant_plate.glsl
+//
+// 2. Add this row to the presets list in
+//      android-tv/visualizer-core/src/main/java/com/sendspin/visualizer/ShaderPresetManager.kt
+//    (keep order in sync with tvOS CinematicCatalog):
+
+                ShaderPreset("Resonant Plate", "resonant_plate.glsl", "ambient"),

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Auto Backup rules, API 31+ (android:dataExtractionRules).
+     Same contract as backup_rules.xml: back up ONLY the Sendspin client id /
+     core state and the player-name prefs, for both cloud backup and
+     device-to-device transfer. -->
+<data-extraction-rules>
+    <cloud-backup>
+        <include domain="sharedpref" path="sendspin_core.xml" />
+        <include domain="sharedpref" path="spinviz_viz_prefs.xml" />
+    </cloud-backup>
+    <device-transfer>
+        <include domain="sharedpref" path="sendspin_core.xml" />
+        <include domain="sharedpref" path="spinviz_viz_prefs.xml" />
+    </device-transfer>
+</data-extraction-rules>

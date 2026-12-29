@@ -1,0 +1,150 @@
+MILKDROP_PRESET_VERSION=201
+PSVERSION=2
+PSVERSION_WARP=2
+PSVERSION_COMP=2
+[preset00]
+fRating=5.000000
+fGammaAdj=1.000000
+fDecay=1.000000
+fVideoEchoZoom=1.000000
+fVideoEchoAlpha=0.000000
+nVideoEchoOrientation=0
+nWaveMode=0
+bAdditiveWaves=0
+bWaveDots=0
+bWaveThick=0
+bModWaveAlphaByVolume=0
+bMaximizeWaveColor=0
+bTexWrap=0
+bDarkenCenter=0
+bRedBlueStereo=0
+bBrighten=0
+bDarken=0
+bSolarize=0
+bInvert=0
+fWaveAlpha=0.000000
+fWaveScale=0.000000
+fWaveSmoothing=0.000000
+fWaveParam=0.000000
+fModWaveAlphaStart=0.000000
+fModWaveAlphaEnd=0.000000
+fWarpAnimSpeed=1.000000
+fWarpScale=1.000000
+fZoomExponent=1.000000
+fShader=0.000000
+zoom=1.000000
+rot=0.000000
+cx=0.500000
+cy=0.500000
+dx=0.000000
+dy=0.000000
+warp=0.000000
+sx=1.000000
+sy=1.000000
+wave_r=0.000000
+wave_g=0.000000
+wave_b=0.000000
+wave_x=0.500000
+wave_y=0.500000
+ob_size=0.000000
+ob_r=0.000000
+ob_g=0.000000
+ob_b=0.000000
+ob_a=0.000000
+ib_size=0.000000
+ib_r=0.000000
+ib_g=0.000000
+ib_b=0.000000
+ib_a=0.000000
+nMotionVectorsX=0.000000
+nMotionVectorsY=0.000000
+mv_dx=0.000000
+mv_dy=0.000000
+mv_l=0.000000
+mv_r=0.000000
+mv_g=0.000000
+mv_b=0.000000
+mv_a=0.000000
+per_frame_1=dfast = pow(0.90, 30/fps);
+per_frame_2=dslow = pow(0.986, 30/fps);
+per_frame_3=pb = pb*dfast + (1-dfast)*bass_att;
+per_frame_4=pm = pm*dfast + (1-dfast)*mid_att;
+per_frame_5=pt = pt*dfast + (1-dfast)*treb_att;
+per_frame_6=pe = pe*dslow + (1-dslow)*((bass_att+mid_att+treb_att)*0.333);
+per_frame_7=clk = clk + (0.20 + 0.50*min(pe,2))/fps;
+per_frame_8=clk = clk - 6283.185307*above(clk,6283.185307);
+per_frame_9=ux = 0.5 + 0.28*(0.60*sin(0.374*clk) + 0.40*sin(0.294*clk));
+per_frame_10=uy = 0.5 + 0.15*(0.60*sin(0.393*clk) + 0.40*sin(0.223*clk));
+per_frame_11=hu = hu + (0.008 + 0.012*min(pm,2))/fps;
+per_frame_12=hu = hu - 6.283185307*above(hu,6.283185307);
+per_frame_13=q1 = min(pb,2); q2 = min(pm,2); q3 = min(pt,2); q4 = clk; q5 = ux; q6 = uy; q7 = hu; q8 = min(pe,2);
+shapecode_0_enabled=1
+shapecode_0_sides=32
+shapecode_0_additive=1
+shapecode_0_thickOutline=0
+shapecode_0_textured=0
+shapecode_0_num_inst=1
+shapecode_0_x=0.500000
+shapecode_0_y=0.500000
+shapecode_0_rad=0.300000
+shapecode_0_ang=0.000000
+shapecode_0_tex_ang=0.000000
+shapecode_0_tex_zoom=1.000000
+shapecode_0_r=1.000000
+shapecode_0_g=0.930000
+shapecode_0_b=0.780000
+shapecode_0_a=0.300000
+shapecode_0_r2=1.000000
+shapecode_0_g2=0.880000
+shapecode_0_b2=0.650000
+shapecode_0_a2=0.000000
+shapecode_0_border_r=0.000000
+shapecode_0_border_g=0.000000
+shapecode_0_border_b=0.000000
+shapecode_0_border_a=0.000000
+shape_0_per_frame1=x = q5; y = q6;
+shape_0_per_frame2=rad = 0.28 + 0.10*q1;
+shape_0_per_frame3=a = 0.20 + 0.16*min(q1,1.5);
+warp_1=`shader_body
+warp_2=`{
+warp_3=`    float2 pp = uv - 0.5;
+warp_4=`    float sw = 0.0008*sin(q4*0.17);
+warp_5=`    pp = float2(pp.x - pp.y*sw, pp.y + pp.x*sw);
+warp_6=`    float3 col = tex2D(sampler_main, pp + 0.5).xyz;
+warp_7=`    col = lerp(col, GetBlur2(uv), 0.20);
+warp_8=`    col = col*0.9660;
+warp_9=`    ret = col;
+warp_10=`}
+comp_1=`shader_body
+comp_2=`{
+comp_3=`    float2 pp = uv - 0.5;
+comp_4=`    pp.x *= texsize.x/texsize.y;
+comp_5=`    float sc = 4.6;
+comp_6=`    float2 gv = pp*sc + 50.0;
+comp_7=`    float2 idc = floor(gv);
+comp_8=`    float2 fr = gv - idc - 0.5;
+comp_9=`    float2 jit = (tex2D(sampler_noise_lq, (idc + 0.5)*0.117).xy - 0.5)*0.34;
+comp_10=`    float2 cc = fr - jit;
+comp_11=`    float dc = length(cc);
+comp_12=`    float de = max(abs(cc.x), abs(cc.y));
+comp_13=`    float dd = lerp(de, dc, 0.30);
+comp_14=`    float leadm = smoothstep(0.37, 0.44, dd);
+comp_15=`    float hsh = tex2D(sampler_noise_lq, (idc + 0.5)*0.231 + 11.7).x;
+comp_16=`    float hue2 = hsh*6.28318 + q7;
+comp_17=`    float3 jewel = 0.5 + 0.5*cos(hue2 + float3(0.0, 2.094, 4.188));
+comp_18=`    jewel = pow(jewel, float3(1.7, 1.7, 1.7));
+comp_19=`    jewel = jewel*0.9 + 0.05;
+comp_20=`    float2 refr = cc*0.020;
+comp_21=`    float3 sun = tex2D(sampler_main, uv + refr).xyz + GetBlur1(uv + refr)*0.80 + GetBlur2(uv)*0.70 + GetBlur3(uv)*0.45;
+comp_22=`    float sl = lum(sun);
+comp_23=`    float3 lit = jewel*(0.16 + 1.30*sl) + jewel*sun*0.55;
+comp_24=`    float glint = step(0.994, tex2D(sampler_noise_lq, uv + q4*0.002).x)*sl*0.7;
+comp_25=`    lit += glint*float3(1.0, 0.97, 0.90);
+comp_26=`    float3 leadc = float3(0.016, 0.014, 0.013)*(0.4 + sl*1.2);
+comp_27=`    float3 col = lerp(lit, leadc, leadm);
+comp_28=`    col = 1.0 - exp(-2.1*col);
+comp_29=`    float vig = saturate(1.0 - dot(pp, pp)*0.35);
+comp_30=`    col *= vig;
+comp_31=`    col += (tex2D(sampler_noise_lq, uv*texsize.xy*texsize_noise_lq.zw + rand_frame.xy).x - 0.5)/192.0;
+comp_32=`    ret = col;
+comp_33=`}

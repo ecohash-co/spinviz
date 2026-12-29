@@ -1,0 +1,126 @@
+MILKDROP_PRESET_VERSION=201
+PSVERSION=2
+PSVERSION_WARP=2
+PSVERSION_COMP=0
+[preset00]
+fRating=5.000000
+fGammaAdj=2.000000
+fDecay=0.970000
+fVideoEchoZoom=1.000000
+fVideoEchoAlpha=0.000000
+nVideoEchoOrientation=0
+nWaveMode=0
+bAdditiveWaves=0
+bWaveDots=0
+bWaveThick=0
+bModWaveAlphaByVolume=0
+bMaximizeWaveColor=0
+bTexWrap=1
+bDarkenCenter=0
+fWaveAlpha=0.000000
+fWaveScale=1.000000
+fWaveSmoothing=0.920000
+fWarpAnimSpeed=1.000000
+fWarpScale=1.000000
+fZoomExponent=1.000000
+fShader=0.000000
+zoom=1.000000
+rot=0.000000
+cx=0.500000
+cy=0.500000
+dx=0.000000
+dy=0.000000
+warp=0.000000
+sx=1.000000
+sy=1.000000
+wave_r=0.550000
+wave_g=0.450000
+wave_b=0.700000
+wave_x=0.500000
+wave_y=0.500000
+ob_size=0.000000
+ob_r=0.000000
+ob_g=0.000000
+ob_b=0.000000
+ob_a=0.000000
+ib_size=0.000000
+ib_r=0.000000
+ib_g=0.000000
+ib_b=0.000000
+ib_a=0.000000
+nMotionVectorsX=0.000000
+nMotionVectorsY=0.000000
+mv_dx=0.000000
+mv_dy=0.000000
+mv_l=0.000000
+mv_r=0.000000
+mv_g=0.000000
+mv_b=0.000000
+mv_a=0.000000
+per_frame_init_1=q1 = 0.0; q2 = 0.0; q3 = 0.0; q4 = 0.0; q5 = 0.0; q6 = 0.0;
+per_frame_1=q1 = q1*0.92 + bass*0.08;
+per_frame_2=q2 = q2*0.94 + mid*0.06;
+per_frame_3=q3 = q3*0.95 + treb*0.05;
+per_frame_4=q4 = q4*0.995 + q2*0.005;
+per_frame_5=q5 = q5*0.998 + bass*0.002;
+per_frame_6=q6 = q6*0.999 + sin(time*0.1)*0.001;
+// Calligraphy: Smear feedback loop
+// 1. Calculate a base displacement from noise and slow audio drift
+float2 p = uv;
+float noiseVal = tex2D(sampler_noise_mq, uv*0.5 + q6).x;
+float2 noiseDisp = float2(
+    sin(p.y*10.0 + q4*10.0) * 0.005,
+    cos(p.x*10.0 + q4*10.0) * 0.005
+);
+
+// 2. Scale the displacement based on smoothed bass (q1) to create "breathing" trails
+float warpAmt = 0.003 + q1 * 0.008; 
+p = p + noiseDisp * warpAmt * 5.0;
+
+// 3. Sample the previous frame at the displaced coordinate
+float4 prev = tex2D(sampler_main, p);
+
+// 4. Attenuate (decay) to create trails. 
+// fDecay in config handles the global engine decay, but we do explicit 
+// multiplication here to ensure the feedback loop is strong even if fDecay varies.
+ret = prev * 0.96; 
+`
+// Calligraphy: Elegant, dark ambient background with ink-like trails
+// 1. Sample the feedback (smear)
+float4 fb = tex2D(sampler_main, uv);
+
+// 2. Create a slow-moving dark vignette/base color
+float dist = length(uv - 0.5);
+float vignette = smoothstep(0.5, 0.2, dist);
+
+// 3. Generate "ink" color based on smoothed audio (q-vars)
+// Base color: Deep purple/blue
+float3 col = float3(0.05, 0.02, 0.1);
+
+// Brightness/Color shift driven by smoothed mid/high (q2/q3)
+// We use q2/q3 to shift hue and intensity smoothly
+float hueShift = q4 * 2.0; // Slow hue drift
+col.r += q2 * 0.2 * sin(hueShift);
+col.g += q2 * 0.1 * cos(hueShift);
+col.b += q2 * 0.3;
+
+// 4. Blend feedback with the background/ink color
+// The feedback contains the "trail" history. 
+// We multiply by a slow decay factor here to ensure trails fade gracefully.
+fb.rgb = lerp(col, fb.rgb, 0.9 + 0.1*vignette);
+
+// 5. Subtle pulse on bass accent (q1) without strobing
+// We use q1 (smoothed bass) to briefly brighten the "ink" color
+float pulse = q1 * 0.3;
+fb.rgb += pulse * float3(0.5, 0.3, 0.7);
+
+// 6. Final gamma correction and vignette darkening
+fb.rgb *= vignette;
+fb.rgb = pow(fb.rgb, 1.2);
+
+// 7. Dithering to prevent banding on TV
+float dither = (tex2D(sampler_noise_lq, uv*texsize.xy/256.0).x - 0.5) / 128.0;
+fb.rgb += dither;
+
+ret = fb;
+`

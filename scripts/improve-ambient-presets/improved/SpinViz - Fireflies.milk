@@ -1,0 +1,146 @@
+MILKDROP_PRESET_VERSION=201
+PSVERSION=2
+PSVERSION_WARP=2
+PSVERSION_COMP=2
+[preset00]
+fRating=5.000000
+fGammaAdj=1.000000
+fDecay=0.920000
+fVideoEchoZoom=1.000000
+fVideoEchoAlpha=0.000000
+nVideoEchoOrientation=0
+nWaveMode=0
+bAdditiveWaves=0
+bWaveDots=0
+bWaveThick=0
+bModWaveAlphaByVolume=0
+bMaximizeWaveColor=0
+bTexWrap=0
+bDarkenCenter=0
+bRedBlueStereo=0
+bBrighten=0
+bDarken=0
+bSolarize=0
+bInvert=0
+fWaveAlpha=0.000000
+fWaveScale=0.000000
+fWaveSmoothing=0.000000
+fWaveParam=0.000000
+fModWaveAlphaStart=0.000000
+fModWaveAlphaEnd=0.000000
+fWarpAnimSpeed=1.000000
+fWarpScale=1.000000
+fZoomExponent=1.000000
+fShader=0.000000
+zoom=1.050000
+rot=0.000000
+cx=0.500000
+cy=0.500000
+dx=0.000000
+dy=0.000000
+warp=1.000000
+sx=1.000000
+sy=1.000000
+wave_r=0.000000
+wave_g=0.000000
+wave_b=0.000000
+wave_x=0.500000
+wave_y=0.500000
+ob_size=0.000000
+ob_r=0.000000
+ob_g=0.000000
+ob_b=0.000000
+ob_a=0.000000
+ib_size=0.000000
+ib_r=0.000000
+ib_g=0.000000
+ib_b=0.000000
+ib_a=0.000000
+nMotionVectorsX=0.000000
+nMotionVectorsY=0.000000
+mv_dx=0.000000
+mv_dy=0.000000
+mv_l=0.000000
+mv_r=0.000000
+mv_g=0.000000
+mv_b=0.000000
+mv_a=0.000000
+per_frame_1=q1 = q1*0.93 + bass*0.07;
+per_frame_2=q2 = q2*0.90 + mid*0.10;
+per_frame_3=q3 = q3 + 0.003*(0.5 + q1*0.2);
+per_frame_4=q4 = q4*0.95 + treb*0.05;
+per_frame_5=time = time + q1*0.01;
+warp_1=`shader_body
+warp_2=`{
+warp_3=`    // Feedback Warp: Slow Swirl & Decay
+warp_4=`    // Uses q1 for bass-reactive zoom/turbulence
+warp_5=`    float2 p = uv - 0.5;
+warp_6=`    float dist = length(p);
+warp_7=`    // Slow rotation and swirl
+warp_8=`    float angle = q3 + dist * 2.0;
+warp_9=`    float s = sin(angle);
+warp_10=`    float c = cos(angle);
+warp_11=`    // Rotate UV
+warp_12=`    float2 rotUV = float2(
+warp_13=`        p.x * c - p.y * s,
+warp_14=`        p.x * s + p.y * c
+warp_15=`    );
+warp_16=`    // Bass-reactive zoom (gentle breathing)
+warp_17=`    float zoom = 1.0 + q1 * 0.05;
+warp_18=`    rotUV *= zoom;
+warp_19=`    // Noise-driven displacement (organic drift)
+warp_20=`    float noiseVal = tex2D(sampler_noise_mq, uv * 2.0 + q3).x - 0.5;
+warp_21=`    rotUV += noiseVal * 0.02 * (1.0 + q2);
+warp_22=`    ret = 0.96 * tex2D(sampler_main, rotUV + 0.5).xyz;
+warp_23=`}
+comp_1=`shader_body
+comp_2=`{
+comp_3=`    // Fireflies: Organic Noise Clusters
+comp_4=`    float2 p = uv - 0.5;
+comp_5=`    float aspectRatio = texsize.x/texsize.y;
+comp_6=`    p.x *= aspectRatio;
+comp_7=`    // Background: Deep night forest
+comp_8=`    float3 bg = float3(0.015, 0.02, 0.01);
+comp_9=`    // Subtle fog using low-res noise
+comp_10=`    float fog = tex2D(sampler_noise_lq, uv * 1.5 + q3 * 0.5).x;
+comp_11=`    bg += fog * 0.03;
+comp_12=`    // Generate Fireflies from Noise Grid
+comp_13=`    // We sample the noise texture multiple times with offsets
+comp_14=`    // to simulate particles without a for-loop
+comp_15=`    float3 color = bg;
+comp_16=`    float2 uvGrid = uv * 6.0; // 6x6 grid of potential clusters
+comp_17=`    // Sample 1: Warm Golden (Bass-driven size)
+comp_18=`    float n1 = tex2D(sampler_noise_mq, uvGrid + q3).x;
+comp_19=`    float n1b = tex2D(sampler_noise_mq, uvGrid * 3.1 + q3 * 1.1).x;
+comp_20=`    float glow1 = smoothstep(0.6, 0.95, n1 * n1b);
+comp_21=`    float pulse1 = sin(time * 1.5 + n1 * 10.0) * 0.5 + 0.5;
+comp_22=`    // Bass expands the glow area slightly
+comp_23=`    float size1 = 0.02 + q1 * 0.01;
+comp_24=`    float2 p1 = uvGrid - (floor(uvGrid) + 0.5); // center of cell
+comp_25=`    float d1 = length(p1) / size1;
+comp_26=`    float firefly1 = smoothstep(1.5, 0.0, d1) * glow1 * pulse1;
+comp_27=`    color += firefly1 * float3(1.0, 0.85, 0.4) * 0.8;
+comp_28=`    // Sample 2: Cool Blue/White (Treble-driven sparkle)
+comp_29=`    float n2 = tex2D(sampler_noise_hq, uvGrid * 1.5 + q3 * 2.0).x;
+comp_30=`    float n2b = tex2D(sampler_noise_lq, uvGrid * 5.0 + q3 * 0.5).x;
+comp_31=`    float glow2 = smoothstep(0.7, 0.98, n2 * n2b);
+comp_32=`    float pulse2 = sin(time * 3.0 + n2 * 20.0) * 0.5 + 0.5;
+comp_33=`    // Treble makes them tiny and sharp
+comp_34=`    float size2 = 0.008 + q4 * 0.005;
+comp_35=`    float2 p2 = uvGrid * 1.5 - (floor(uvGrid * 1.5) + 0.5);
+comp_36=`    float d2 = length(p2) / size2;
+comp_37=`    float firefly2 = smoothstep(2.0, 0.0, d2) * glow2 * pulse2;
+comp_38=`    color += firefly2 * float3(0.6, 0.8, 1.0) * 0.6;
+comp_39=`    // Sample 3: Mid-frequency drifting dust
+comp_40=`    float n3 = tex2D(sampler_noise_lq, uv * 10.0 + q3 * 0.2).x;
+comp_41=`    float drift = sin(time * 0.5 + n3 * 5.0) * 0.5 + 0.5;
+comp_42=`    color += n3 * drift * 0.02 * float3(0.5, 0.6, 0.5);
+comp_43=`    // Vignette
+comp_44=`    float vig = 1.0 - length(uv - 0.5) * 0.8;
+comp_45=`    vig = pow(vig, 2.0);
+comp_46=`    color *= vig;
+comp_47=`    // TV-safe Dithering to prevent banding
+comp_48=`    float dither = (tex2D(sampler_noise_lq, uv * texsize.xy / 128.0).x - 0.5) / 128.0;
+comp_49=`    color += dither;
+comp_50=`    ret = color;
+comp_51=`}

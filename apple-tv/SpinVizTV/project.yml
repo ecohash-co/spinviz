@@ -1,0 +1,279 @@
+name: SpinVizTV
+options:
+  bundleIdPrefix: co.ecohash.spinviz
+  deploymentTarget:
+    tvOS: "17.0"
+  createIntermediateGroups: true
+
+packages:
+  SendspinKit:
+    # Local-path SPM dependency. The repo is laid out as
+    #   apple-tv/SpinVizTV/project.yml   (this file)
+    #   SendspinKit/                     (the package)
+    # so the relative hop is two levels up then into SendspinKit.
+    path: ../../SendspinKit
+
+targets:
+  SpinVizTV:
+    type: application
+    platform: tvOS
+    deploymentTarget: "17.0"
+    sources:
+      - path: Sources
+      # Asset catalog: layered tvOS App Icon (Brand Assets) + Top Shelf image.
+      - path: Assets.xcassets
+      - path: CProjectM
+        # The clang module map + shim header (not compiled, referenced via
+        # SWIFT_INCLUDE_PATHS below so Swift can `import CProjectM`).
+        buildPhase: none
+      # Bundled Milkdrop presets + texture pack (folder references so the
+      # directory layout is preserved inside the app bundle).
+      - path: presets
+        type: folder
+      - path: textures
+        type: folder
+      # Cinematic Ambient GLSL (6 Fable fragments + vertex_quad). Folder reference
+      # so they land in the bundle as Shaders/*.glsl — do not flatten.
+      - path: Shaders
+        type: folder
+      # Starter pack allow-list (~200 curated .milk ids). When Settings → Preset
+      # library is "Starter", VibeLibrary.loadFromBundle filters to these.
+      - path: starter_presets.txt
+        buildPhase: resources
+      # App privacy manifest (App Store required-reason APIs; see file comments).
+      - path: PrivacyInfo.xcprivacy
+        buildPhase: resources
+      # LGPL-2.1 compliance materials shipped inside the app bundle: the full
+      # license text + the projectM attribution / modified-source notice.
+      # (libprojectM is LGPL-2.1 — see ../projectm-tvos/NOTICE.projectM.md.)
+      - path: ../projectm-tvos/LICENSE.LGPL
+        buildPhase: resources
+      - path: ../projectm-tvos/NOTICE.projectM.md
+        buildPhase: resources
+      # Third-party notices for SendspinKit's SPM dependencies (Starscream,
+      # swift-opus/libopus, libFLAC, libogg) + Milkdrop preset provenance.
+      # See NOTICE.thirdparty.md in this directory.
+      - path: NOTICE.thirdparty.md
+        buildPhase: resources
+      # Demo Mode's bundled instrumental (App Review / first-launch "Try the Visuals"):
+      # "Let's Get Live — SpinViz Demo Track" by Team Ecohash (Suno-generated,
+      # publisher-owned commercial rights — no third-party music licensing). Single
+      # well-named resource: swapping the track = replace this ONE file; loudness is
+      # re-normalized at load (DemoAudioEngine).
+      - path: DemoTrack.m4a
+        buildPhase: resources
+    dependencies:
+      - package: SendspinKit
+        product: SendspinKit
+      # libprojectM core — DYNAMIC framework, LINKED AND EMBEDDED (LGPL-2.1:
+      # libprojectM must be dynamically linked + user-replaceable, not baked
+      # into the executable). `embed: true` copies libprojectM-4.framework into
+      # the app bundle's Frameworks/ and code-signs it on copy; Xcode adds the
+      # @executable_path/Frameworks rpath so the framework's @rpath install name
+      # resolves at launch. See ../projectm-tvos/NOTICE.projectM.md.
+      # NOTE: only the CORE xcframework is linked. The playlist xcframework
+      # vendors an identical copy of ALL public headers, so adding it as a
+      # second `framework:` dependency makes Xcode's two ProcessXCFramework
+      # tasks emit the same include/projectM-4/*.h files ("Multiple commands
+      # produce…"). The render path uses zero playlist API (projectm_create /
+      # load_preset_file / pcm_add_float / render_frame are all core), so it is
+      # not linked here.
+      - framework: ../projectm-tvos/libprojectM-4.xcframework
+        embed: true
+      # System frameworks projectM's GLES renderer needs.
+      - sdk: OpenGLES.framework
+      - sdk: GLKit.framework
+      - sdk: QuartzCore.framework
+      - sdk: Accelerate.framework
+    info:
+      path: Info.plist
+      properties:
+        CFBundleDisplayName: SpinViz TV
+        UIRequiredDeviceCapabilities:
+          - arm64
+        # Background audio: keep the AudioQueue + WebSocket alive while MA is actively
+        # streaming and the app is backgrounded (user pressed TV/Home). Required to
+        # "become a now playable app" on tvOS. Plain Info.plist key, NOT an entitlement
+        # — no signing change. See docs/tvos-playback-control-plan.md §3/§4.4 P0.3.
+        UIBackgroundModes:
+          - audio
+        # ATS: LOCAL NETWORKING ONLY (tightened 2026-08-16, pre-release audit).
+        # Everything this app talks to is on the user's LAN: the insecure ws://
+        # connection to Music Assistant, the HA websocket, and (dev/TestFlight
+        # only) the cleartext Loki push in Sources/RemoteLog.swift.
+        # NSAllowsLocalNetworking exempts private-range/.local hosts from ATS —
+        # which is the entire actual traffic — WITHOUT disabling ATS for the
+        # internet at large. The previous NSAllowsArbitraryLoads:true global
+        # bypass is gone, and the old 127.0.0.1 NSExceptionDomains entry was
+        # inert anyway (Apple ignores bare-IP exception domains).
+        NSAppTransportSecurity:
+          NSAllowsLocalNetworking: true
+        # tvOS 17+ gates LAN connections behind local-network privacy.
+        NSLocalNetworkUsageDescription: SpinViz connects to your Music Assistant server on the local network to play music with visuals. If you set them up, it can also connect to your Home Assistant server (speaker groups and queue) and to a photo server for Art & Photos.
+        # Music Assistant's aiosendspin server advertises `_sendspin-server._tcp`
+        # (see aiosendspin server.py: `_sendspin-server._tcp.local.`), and that is
+        # what SendspinKit's ServerDiscovery NWBrowser browses for. tvOS silently
+        # returns ZERO results for any Bonjour service type not declared here, which
+        # is why discovery found nothing (discovered=0) until this entry was added.
+        # `_sendspin._tcp` is kept for the client-advertisement/other service type.
+        NSBonjourServices:
+          - _sendspin-server._tcp
+          - _sendspin._tcp
+        # Export-compliance: SpinViz uses only standard TLS/WSS (no custom or
+        # non-exempt cryptography). Declaring this false lets TestFlight builds
+        # skip the manual export-compliance questionnaire on every upload.
+        ITSAppUsesNonExemptEncryption: false
+    settings:
+      base:
+        TARGETED_DEVICE_FAMILY: "3"          # 3 = Apple TV
+        GENERATE_INFOPLIST_FILE: YES
+        PRODUCT_NAME: SpinVizTV
+        CURRENT_PROJECT_VERSION: "70"        # -> CFBundleVersion (build 69 — Vibes nav overhaul + inline panel, Sea of Champagne, Sendspin discovery/reconnect; build 68 — MA 2.11 / aiosendspin 14 compliance verified against pinned SendspinKit be6ee15; build 67 — sync telemetry; build 65 — SendspinKit moved to stock upstream 4554968, private fork removed; build 60 — Christmas visuals: Snow Globe, Candle Choir, Midnight Sleigh, Holly Berry; build 59 — Sync v6.2: output-latency compensation, start lock, learned start lead (grouped Apple TV echoed ~70-150 ms vs the Pi reference client); build 58 — SendspinKit drops a socket with no server/hello within 10 s and auto-reconnects (MA 2.10.7 restart wedge); build 57 — Demo hides the failed-connection HUD (shouldPin), Settings preset count ~9,100; build 56 — RemoteLog needs explicit TestFlight opt-in (App Review safe), HA in local-network prompt; build 55 — Sync v6.1 guard armed at the real AudioQueueStart; build 54 — Sync v6.1: 1 s start-up guard after every prime; build 53 — Sync v6: no stale prime, DAC-aware hard skip, drop/insert correction, SYNC telemetry, 4 MB player buffer_capacity)
+        MARKETING_VERSION: "1.0"             # -> CFBundleShortVersionString (public v1; matches the ASC version record)
+        PRODUCT_BUNDLE_IDENTIFIER: co.ecohash.spinviz.SpinVizTV
+        SWIFT_VERSION: "6.0"
+        DEVELOPMENT_TEAM: ""                 # set your own Apple team ID (or use automatic signing)
+        # Layered tvOS App Icon + Top Shelf image (Brand Assets set in
+        # Assets.xcassets). Required or App Store upload validation fails.
+        ASSETCATALOG_COMPILER_APPICON_NAME: "App Icon & Top Shelf Image"
+        # SPM dynamic frameworks (FLAC/ogg via SendspinKit) otherwise resolve
+        # only through an ABSOLUTE DerivedData PackageFrameworks/ rpath, so a
+        # fresh DerivedData yields a dyld launch failure on the simulator.
+        # Searching the app's own Frameworks/ first makes the embedded copies
+        # authoritative and the launch reproducible from any DerivedData.
+        LD_RUNPATH_SEARCH_PATHS:
+          - $(inherited)
+          - "@executable_path/Frameworks"
+        # Expose the CProjectM clang module + the projectM C headers to Swift.
+        SWIFT_INCLUDE_PATHS: $(SRCROOT)/CProjectM
+        HEADER_SEARCH_PATHS: $(SRCROOT)/../projectm-tvos/include
+        # projectM is C++; pull in the C++ runtime for the static archives.
+        OTHER_LDFLAGS: -lc++
+        # OpenGL ES is deprecated on tvOS — silence the hard error so the spike builds.
+        GCC_PREPROCESSOR_DEFINITIONS: GLES_SILENCE_DEPRECATION=1
+        CLANG_WARN_DOCUMENTATION_COMMENTS: NO
+      # REPEATABLE SIGNING (folded in so `xcodegen generate` alone produces a
+      # pbxproj that archives for the App Store with no manual tweak — build 3+):
+      #
+      # - Release  -> MANUAL Apple-Distribution signing with the existing
+      #   "SpinViz TVOS AppStore" App Store provisioning profile + the "Apple
+      #   Distribution" cert (installed on the maintainer's archive host).
+      #   This is the config `xcodebuild archive` uses, and it matches the
+      #   committed ExportOptions.plist (method=app-store-connect, manual).
+      #   Automatic signing can't be used here: with no registered device Xcode
+      #   insists on a *development* profile and refuses to archive.
+      #
+      # - Debug    -> AUTOMATIC signing, so the tvOS *Simulator* verify build
+      #   (Debug, appletvsimulator) keeps working. Simulator builds don't consume
+      #   a provisioning profile, so forcing the distribution profile here would
+      #   break them.
+      configs:
+        Debug:
+          CODE_SIGN_STYLE: Automatic
+        Release:
+          CODE_SIGN_STYLE: Manual
+          CODE_SIGN_IDENTITY: "Apple Distribution"
+          PROVISIONING_PROFILE_SPECIFIER: "SpinViz TVOS AppStore"
+
+  # Fast logic-only test bundle (no app host): compiles just the Foundation-only HA
+  # side-channel sources so `xcodebuild test` exercises the JSON parsers + self-ID without
+  # a live Home Assistant server or the full app. See Tests/HaLogicTests.swift.
+  SpinVizTVLogicTests:
+    type: bundle.unit-test
+    platform: tvOS
+    deploymentTarget: "17.0"
+    sources:
+      - path: Tests
+      - path: Sources/HaClient.swift
+      - path: Sources/ServerConfig.swift
+      # OverlayModel is Foundation+Observation only, so the HUD auto-hide state machine
+      # (the build-19/20 focus-navigation fix) is testable without the app host.
+      - path: Sources/OverlayModel.swift
+      # The Vibes browser logic layer (library parsing, favorites persistence, playlist
+      # computation) is Foundation+Observation only — fully testable without GL/SwiftUI.
+      - path: Sources/VibeLibrary.swift
+      - path: Sources/VibeFavorites.swift
+      - path: Sources/VibeState.swift
+      # Revisioned browse snapshot + ID-based focus/re-anchor policy (pure, Foundation only).
+      - path: Sources/VibeBrowseModel.swift
+      - path: Sources/CinematicCatalog.swift
+      - path: Sources/ShaderAudioLogic.swift
+      - path: Sources/DisplayMode.swift
+      # Device-tier mesh mapping (pure model-string -> mesh size, Foundation only).
+      - path: Sources/DeviceTier.swift
+      # Gen-5 fluid engine — pure logic layer (params table, tier mapping +
+      # degrade ladder, rig-faithful audio feature chain, conductor). The GL
+      # host (FluidGLView) is deliberately NOT compiled here.
+      - path: Sources/FluidParams.swift
+      - path: Sources/FluidMaterials.swift
+      - path: Sources/FluidTier.swift
+      - path: Sources/FluidAudioAnalyzer.swift
+      - path: Sources/FluidConductor.swift
+      # Canonical fluid assets (scripts/gen5-fluid — the single source of truth)
+      # bundled as test resources: params freshness (sha1 vs FluidParams), golden
+      # conductor vectors, and shader byte-sync against the platform copy below.
+      - path: ../../scripts/gen5-fluid/params.json
+        buildPhase: resources
+      - path: ../../scripts/gen5-fluid/test_vectors.json
+        buildPhase: resources
+      - path: ../../scripts/gen5-fluid/shaders
+        type: folder
+        buildPhase: resources
+      # Material overlays: the display variants are byte-synced into
+      # Shaders/fluid alongside the canonical passes, and the JSON is the
+      # freshness source for each material's overlay hash.
+      - path: ../../scripts/gen5-fluid/materials
+        type: folder
+        buildPhase: resources
+      - path: Shaders/fluid
+        type: folder
+        buildPhase: resources
+      # Automatic-reconnect exponential backoff (pure policy, Foundation only).
+      - path: Sources/ReconnectBackoff.swift
+      # 5 s frame-time histogram (`perf` telemetry line, BLACK-SCREEN-TRIAGE §5).
+      # Pure Foundation, shared by Shader/Fluid/ProjectM GL views.
+      - path: Sources/FrameStats.swift
+      # Comfort controls (Reduce flashes / Reduce motion) — pure policy, no UIKit/GL.
+      - path: Sources/ComfortSettings.swift
+      # Debug-only latency calibration state machine + log-line formatter (pure,
+      # Foundation only). The GL overlay (CalibrationOverlay.swift) is app-only.
+      - path: Sources/CalibrationState.swift
+      # Discovery early-exit + foreground auto-reconnect policies (pure, Foundation only).
+      - path: Sources/ConnectionPolicies.swift
+      - path: Sources/RemoteNavPolicy.swift
+      # RemoteLog enablement gate + hidden opt-in click counter (pure; extends the
+      # Tests/RemoteLogTestStub.swift RemoteLog in this target).
+      - path: Sources/RemoteLogGate.swift
+      - path: Sources/RustFrameClient.swift
+      - path: Sources/StoreSurface.swift
+      # Client identity: the pure name-derivation logic is tested; the Keychain paths
+      # are exercised only on-device (never called by the tests).
+      - path: Sources/ClientIdentity.swift
+      # Demo Mode's pure logic (state machine + sample-format math) is Foundation-only —
+      # the AVFoundation engine half (DemoMode.swift) is deliberately NOT compiled here.
+      - path: Sources/DemoStateMachine.swift
+      # Issue 7 doorbell overlay — Foundation-only logic (no SwiftUI / network).
+      - path: Sources/DoorbellPrefs.swift
+      - path: Sources/DoorbellEvent.swift
+      - path: Sources/DoorbellEventFilter.swift
+      - path: Sources/DoorbellOverlayCoordinator.swift
+      - path: Sources/MjpegStreamParser.swift
+      - path: Sources/HaEventBusGate.swift
+      - path: Sources/LocalAudioDuck.swift
+    settings:
+      base:
+        SWIFT_VERSION: "6.0"
+        GENERATE_INFOPLIST_FILE: YES
+        PRODUCT_NAME: SpinVizTVLogicTests
+        PRODUCT_BUNDLE_IDENTIFIER: co.ecohash.spinviz.SpinVizTVLogicTests
+        TARGETED_DEVICE_FAMILY: "3"
+        CODE_SIGN_STYLE: Automatic
+
+schemes:
+  SpinVizTVLogicTests:
+    build:
+      targets:
+        SpinVizTVLogicTests: [test]
+    test:
+      targets:
+        - SpinVizTVLogicTests

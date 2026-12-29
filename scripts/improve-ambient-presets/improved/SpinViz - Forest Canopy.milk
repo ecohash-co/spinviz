@@ -1,0 +1,158 @@
+MILKDROP_PRESET_VERSION=201
+PSVERSION=2
+PSVERSION_WARP=2
+PSVERSION_COMP=0
+[preset00]
+fRating=5.000000
+fGammaAdj=2.000000
+fDecay=0.960000
+fVideoEchoZoom=1.000000
+fVideoEchoAlpha=0.000000
+nVideoEchoOrientation=0
+nWaveMode=0
+bAdditiveWaves=0
+bWaveDots=0
+bWaveThick=0
+bModWaveAlphaByVolume=0
+bMaximizeWaveColor=0
+bTexWrap=1
+bDarkenCenter=0
+fWaveAlpha=0.000000
+fWaveScale=1.000000
+fWaveSmoothing=0.000000
+fWarpAnimSpeed=1.000000
+fWarpScale=1.000000
+fZoomExponent=1.000000
+fShader=0.000000
+zoom=1.000000
+rot=0.000000
+cx=0.500000
+cy=0.500000
+dx=0.000000
+dy=0.000000
+warp=0.000000
+sx=1.000000
+sy=1.000000
+wave_r=1.000000
+wave_g=1.000000
+wave_b=1.000000
+wave_x=0.500000
+wave_y=0.500000
+ob_size=0.000000
+ob_r=0.000000
+ob_g=0.000000
+ob_b=0.000000
+ob_a=0.000000
+ib_size=0.000000
+ib_r=0.000000
+ib_g=0.000000
+ib_b=0.000000
+ib_a=0.000000
+nMotionVectorsX=0.000000
+nMotionVectorsY=0.000000
+mv_dx=0.000000
+mv_dy=0.000000
+mv_l=0.000000
+mv_r=0.000000
+mv_g=0.000000
+mv_b=0.000000
+mv_a=0.000000
+per_frame_init_1=q1=0; q2=0; q3=0; q4=0; q5=0; q6=0;
+per_frame_1=q1 = q1*0.93 + bass*0.07;
+per_frame_2=q2 = q2*0.91 + mid*0.09;
+per_frame_3=q3 = q3 + 0.003*(0.5 + q1);
+per_frame_4=q4 = q4 + 0.005*(0.5 + q2);
+per_frame_5=q5 = q5*0.98 + treb*0.02;
+per_frame_6=q6 = q6 + 0.001;
+// Forest Canopy Warp: Feedback Loop with Organic Drift
+// 1. Sample previous frame
+float4 prev = tex2D(sampler_main, uv);
+
+// 2. Calculate organic displacement
+// Use q3/q4 (slow time accumulators) to drive a rotating noise field
+float2 p = uv - 0.5;
+
+// Polar-ish coordinates for "looking up through trees" feel
+float angle = atan2(p.y, p.x);
+float dist = length(p);
+
+// Noise-driven swirl, slowed down by q3 (bass-reactive drift)
+// frac() ensures precision stability over long runtimes
+float n1 = tex2D(sampler_noise_mq, float2(dist*2.0, angle/(6.28)*5.0 + q3 + frame*0.002)).x - 0.5;
+float n2 = tex2D(sampler_noise_mq, float2(dist*3.0, angle/(6.28)*7.0 + q4 + frame*0.001)).x - 0.5;
+
+// Displacement vector
+float2 offset = float2(n1, n2) * (0.04 + q1*0.03); // Bass increases turbulence
+
+// 3. Apply displacement and rotation
+float rotAmount = q5*0.5 + 0.001; // Treb adds subtle fine rotation
+float c = cos(rotAmount);
+float s = sin(rotAmount);
+p = float2(p.x*c - p.y*s, p.x*s + p.y*c);
+
+// 4. Zoom/Distort based on beat
+// Slow zoom in on bass hits, smooth return
+float zoomVal = 1.0 + q1*0.05; 
+p = p * zoomVal;
+
+// 5. Sample distorted coordinate
+float2 finalUV = p * 0.5 + 0.5;
+float4 warped = tex2D(sampler_main, finalUV);
+
+// 6. Attenuate (Decay)
+// We rely on fDecay config (0.96), but we also mix in a small amount 
+// of the un-warped center to keep the "root" visible.
+float4 ret = lerp(prev, warped, 0.3); 
+
+// 7. Slight color shift based on mid-frequency energy
+ret.g = ret.g * (1.0 + q2*0.1);
+ret.r = ret.r * (1.0 - q2*0.05);
+
+ret
+`
+// Forest Canopy Comp: Procedural Organic Scene
+// Renders "leaves", "light rays", and "mist" over the feedback texture
+
+// 1. Base: Sample the warped feedback (trails/accumulation)
+float4 ret = tex2D(sampler_main, uv);
+
+// 2. Procedural Canopy (Dense Noise)
+// Large scale noise for canopy density
+float canopy = tex2D(sampler_noise_mq, uv*2.0 + float2(q3, q4)).x;
+canopy = pow(canopy, 3.0); // Sharpen to leaves
+
+// 3. Light Rays / Mist
+// Vertical gradient noise, modulated by bass
+float mist = tex2D(sampler_noise_mq, float2(uv.x*0.5, uv.y*4.0 + q6)).x;
+mist = smoothstep(0.4, 0.6, mist); // Soft bands
+mist *= (0.5 + q1*0.5); // Mist rises on bass
+
+// 4. Combine Canopy and Mist
+// Forest colors: Deep greens, teals, dark blues
+// q2 (mid) drives hue drift towards warmer/cool greens
+float hueShift = q2 * 0.2;
+float3 forestColor = float3(
+    0.05 + hueShift,   // R: Dark
+    0.25 + q1*0.1,     // G: Deep Green, brightens on bass
+    0.15 - hueShift    // B: Dark Blue
+);
+
+// Apply forest color to the canopy layer
+ret.rgb = lerp(ret.rgb, forestColor, canopy * 0.8);
+
+// 5. Add Mist Overlay
+ret.rgb += mist * float3(0.1, 0.15, 0.1) * 0.3;
+
+// 6. Vignette (Calmness)
+// Pull corners down, keep center visible
+float vig = 1.0 - 0.6 * length(uv - 0.5);
+vig = smoothstep(0.0, 0.7, vig);
+ret.rgb *= vig;
+
+// 7. Dithering (TV Panel Banding Fix)
+// Add high-frequency noise to break up smooth gradients
+float dither = tex2D(sampler_noise_lq, uv * texsize.xy / 128.0).x;
+ret.rgb += (dither - 0.5) / 150.0;
+
+ret
+`

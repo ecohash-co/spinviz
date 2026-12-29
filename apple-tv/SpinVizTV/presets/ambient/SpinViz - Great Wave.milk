@@ -1,0 +1,190 @@
+MILKDROP_PRESET_VERSION=201
+PSVERSION=2
+PSVERSION_WARP=2
+PSVERSION_COMP=2
+[preset00]
+fRating=5.000000
+fGammaAdj=1.000000
+fDecay=1.000000
+fVideoEchoZoom=1.000000
+fVideoEchoAlpha=0.000000
+nVideoEchoOrientation=0
+nWaveMode=0
+bAdditiveWaves=0
+bWaveDots=0
+bWaveThick=0
+bModWaveAlphaByVolume=0
+bMaximizeWaveColor=0
+bTexWrap=0
+bDarkenCenter=0
+bRedBlueStereo=0
+bBrighten=0
+bDarken=0
+bSolarize=0
+bInvert=0
+fWaveAlpha=0.000000
+fWaveScale=1.000000
+fWaveSmoothing=0.500000
+fWaveParam=0.000000
+fModWaveAlphaStart=0.750000
+fModWaveAlphaEnd=0.950000
+fWarpAnimSpeed=1.000000
+fWarpScale=1.000000
+fZoomExponent=1.000000
+fShader=0.000000
+zoom=1.000000
+rot=0.000000
+cx=0.500000
+cy=0.500000
+dx=0.000000
+dy=0.000000
+warp=0.000000
+sx=1.000000
+sy=1.000000
+wave_r=0.000000
+wave_g=0.000000
+wave_b=0.000000
+wave_x=0.500000
+wave_y=0.500000
+ob_size=0.000000
+ob_r=0.000000
+ob_g=0.000000
+ob_b=0.000000
+ob_a=0.000000
+ib_size=0.000000
+ib_r=0.000000
+ib_g=0.000000
+ib_b=0.000000
+ib_a=0.000000
+nMotionVectorsX=0.000000
+nMotionVectorsY=0.000000
+mv_dx=0.000000
+mv_dy=0.000000
+mv_l=0.000000
+mv_r=0.000000
+mv_g=0.000000
+mv_b=0.000000
+mv_a=0.000000
+wavecode_0_enabled=1
+wavecode_0_samples=400
+wavecode_0_sep=0
+wavecode_0_bSpectrum=0
+wavecode_0_bUseDots=0
+wavecode_0_bDrawThick=1
+wavecode_0_bAdditive=1
+wavecode_0_scaling=1.000
+wavecode_0_smoothing=0.700
+wavecode_0_r=0.970
+wavecode_0_g=0.960
+wavecode_0_b=0.920
+wavecode_0_a=0.220
+wave_0_per_point1=xx = sample;
+wave_0_per_point2=ph = q31;
+wave_0_per_point3=xc = 0.30 + 0.05*sin(0.23*ph);
+wave_0_per_point4=amp = 0.30 + 0.05*sin(0.31*ph) + 0.06*q1;
+wave_0_per_point5=cr = 0.32 + 0.035*sin(4.2*xx - 1.7*ph) + 0.018*sin(7.9*xx + 1.1*ph) + amp*exp(-(xx-xc)*(xx-xc)/0.055);
+wave_0_per_point6=x = xx;
+wave_0_per_point7=y = cr + value1*0.2 + 0.006*sin(xx*40 + ph*3);
+wave_0_per_point8=a = (0.06 + 0.11*min(q2,1))*(0.7 + 0.3*sin(sample*37 + ph*2));
+wavecode_1_enabled=1
+wavecode_1_samples=220
+wavecode_1_sep=0
+wavecode_1_bSpectrum=0
+wavecode_1_bUseDots=1
+wavecode_1_bDrawThick=1
+wavecode_1_bAdditive=1
+wavecode_1_scaling=1.000
+wavecode_1_smoothing=0.500
+wavecode_1_r=0.980
+wavecode_1_g=0.980
+wavecode_1_b=0.960
+wavecode_1_a=0.500
+wave_1_per_point1=ph = q31;
+wave_1_per_point2=xs = sample*0.997 + 0.13*sin(sample*91 + ph*0.9);
+wave_1_per_point3=xs = xs - floor(xs);
+wave_1_per_point4=xc = 0.30 + 0.05*sin(0.23*ph);
+wave_1_per_point5=amp = 0.30 + 0.05*sin(0.31*ph) + 0.06*q1;
+wave_1_per_point6=cr = 0.32 + 0.035*sin(4.2*xs - 1.7*ph) + 0.018*sin(7.9*xs + 1.1*ph) + amp*exp(-(xs-xc)*(xs-xc)/0.055);
+wave_1_per_point7=x = xs;
+wave_1_per_point8=y = cr + 0.015 + (0.035 + 0.055*min(q1,1.5))*(0.5 + 0.5*sin(sample*577 + ph*2.3));
+wave_1_per_point9=a = 0.30*above(sin(sample*997 + ph*5), 0.3)*min(0.3 + q3*0.5, 1)*exp(-(xs-xc)*(xs-xc)/0.05);
+per_frame_init_1=pv1=0; pv2=0; pv3=0; pvc=0; pve=0.5;
+per_frame_1=pv1 = pv1*0.95 + min(bass_att,4)*0.05;
+per_frame_2=pv2 = pv2*0.95 + min(mid_att,4)*0.05;
+per_frame_3=pv3 = pv3*0.92 + min(treb_att,4)*0.08;
+per_frame_4=pvc = pvc + (0.05 + 0.05*min(pv1,2))/max(fps,15);
+per_frame_5=pve = pve*0.97 + 0.03*min((bass_att+mid_att+treb_att)*0.333,2);
+per_frame_6=q1 = min(pv1,2); q2 = min(pv2,2); q3 = min(pv3,2); q30 = pve; q31 = pvc;
+warp_1=`shader_body
+warp_2=`{
+warp_3=`    float axy = texsize.x/texsize.y;
+warp_4=`    float2 cw = float2(0.30 + 0.05*sin(0.23*q31), 0.38);
+warp_5=`    float2 dd = uv - cw;
+warp_6=`    dd.x *= axy;
+warp_7=`    float dr = length(dd);
+warp_8=`    float2 tng = float2(-dd.y, dd.x)/(dr + 0.0001);
+warp_9=`    float curl = 0.0020/(dr + 0.18);
+warp_10=`    float2 sp = uv + tng*curl + float2(-0.0012, -0.0008);
+warp_11=`    sp += (tex2D(sampler_noise_mq, uv*0.4 + q31*0.02).xy - 0.5)*0.004;
+warp_12=`    float2 tp = texsize.zw*2.5;
+warp_13=`    float3 soft = (tex2D(sampler_main, sp+float2(tp.x,0)).xyz + tex2D(sampler_main, sp-float2(tp.x,0)).xyz + tex2D(sampler_main, sp+float2(0,tp.y)).xyz + tex2D(sampler_main, sp-float2(0,tp.y)).xyz)*0.25;
+warp_14=`    float3 fb = lerp(tex2D(sampler_main, sp).xyz, soft, 0.50);
+warp_15=`    ret = fb*float3(0.93, 0.95, 0.97) - 0.009;
+warp_16=`    ret = max(ret, float3(0.0, 0.0, 0.0));
+warp_17=`}
+comp_1=`shader_body
+comp_2=`{
+comp_3=`    float hh = 1.0 - uv.y;
+comp_4=`    float xx = uv.x;
+comp_5=`    float ph = q31;
+comp_6=`    float axy = texsize.x/texsize.y;
+comp_7=`    // Hokusai crest geometry (shared with foam waves via q31/q1)
+comp_8=`    float xc = 0.30 + 0.05*sin(0.23*ph);
+comp_9=`    float amp = 0.30 + 0.05*sin(0.31*ph) + 0.06*q1;
+comp_10=`    float swl = 0.035*sin(4.2*xx - 1.7*ph) + 0.018*sin(7.9*xx + 1.1*ph);
+comp_11=`    float crest = 0.32 + swl + amp*exp(-(xx-xc)*(xx-xc)/0.055);
+comp_12=`    // sky: aged cream paper to warm peach horizon
+comp_13=`    float3 cream = float3(0.91, 0.87, 0.76);
+comp_14=`    float3 peach = float3(0.84, 0.70, 0.55);
+comp_15=`    float skyt = saturate((hh - 0.30)/0.65);
+comp_16=`    float3 col = lerp(peach, cream, skyt);
+comp_17=`    float cb = tex2D(sampler_noise_mq, float2(xx*0.06 + ph*0.004, hh*0.5)).x;
+comp_18=`    col += (cb - 0.5)*0.16*skyt;
+comp_19=`    // Mount Fuji silhouette with snow cap
+comp_20=`    float fj = max(0.0, 1.0 - abs(xx - 0.70)/0.105);
+comp_21=`    float mh = 0.29 + 0.20*fj;
+comp_22=`    if (hh < mh && hh > crest) {
+comp_23=`        float3 fcol = lerp(float3(0.27, 0.31, 0.42), float3(0.90, 0.90, 0.92), saturate((hh - mh + 0.05)/0.05));
+comp_24=`        col = lerp(col, fcol, saturate(fj*9.0)*0.92);
+comp_25=`    }
+comp_26=`    // water mass
+comp_27=`    float wmask = smoothstep(-0.005, 0.005, crest - hh);
+comp_28=`    float vdep = max(crest - hh, 0.0);
+comp_29=`    float3 deepc = float3(0.045, 0.085, 0.17);
+comp_30=`    float3 midc  = float3(0.10, 0.20, 0.34);
+comp_31=`    float3 wat = lerp(midc, deepc, saturate(vdep*2.2));
+comp_32=`    // Hokusai striation lines following the surface
+comp_33=`    float sn = tex2D(sampler_noise_lq, float2(xx*0.3, vdep*0.8)).x;
+comp_34=`    float stri = sin(vdep*55.0 - ph*1.5 + xx*6.0 + sn*2.5);
+comp_35=`    wat += float3(0.72, 0.75, 0.70)*pow(saturate(stri), 12.0)*exp(-vdep*4.5)*0.34;
+comp_36=`    col = lerp(col, wat, wmask);
+comp_37=`    // clawed foam along the crest
+comp_38=`    float fdist = abs(hh - crest);
+comp_39=`    float fn = tex2D(sampler_noise_mq, float2(xx*0.9 - ph*0.08, hh*1.2)).x;
+comp_40=`    float fingers = saturate((fn - 0.32)/0.5);
+comp_41=`    float foam = exp(-fdist*fdist/0.0010)*fingers;
+comp_42=`    col += float3(0.96, 0.97, 0.93)*foam*(0.55 + 0.35*min(q2,1));
+comp_43=`    // living spray from the feedback buffer
+comp_44=`    float3 fbk = tex2D(sampler_main, uv).xyz;
+comp_45=`    float2 g1 = texsize.zw*3.0;
+comp_46=`    float2 g2 = texsize.zw*8.0;
+comp_47=`    float3 gl = (tex2D(sampler_main, uv+float2(g1.x,0)).xyz + tex2D(sampler_main, uv-float2(g1.x,0)).xyz + tex2D(sampler_main, uv+float2(0,g1.y)).xyz + tex2D(sampler_main, uv-float2(0,g1.y)).xyz)*0.15;
+comp_48=`    gl += (tex2D(sampler_main, uv+float2(g2.x,0)).xyz + tex2D(sampler_main, uv-float2(g2.x,0)).xyz + tex2D(sampler_main, uv+float2(0,g2.y)).xyz + tex2D(sampler_main, uv-float2(0,g2.y)).xyz)*0.11;
+comp_49=`    col += fbk*0.70 + gl*float3(0.50, 0.55, 0.60)*0.40;
+comp_50=`    // grade
+comp_51=`    col = 1.0 - exp(-1.9*col);
+comp_52=`    float2 vv = (uv - 0.5)*float2(axy, 1.0);
+comp_53=`    col *= 1.0 - 0.22*dot(vv, vv);
+comp_54=`    col += (tex2D(sampler_noise_lq, uv*texsize.xy*texsize_noise_lq.zw + rand_frame.zw).x - 0.5)/128.0;
+comp_55=`    ret = col;
+comp_56=`}

@@ -1,0 +1,206 @@
+MILKDROP_PRESET_VERSION=201
+PSVERSION=2
+PSVERSION_WARP=2
+PSVERSION_COMP=2
+[preset00]
+fRating=5.000000
+fGammaAdj=1.000000
+fDecay=1.000000
+fVideoEchoZoom=1.000000
+fVideoEchoAlpha=0.000000
+nVideoEchoOrientation=0
+nWaveMode=0
+bAdditiveWaves=0
+bWaveDots=0
+bWaveThick=0
+bModWaveAlphaByVolume=0
+bMaximizeWaveColor=0
+bTexWrap=0
+bDarkenCenter=0
+bRedBlueStereo=0
+bBrighten=0
+bDarken=0
+bSolarize=0
+bInvert=0
+fWaveAlpha=0.000000
+fWaveScale=0.000000
+fWaveSmoothing=0.000000
+fWaveParam=0.000000
+fModWaveAlphaStart=0.000000
+fModWaveAlphaEnd=0.000000
+fWarpAnimSpeed=1.000000
+fWarpScale=1.000000
+fZoomExponent=1.000000
+fShader=0.000000
+zoom=1.000000
+rot=0.000000
+cx=0.500000
+cy=0.500000
+dx=0.000000
+dy=0.000000
+warp=0.000000
+sx=1.000000
+sy=1.000000
+wave_r=0.000000
+wave_g=0.000000
+wave_b=0.000000
+wave_x=0.500000
+wave_y=0.500000
+ob_size=0.000000
+ob_r=0.000000
+ob_g=0.000000
+ob_b=0.000000
+ob_a=0.000000
+ib_size=0.000000
+ib_r=0.000000
+ib_g=0.000000
+ib_b=0.000000
+ib_a=0.000000
+nMotionVectorsX=0.000000
+nMotionVectorsY=0.000000
+mv_dx=0.000000
+mv_dy=0.000000
+mv_l=0.000000
+mv_r=0.000000
+mv_g=0.000000
+mv_b=0.000000
+mv_a=0.000000
+per_frame_init_1=env = 0;
+per_frame_1=beat = max(0, bass - bass_att);
+per_frame_2=env = env*0.93 + beat*0.40;
+per_frame_3=q1 = 0.30 + min(env, 1.2)*0.90;
+per_frame_4=loud = min(max(bass_att + treb_att - 0.4, 0)*0.4, 1.0);
+per_frame_5=q2 = 0.55 + 0.45*loud;
+warp_1=`shader_body
+warp_2=`{
+warp_3=`    float2 pc = uv - 0.5;
+warp_4=`    float aspectRatio = texsize.x / texsize.y;
+warp_5=`    float2 pa = float2(pc.x * aspectRatio, pc.y);
+warp_6=`    float tt = time * 0.90;
+warp_7=`
+warp_8=`    // three slow wandering vortices -- analytic curl field, viscous marbling
+warp_9=`    float2 v1 = float2(sin(tt*0.062)*0.40, cos(tt*0.046)*0.28);
+warp_10=`    float2 v2 = float2(cos(tt*0.034 + 2.1)*0.46, sin(tt*0.054 + 1.3)*0.32);
+warp_11=`    float2 v3 = float2(sin(tt*0.026 + 4.2)*0.36, cos(tt*0.038 + 3.6)*0.34);
+warp_12=`
+warp_13=`    float2 d1 = pa - v1;
+warp_14=`    float2 d2 = pa - v2;
+warp_15=`    float2 d3 = pa - v3;
+warp_16=`
+warp_17=`    float2 flowVec = float2(0.0, 0.0);
+warp_18=`    flowVec += float2(-d1.y, d1.x) * exp(-dot(d1, d1)*7.0) * 1.35;
+warp_19=`    flowVec += float2(d2.y, -d2.x) * exp(-dot(d2, d2)*8.0) * 1.15;
+warp_20=`    flowVec += float2(-d3.y, d3.x) * exp(-dot(d3, d3)*7.5) * 1.25;
+warp_21=`
+warp_22=`    // gentle global drift + TWO octaves of curl noise -- the high octave
+warp_23=`    // folds the mixing fronts into fine filaments
+warp_24=`    flowVec += float2(sin(tt*0.040), cos(tt*0.033)) * 0.08;
+warp_25=`    float2 nz = tex2D(sampler_noise_lq, pa*1.1 + float2(tt*0.015, -tt*0.011)).xy - 0.5;
+warp_26=`    flowVec += nz * 0.22;
+warp_27=`    float2 nz2 = tex2D(sampler_noise_lq, pa*2.4 - float2(tt*0.019, tt*0.023)).xy - 0.5;
+warp_28=`    flowVec += nz2 * 0.40;
+warp_29=`
+warp_30=`    // advect previous frame along the flow; q2 = loudness-scaled swirl speed
+warp_31=`    float2 srcUV = uv - flowVec * (0.0055 * q2);
+warp_32=`
+warp_33=`    // unsharp-masked advection: amplify the center tap against its 4-neighbor
+warp_34=`    // average so filaments steepen each frame instead of diffusing away; the
+warp_35=`    // local min/max clamp makes ringing impossible (values can only steepen
+warp_36=`    // toward existing neighborhood extremes, never overshoot them)
+warp_37=`    float2 tsx = float2(texsize.z, 0.0);
+warp_38=`    float2 tsy = float2(0.0, texsize.w);
+warp_39=`    float3 cC = tex2D(sampler_main, srcUV).xyz;
+warp_40=`    float3 cR = tex2D(sampler_main, srcUV + tsx).xyz;
+warp_41=`    float3 cL = tex2D(sampler_main, srcUV - tsx).xyz;
+warp_42=`    float3 cU = tex2D(sampler_main, srcUV + tsy).xyz;
+warp_43=`    float3 cD = tex2D(sampler_main, srcUV - tsy).xyz;
+warp_44=`    float3 nbAvg = (cR + cL + cU + cD) * 0.25;
+warp_45=`    float3 ink = cC + (cC - nbAvg) * 0.80;
+warp_46=`    float3 nbMin = min(min(cR, cL), min(cU, cD));
+warp_47=`    float3 nbMax = max(max(cR, cL), max(cU, cD));
+warp_48=`    ink = clamp(ink, min(nbMin, cC), max(nbMax, cC));
+warp_49=`
+warp_50=`    // fade toward the dark ground so the buffer never washes out
+warp_51=`    float3 bgCol = float3(0.008, 0.014, 0.022);
+warp_52=`    ink = lerp(bgCol, ink, 0.998);
+warp_53=`    ink *= 1.0 - dot(pc, pc) * 0.004;
+warp_54=`
+warp_55=`    // two CONTRASTING drop pairs -- each pair orbits together so its two
+warp_56=`    // colors are always colliding; the mixing front between them is where
+warp_57=`    // the marbled detail lives
+warp_58=`    float2 s1 = float2(sin(tt*0.058 + 0.7)*0.58, cos(tt*0.043 + 1.9)*0.38);
+warp_59=`    float2 s2 = s1 + float2(cos(tt*0.110 + 0.3), sin(tt*0.090 + 1.1)) * 0.17;
+warp_60=`    float2 s3 = float2(cos(tt*0.049 + 3.6)*0.60, sin(tt*0.066 + 0.4)*0.40);
+warp_61=`    float2 s4 = s3 + float2(sin(tt*0.100 + 2.0), cos(tt*0.120 + 0.6)) * 0.17;
+warp_62=`
+warp_63=`    float g1 = max(0.0, sin(time*0.11));
+warp_64=`    float g2 = max(0.0, sin(time*0.09 + 2.2));
+warp_65=`    float g3 = max(0.0, sin(time*0.13 + 4.1));
+warp_66=`    float g4 = max(0.0, sin(time*0.07 + 5.6));
+warp_67=`
+warp_68=`    float2 e1 = pa - s1;
+warp_69=`    float2 e2 = pa - s2;
+warp_70=`    float2 e3 = pa - s3;
+warp_71=`    float2 e4 = pa - s4;
+warp_72=`
+warp_73=`    // Opaque-ink model: each drop pulls the buffer TOWARD its palette color
+warp_74=`    // (lerp) instead of adding light. Tighter gaussians than v1 so injected
+warp_75=`    // color reads as a concentrated drop the flow draws out into filaments.
+warp_76=`    // q1 = beat-envelope gain (0.30 quiet to ~1.4 on strong beats).
+warp_77=`    float inj = 0.066 * q1;
+warp_78=`    float w1 = min(exp(-dot(e1, e1)*58.0) * inj * (0.42 + g1), 0.25);
+warp_79=`    float w2 = min(exp(-dot(e2, e2)*76.0) * inj * (0.42 + g2), 0.25);
+warp_80=`    float w3 = min(exp(-dot(e3, e3)*68.0) * inj * (0.42 + g3), 0.25);
+warp_81=`    float w4 = min(exp(-dot(e4, e4)*92.0) * inj * (0.42 + g4), 0.25);
+warp_82=`    ink = lerp(ink, float3(0.08, 0.40, 0.22), w1);
+warp_83=`    ink = lerp(ink, float3(0.82, 0.86, 0.90), w2);
+warp_84=`    ink = lerp(ink, float3(0.28, 0.38, 0.58), w3);
+warp_85=`    ink = lerp(ink, float3(0.42, 0.44, 0.48), w4);
+warp_86=`
+warp_87=`    ret = min(ink, float3(1.0, 1.0, 1.0));
+warp_88=`}
+comp_1=`shader_body
+comp_2=`{
+comp_3=`    float2 pc = uv - 0.5;
+comp_4=`    float aspectRatio = texsize.x / texsize.y;
+comp_5=`
+comp_6=`    float2 tx = float2(texsize.z * 1.5, 0.0);
+comp_7=`    float2 ty = float2(0.0, texsize.w * 1.5);
+comp_8=`    float3 col = tex2D(sampler_main, uv).xyz;
+comp_9=`    float3 cR = tex2D(sampler_main, uv + tx).xyz;
+comp_10=`    float3 cL = tex2D(sampler_main, uv - tx).xyz;
+comp_11=`    float3 cU = tex2D(sampler_main, uv + ty).xyz;
+comp_12=`    float3 cD = tex2D(sampler_main, uv - ty).xyz;
+comp_13=`    float3 avg = (cR + cL + cU + cD) * 0.25;
+comp_14=`
+comp_15=`    // crisp: tight unsharp (replaces the v1 wide bloom-max, the big softener)
+comp_16=`    col = col + (col - avg) * 0.55;
+comp_17=`    col = clamp(col, float3(0.0, 0.0, 0.0), float3(1.0, 1.0, 1.0));
+comp_18=`
+comp_19=`    // ink-edge line: local color-gradient magnitude darkens and defines the
+comp_20=`    // boundary where two inks meet -- pigment collecting at a marbling front
+comp_21=`    float3 gx = cR - cL;
+comp_22=`    float3 gy = cU - cD;
+comp_23=`    float gradMag = sqrt(dot(gx, gx) + dot(gy, gy));
+comp_24=`    float edge = clamp(gradMag * 2.2 - 0.03, 0.0, 0.65);
+comp_25=`    col *= 1.0 - edge * 0.25;
+comp_26=`
+comp_27=`    // small glow from bright regions only -- glow, not blur
+comp_28=`    col += avg * avg * 0.10;
+comp_29=`
+comp_30=`    // filmic contrast -- deeper darks, kept highlights
+comp_31=`    col = pow(max(col, float3(0.0, 0.0, 0.0)), float3(1.06, 1.06, 1.06));
+comp_32=`    col *= 1.15;
+comp_33=`
+comp_34=`    // saturation lift so the inks stay jewel-toned, not milky
+comp_35=`    float luma = dot(col, float3(0.299, 0.587, 0.114));
+comp_36=`    col = lerp(float3(luma, luma, luma), col, 1.22);
+comp_37=`    col = max(col, float3(0.0, 0.0, 0.0));
+comp_38=`
+comp_39=`    // vignette
+comp_40=`    float2 pv = float2(pc.x * aspectRatio, pc.y);
+comp_41=`    float vig = 1.0 - dot(pv, pv) * 0.34;
+comp_42=`    col *= max(vig, 0.0);
+comp_43=`
+comp_44=`    ret = min(col, float3(1.0, 1.0, 1.0));
+comp_45=`}

@@ -1,0 +1,223 @@
+{
+  "version": 1,
+  "engine": "aurora_drift_fluid",
+  "sim": {
+    "pressure_decay": 0.8,
+    "splat_radius": 0.003,
+    "splat_force": 10000.0,
+    "vel_clamp": 1000.0,
+    "dye_max": 5.0,
+    "vel_dissipation_calm": 2.5,
+    "vel_dissipation_loud": 0.06,
+    "dye_dissipation_calm": 0.15,
+    "dye_dissipation_loud": 0.9,
+    "curl_min": 12.0,
+    "curl_max": 50.0
+  },
+  "display": {
+    "bloom_threshold": 0.5,
+    "bloom_knee": 0.7,
+    "bloom_intensity": 0.85,
+    "bloom_threshold_rgba8": 0.35,
+    "base_glow": 0.05,
+    "vignette": 0.4,
+    "exposure": 1.2,
+    "dither": 0.35,
+    "glow_a": [
+      0.3,
+      0.55,
+      0.75
+    ],
+    "glow_b": [
+      0.45,
+      0.3,
+      0.7
+    ]
+  },
+  "audio_gains": {
+    "energy": 300.0,
+    "bass": 12.0,
+    "mid": 150.0,
+    "treble": 400.0,
+    "slow": 300.0,
+    "phrase": 30.0,
+    "shape_pow": 0.8
+  },
+  "features": {
+    "centroid_ema": 0.1,
+    "centroid_f_lo": 110.0,
+    "centroid_f_hi": 2200.0,
+    "flux_ema": 0.5,
+    "flux_mean_alpha": 0.01,
+    "spectrum_bins": 341
+  },
+  "conductor": {
+    "walker_count": 3,
+    "walker_count_low": 2,
+    "walker_speed_base": 0.3,
+    "walker_speed_music": 1.1,
+    "walker_force_floor": 0.1,
+    "walker_force_music": 0.85,
+    "walker_force_bass": 0.8,
+    "walker_dye_floor": 0.05,
+    "walker_dye_music": 0.8,
+    "walker_hue_spread": 0.18,
+    "lead_centroid_pull": 0.4,
+    "lead_spring_tau": 2.0,
+    "pulse_arms": 12,
+    "pulse_arms_low": 8,
+    "pulse_refractory": 0.25,
+    "pulse_strength_base": 0.05,
+    "pulse_strength_bass": 1.55,
+    "pulse_force_min": 900.0,
+    "pulse_force_max": 2000.0,
+    "pulse_radius_scale": 3.5,
+    "pulse_dye_dim": 0.7,
+    "burst_flux_gate": 2.0,
+    "burst_energy_gate": 0.5,
+    "burst_refractory": 4.0,
+    "burst_splats_min": 10,
+    "burst_splats_max": 16,
+    "burst_vel": 500.0,
+    "burst_disc_radius": 0.3,
+    "burst_dye": 0.5,
+    "burst_radius_scale": 2.0,
+    "silence_slow_gate": 0.05,
+    "silence_delay": 2.0,
+    "silence_blend": 3.0,
+    "calm_intensity": 0.06,
+    "calm_speed": 0.3,
+    "calm_curl": 12.0,
+    "dye_bias_slow": 0.15,
+    "temp_drift": 0.05,
+    "temp_tau": 8.0,
+    "section_gate": 0.25,
+    "section_hold": 1.0,
+    "section_refractory": 45.0,
+    "palette_fade": 4.0,
+    "vel_level_lo": 0.02,
+    "vel_level_hi": 0.2
+  },
+  "palettes": [
+    {
+      "name": "Aurora Drift",
+      "h0": 0.44,
+      "h1": 0.86,
+      "sat": 0.95
+    },
+    {
+      "name": "Ember Drift",
+      "h0": 0.92,
+      "h1": 1.12,
+      "sat": 1.0
+    },
+    {
+      "name": "Deep Sea",
+      "h0": 0.5,
+      "h1": 0.68,
+      "sat": 0.9
+    },
+    {
+      "name": "Moon Milk",
+      "h0": 0.53,
+      "h1": 0.63,
+      "sat": 0.25
+    }
+  ],
+  "tiers": {
+    "android_low": {
+      "sim": 96,
+      "dye": 576,
+      "bloom": 128,
+      "jacobi": 12,
+      "blur_ladder": [
+        1,
+        2
+      ],
+      "fps": 30,
+      "walkers": 2
+    },
+    "android_medium": {
+      "sim": 144,
+      "dye": 900,
+      "bloom": 160,
+      "jacobi": 18,
+      "blur_ladder": [
+        1,
+        2,
+        3
+      ],
+      "fps": 60,
+      "walkers": 3
+    },
+    "android_high": {
+      "sim": 192,
+      "dye": 1200,
+      "bloom": 192,
+      "jacobi": 24,
+      "blur_ladder": [
+        1,
+        2,
+        3
+      ],
+      "fps": 60,
+      "walkers": 3
+    },
+    "tvos_hd": {
+      "sim": 112,
+      "dye": 640,
+      "bloom": 128,
+      "jacobi": 14,
+      "blur_ladder": [
+        1,
+        2
+      ],
+      "fps": 30,
+      "walkers": 3
+    },
+    "tvos_4k": {
+      "sim": 192,
+      "dye": 1200,
+      "bloom": 192,
+      "jacobi": 26,
+      "blur_ladder": [
+        1,
+        2,
+        3
+      ],
+      "fps": 60,
+      "walkers": 3
+    },
+    "rig": {
+      "sim": 192,
+      "dye": 640,
+      "bloom": 192,
+      "jacobi": 24,
+      "blur_ladder": [
+        1,
+        2,
+        3
+      ],
+      "fps": 30,
+      "walkers": 3
+    }
+  },
+  "degrade": {
+    "miss_ratio": 0.25,
+    "hysteresis_s": 5.0,
+    "recover_s": 30.0,
+    "steps": [
+      {
+        "jacobi": 8
+      },
+      {
+        "blur_ladder": [
+          1
+        ]
+      },
+      {
+        "sim_scale": 0.75
+      }
+    ]
+  }
+}

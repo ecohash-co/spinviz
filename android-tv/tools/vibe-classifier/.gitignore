@@ -1,0 +1,18 @@
+.venv/
+__pycache__/
+*.pyc
+output.log
+*.log
+
+# output/ is mostly regenerable / device-pulled bulk data, EXCEPT the curated
+# on-device capture set recovered from the Garage Shield (2026-07-18), which
+# took an overnight TV run to produce — that tree is checked in.
+output/*
+!output/README.md
+!output/on-device-thumbs/
+output/on-device-thumbs/*
+!output/on-device-thumbs/spinviz-recap-whitelist.txt
+!output/on-device-thumbs/thumbs/
+# 3x3 QA grid JPEGs (43MB) stay out of the repo — full copies live in
+# (local path removed)
+output/on-device-thumbs/thumbs/**/*_grid.jpg

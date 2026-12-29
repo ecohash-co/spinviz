@@ -1,0 +1,166 @@
+MILKDROP_PRESET_VERSION=201
+PSVERSION=2
+PSVERSION_WARP=2
+PSVERSION_COMP=0
+[preset00]
+fRating=5.000000
+fGammaAdj=1.850000
+fDecay=0.965000
+fVideoEchoZoom=1.000000
+fVideoEchoAlpha=0.000000
+nVideoEchoOrientation=0
+nWaveMode=1
+bAdditiveWaves=0
+bWaveDots=0
+bWaveThick=1
+bModWaveAlphaByVolume=0
+bMaximizeWaveColor=1
+bTexWrap=1
+bDarkenCenter=1
+fWaveAlpha=0.550000
+fWaveScale=1.500000
+fWaveSmoothing=0.920000
+fWarpAnimSpeed=0.600000
+fWarpScale=1.250000
+fZoomExponent=0.850000
+fShader=0.000000
+zoom=1.002000
+rot=0.050000
+cx=0.500000
+cy=0.500000
+dx=0.000000
+dy=0.000000
+warp=0.015000
+sx=1.000000
+sy=1.000000
+wave_r=0.650000
+wave_g=0.750000
+wave_b=0.900000
+wave_x=0.500000
+wave_y=0.500000
+ob_size=0.020000
+ob_r=0.000000
+ob_g=0.000000
+ob_b=0.000000
+ob_a=0.000000
+ib_size=0.000000
+ib_r=0.000000
+ib_g=0.000000
+ib_b=0.000000
+ib_a=0.000000
+nMotionVectorsX=0.000000
+nMotionVectorsY=0.000000
+mv_dx=0.000000
+mv_dy=0.000000
+mv_l=0.000000
+mv_r=0.000000
+mv_g=0.000000
+mv_b=0.000000
+mv_a=0.000000
+per_frame_init_1=q1 = 0; q2 = 0; q3 = 0; q4 = 0; q5 = 0; q6 = 0; q7 = 0; q8 = 0;
+per_frame_1=// Smoothed Energy Accumulators (The "Brain" of the preset)
+q1 = q1*0.94 + bass*0.06; // Deep bass, slow decay
+q2 = q2*0.92 + mid*0.08;  // Mids, medium decay
+q3 = q3*0.88 + treb*0.12; // Treble, faster decay
+per_frame_2=// Organic Phase Drifts (Using frac to prevent time precision loss)
+q4 = frac(q4 + 0.0015 + q1*0.005); // Slow rotation drift driven by bass
+q5 = frac(q5 + 0.0025 + q2*0.008); // Medium drift driven by mids
+per_frame_3=// Structural Breathing
+q6 = q6*0.96 + (q1 + q2)*0.04; // Overall "volume" feel
+q7 = frac(q7 + 0.003 + q3*0.02); // Fast texture shift driven by highs
+per_frame_4=// Dynamic Zoom & Center Drift
+q8 = q8*0.95 + (1.0 - q6)*0.05; // Zoom pulls back when volume is high
+zoom = 1.02 + q1*0.05 + q3*0.02;
+cx = 0.5 + sin(q4*6.28)*0.02 + sin(q5*3.14)*0.01;
+cy = 0.5 + cos(q4*6.28)*0.02 + cos(q5*3.14)*0.01;
+per_pixel_1=// Subtle radial pulse on wave dots
+float pulse = sin(3.14159 * (q4 + 0.5)) * q6;
+rot = 0.005 + pulse*0.002;
+
+// Morning Mist Warp: Feedback with organic displacement
+float2 p = (uv - 0.5) * 1.1; // Slight zoom out to prevent edge artifacts
+
+// Organic Noise Displacement (Slow drift)
+float noise_x = sin(p.y * 5.0 + q4 * 10.0) * 0.005;
+float noise_y = cos(p.x * 5.0 + q5 * 10.0) * 0.005;
+
+// Bass-driven swirling
+float angle = q4 * 6.28;
+float s = sin(angle);
+float c = cos(angle);
+float2 swirl = float2(p.x * c - p.y * s, p.x * s + p.y * c) * (1.0 + q1 * 0.1);
+
+// Combine noise and swirl
+p = swirl + float2(noise_x, noise_y) + 0.5;
+
+// Sample previous frame with decay (fDecay handles the global fade, we do local attenuation)
+float4 ret = tex2D(sampler_main, p);
+
+// Subtle vignette in warp to keep edges soft
+float dist = length(p - 0.5) * 1.5;
+ret.rgb *= 1.0 - dist * 0.3;
+
+// Slight desaturation in the feedback loop to prevent muddy colors
+ret.rgb = lerp(float3(0.5), ret.rgb, 0.95);
+
+ret;
+`
+
+// Morning Mist Comp: Layered, glowing, dithered
+
+// 1. Base from warped feedback
+float2 uv_base = (gl_FragCoord.xy / texsize.xy);
+float4 base = tex2D(sampler_main, uv_base);
+
+// 2. Create "Mist" layers using blurs
+// Blur 1: Slow wide mist
+float4 mist1 = tex2D(sampler_blur1, uv_base);
+// Blur 2: Faster tighter mist for highlights
+float4 mist2 = tex2D(sampler_blur2, uv_base);
+
+// 3. Wave Overlay (The "Shape")
+// Use the global wave settings but tint them with our q-variables
+float2 p_wave = (uv_base - 0.5) * 2.0;
+float dist_wave = length(p_wave);
+float angle_wave = atan2(p_wave.y, p_wave.x);
+
+// Dynamic wave alpha based on q1 (bass) and q2 (mids)
+float waveAlpha = 0.4 + q2 * 0.3;
+// Dynamic wave color temperature: Bass=Blue/Cyan, Mids=Purple/Pink, Treb=White
+float3 waveColor = lerp(float3(0.3, 0.6, 0.9), float3(0.9, 0.5, 0.7), q2 * 0.5 + q3 * 0.2);
+
+// Draw a soft central glow + radial waves
+float glow = exp(-dist_wave * 2.0) * (0.5 + q1 * 0.8);
+float radWaves = sin(angle_wave * 8.0 + time*0.5 + q7*5.0) * 0.5 + 0.5;
+radWaves = pow(radWaves, 4.0) * (0.3 + q3 * 0.5);
+
+// Combine Wave visuals
+float3 waveMix = waveColor * (glow + radWaves * 0.2);
+waveMix = saturate(waveMix);
+
+// 4. Composition
+// Layer the mist, the wave, and the base
+float3 finalColor = base.rgb;
+
+// Add the mist layers with varying influence
+finalColor += mist1.rgb * (0.2 + q2 * 0.3);
+finalColor += mist2.rgb * (0.1 + q3 * 0.4);
+
+// Add the wave shape
+finalColor += waveMix * (0.5 + q1 * 0.5);
+
+// 5. Tone Mapping & Gamma
+// Soften the highlights
+finalColor = pow(finalColor, float3(0.9, 0.95, 1.0));
+
+// Add a subtle warm/cool balance based on overall energy
+finalColor.r *= (0.9 + q1 * 0.1); // Bass warms slightly
+finalColor.b *= (1.0 + q3 * 0.1); // Treb cools slightly
+
+// 6. Dithering to prevent TV banding
+float noise = tex2D(sampler_noise_lq, uv_base * texsize.xy / 256.0).x;
+finalColor += (noise - 0.5) / 128.0;
+
+// Final Alpha (keep it mostly opaque for TV, but blend edges)
+gl_FragColor = float4(finalColor, 1.0);
+`

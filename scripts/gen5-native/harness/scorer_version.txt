@@ -1,0 +1,8 @@
+# score_reactivity.py version provenance (2026-12-28)
+# Vendored from gpu-rig:~/rig-work/score_reactivity.py (mtime 2026-08-31 18:59:41 UTC)
+# Original (upstream) sha256 : d04241cf98dd170bc2533ba7c3b875901cb40ebf11cd7aea705d29c6ae101e5d
+# Vendored file sha256       : ae205b2690b392d59273b29a61fef0886e84347c03683fbb37196856f27d063e
+# Vendored short             : ae205b2690b392d5
+# Local adaptations          : provenance header, --version flag (scoring unchanged)
+# Recheck with               : python3 scripts/gen5-native/harness/score_reactivity.py --version
+# Report convention          : Score line records "score_reactivity sha256=<16 hex> (upstream <16 hex>)"

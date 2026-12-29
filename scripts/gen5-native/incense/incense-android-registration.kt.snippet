@@ -1,0 +1,11 @@
+// Android integration (mechanical):
+// 1. Copy incense.glsl (verbatim, byte-identical to the canonical file) to:
+//    android-tv/visualizer-core/src/main/assets/shaders/incense.glsl
+// 2. Add to the presets list in
+//    android-tv/visualizer-core/src/main/java/com/sendspin/visualizer/ShaderPresetManager.kt:
+ShaderPreset("Incense", "incense.glsl", "ambient"),
+// 3. (Optional, recommended) Copy into android-tv/shader-candidates/ so
+//    validate.sh keeps gating it — it passes glslangValidator #version 100 today.
+// Android runs the v1 engine: no post graph, u_slowEnergy/u_phrase unset -> 0.0.
+// The scene is designed and gate-verified for that fallback (haze absent,
+// laminar thread + breakup + ember intact; scored 67.4 under --v1).

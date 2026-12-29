@@ -1,0 +1,138 @@
+MILKDROP_PRESET_VERSION=201
+PSVERSION=2
+PSVERSION_WARP=2
+PSVERSION_COMP=2
+[preset00]
+fRating=5.000000
+fGammaAdj=1.000000
+fDecay=0.960000
+fVideoEchoZoom=1.000000
+fVideoEchoAlpha=0.000000
+nVideoEchoOrientation=0
+nWaveMode=0
+bAdditiveWaves=0
+bWaveDots=0
+bWaveThick=0
+bModWaveAlphaByVolume=0
+bMaximizeWaveColor=0
+bTexWrap=0
+bDarkenCenter=0
+bRedBlueStereo=0
+bBrighten=0
+bDarken=0
+bSolarize=0
+bInvert=0
+fWaveAlpha=0.000000
+fWaveScale=0.000000
+fWaveSmoothing=0.000000
+fWaveParam=0.000000
+fModWaveAlphaStart=0.000000
+fModWaveAlphaEnd=0.000000
+fWarpAnimSpeed=1.000000
+fWarpScale=1.000000
+fZoomExponent=1.000000
+fShader=0.000000
+zoom=1.000000
+rot=0.000000
+cx=0.500000
+cy=0.500000
+dx=0.000000
+dy=0.000000
+warp=0.000000
+sx=1.000000
+sy=1.000000
+wave_r=0.000000
+wave_g=0.000000
+wave_b=0.000000
+wave_x=0.500000
+wave_y=0.500000
+ob_size=0.000000
+ob_r=0.000000
+ob_g=0.000000
+ob_b=0.000000
+ob_a=0.000000
+ib_size=0.000000
+ib_r=0.000000
+ib_g=0.000000
+ib_b=0.000000
+ib_a=0.000000
+nMotionVectorsX=0.000000
+nMotionVectorsY=0.000000
+mv_dx=0.000000
+mv_dy=0.000000
+mv_l=0.000000
+mv_r=0.000000
+mv_g=0.000000
+mv_b=0.000000
+mv_a=0.000000
+per_frame_1=q1 = q1 * 0.94 + bass * 0.06;
+per_frame_2=q2 = q2 * 0.96 + mid * 0.04;
+per_frame_3=q3 = q3 * 0.92 + treb * 0.08;
+per_frame_4=q4 = frac(q4 + 0.0008 * (0.5 + q1));
+per_frame_5=q5 = frac(q5 + 0.0003 * (0.5 + q2));
+per_frame_6=q6 = saturate(bass - bass_att) * 0.5;
+per_frame_7=q7 = q7 * 0.98 + vol * 0.02;
+per_frame_8=q8 = frac(q8 + 0.0015 * (0.5 + q3));
+warp_1=`float2 starDrift(float2 uvIn, float zoomAmt, float rotPhase, float nAmt, float nPhase)
+warp_2=`{
+warp_3=`    float2 p = uvIn - 0.5;
+warp_4=`    p *= zoomAmt;
+warp_5=`    float ang = rotPhase * 0.04;
+warp_6=`    float c = cos(ang);
+warp_7=`    float s = sin(ang);
+warp_8=`    p = float2(p.x * c - p.y * s, p.x * s + p.y * c);
+warp_9=`    float2 n = (tex2D(sampler_noise_lq, p * 2.0 + nPhase).xy - 0.5) * nAmt;
+warp_10=`    p += n;
+warp_11=`    return p + 0.5;
+warp_12=`}
+warp_13=`shader_body
+warp_14=`{
+warp_15=`    float zoomAmt = 0.997 - q1 * 0.003 + sin(q4 * 6.2832) * 0.001;
+warp_16=`    float2 p = starDrift(uv, zoomAmt, q5, 0.003, q4);
+warp_17=`    ret = tex2D(sampler_main, p).xyz * 0.975;
+warp_18=`}
+comp_1=`shader_body
+comp_2=`{
+comp_3=`    float2 p = uv - 0.5;
+comp_4=`    p.x *= texsize.x / texsize.y;
+comp_5=`    // Accumulated, drifting starfield from feedback
+comp_6=`    float3 feedback = tex2D(sampler_main, uv).xyz;
+comp_7=`    // Slow-evolving nebula: two-octave noise, drift via q4/q5
+comp_8=`    float2 nebUV = p * 0.25 + float2(q4 * 2.0, q5 * 3.0);
+comp_9=`    float n1 = tex2D(sampler_noise_mq, nebUV).x;
+comp_10=`    float n2 = tex2D(sampler_noise_mq, nebUV * 2.7 + 50.0).x;
+comp_11=`    float nebula = pow(n1 * n2, 1.8);
+comp_12=`    // Nebula palette: deep indigo base, mid shifts toward teal, rare warm accent
+comp_13=`    float3 nebA = float3(0.03, 0.02, 0.10);
+comp_14=`    float3 nebB = float3(0.02, 0.05, 0.12);
+comp_15=`    float3 nebC = float3(0.08, 0.03, 0.06);
+comp_16=`    float3 nebCol = lerp(nebA, nebB, q2);
+comp_17=`    nebCol = lerp(nebCol, nebC, n2 * 0.4);
+comp_18=`    float3 nebulaCol = nebCol * nebula * (0.25 + q1 * 0.35);
+comp_19=`    // New stars: sparse threshold, phase-shifted by q8 for variety
+comp_20=`    float2 starUV = p * 42.0 + q8 * 100.0;
+comp_21=`    float starN = tex2D(sampler_noise_hq, starUV).x;
+comp_22=`    float starThresh = 0.983 - q3 * 0.007;
+comp_23=`    float star = step(starThresh, starN);
+comp_24=`    float tw = sin(q4 * 40.0 + starN * 50.0) * 0.5 + 0.5;
+comp_25=`    tw = pow(tw, 5.0) * (0.35 + q3 * 0.55);
+comp_26=`    float3 starCol = float3(0.85, 0.92, 1.0) * star * tw * 0.8;
+comp_27=`    // Sparse warm stars for color variety
+comp_28=`    float2 warmUV = p * 18.0 + q8 * 200.0;
+comp_29=`    float warmN = tex2D(sampler_noise_lq, warmUV).x;
+comp_30=`    float warmStar = step(0.991, warmN) * (0.25 + q1 * 0.45);
+comp_31=`    float3 warmCol = float3(1.0, 0.82, 0.55) * warmStar * 0.55;
+comp_32=`    // Soft bloom from the accumulated scene
+comp_33=`    float3 bloom = tex2D(sampler_blur1, uv).xyz;
+comp_34=`    float3 glow = bloom * (0.12 + q1 * 0.18);
+comp_35=`    // Composite: feedback base + new elements
+comp_36=`    float3 color = feedback + nebulaCol + starCol + warmCol + glow;
+comp_37=`    // Gentle vignette to focus the center
+comp_38=`    float vig = 1.0 - dot(p, p) * 0.25;
+comp_39=`    color *= vig;
+comp_40=`    // Slow overall brightness gate (never pumps)
+comp_41=`    color *= (0.88 + q7 * 0.12);
+comp_42=`    // Dither to prevent TV-panel banding on smooth gradients
+comp_43=`    color += (tex2D(sampler_noise_lq, uv * texsize.xy / 256.0).x - 0.5) / 128.0;
+comp_44=`    ret = color;
+comp_45=`}

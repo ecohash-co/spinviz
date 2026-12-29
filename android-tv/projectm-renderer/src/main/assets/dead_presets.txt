@@ -1,0 +1,48 @@
+# Dead-preset exclude list (consumed by PresetExtractor / PresetExcludeList).
+#
+# One preset id per line, formatted as "<category>/<stem>" where stem is the
+# RAW .milk filename without extension (NOT the prettified display name — no
+# em dashes; underscores intact). A trailing ".milk" is tolerated and
+# stripped. Blank lines and '#' lines are ignored. Listed presets are skipped
+# during asset extraction and never reach the projectM playlist; PresetExtractor
+# unions this list with the runtime auto-blacklist (RuntimeDeadPresets).
+#
+# GENERATED — do not hand-edit entries. Regenerate with:
+#   tools/vibe-classifier/gen-dead-presets.py \
+#       --index tools/vibe-classifier/output/on-device-thumbs/thumbs/index.jsonl \
+#       --presets projectm-renderer/src/main/assets/presets \
+#       --skip-category ambient \
+#       --out projectm-renderer/src/main/assets/dead_presets.txt
+# then bump PresetExtractor.VERSION so cached dead presets get pruned.
+#
+# Provenance: Garage Shield on-device captures (2026-04/05, recovered
+# 2026-07-18 to the maintainer's capture archive/).
+# Deduped latest-row-per-id; 29 confirmed render_dead entries.
+# Ambient rows excluded (ambient): captures predate the b214569
+# shader fixes; all 28 ambient presets verified alive on-device afterwards.
+# Generated 2026-07-18.
+dancer/amandio c - knot - dead hogs
+dancer/lovingly hold the hand of the living as they die2
+drawing/ShadowHarlequin - Fitting Butterfly - v4 - [Loadus & Geiss - FractalDrop 22] v2v2v2v2newcolorsv2v2-22v2-NEWv222
+drawing/amandio c - the green machine 4 - radial nature sludge cpe
+drawing/fiShbRaiN - witchcraft (metropolish remix) - test - tillex  - face melt
+drawing/figurative lesson lard
+drawing/shifter + Flexi - liquid circuitry from the hive nz+ puniphai emelnglumb
+drawing/suksma - feeling abort
+drawing/suksma - selfish philanthrow
+fractal/stahlregen + geiss + martin - the origin of fractal galaxies2
+geometric/paying to be made fun of by devvo
+hypnotic/TonyMilkdrop - Tricolors [Flexi - pump up the jam + alien complex] --- Isosceles edit
+particles/$$$ Royal - Mashup (289)
+particles/117
+particles/Martin - Pixies Party (Hakan mash-up) 2-3
+particles/Stahlregen & flexi + Geiss + Rovastar - Tides_3
+particles/rationalizing insanity using only mainstream religion nz+ barf bowl
+particles/stahlregen & EoS + geiss + krash + pieturp + zylot - dandelion (vaque mix)_1
+particles/undulate harque - pain tthe nz
+sparkle/bdrv + al Rovastar - Fractopia bdrv132456 mix bleuarg - outsanitice
+sparkle/suksma - chernobyl pie for dessert - more lateral shade of masueality
+sparkle/suksma - dotes hostile undertake - can't even remember her roam
+supernova/Benjam and Zylot - Tie-Dye Supernova - prophecies - deadsy better than you know
+supernova/EVET - Mindmelt Bi=Polar 1
+waveform/Stahlregen & Flexi + Geiss + Rovastar + Unchained - Blurred Echoes_3

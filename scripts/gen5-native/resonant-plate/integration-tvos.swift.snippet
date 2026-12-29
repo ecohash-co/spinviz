@@ -1,0 +1,11 @@
+// tvOS integration (SpinVizTV) — mechanical steps:
+//
+// 1. Copy resonant_plate.glsl (byte-identical canonical file) to:
+//      apple-tv/SpinVizTV/Shaders/resonant_plate.glsl
+//    (the Shaders folder is a folder-reference in project.yml — no project edit needed)
+//
+// 2. Add this row to CinematicCatalog.scenes in
+//      apple-tv/SpinVizTV/Sources/CinematicCatalog.swift
+//    at the SAME index as the Android ShaderPresetManager row:
+
+        CinematicScene(id: "ambient/Resonant Plate", displayName: "Resonant Plate", filename: "resonant_plate.glsl", bloomAmount: 0.45, feedbackAmount: 0.06),

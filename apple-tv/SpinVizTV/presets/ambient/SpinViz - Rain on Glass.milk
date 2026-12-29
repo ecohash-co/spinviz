@@ -1,0 +1,250 @@
+MILKDROP_PRESET_VERSION=201
+PSVERSION=2
+PSVERSION_WARP=2
+PSVERSION_COMP=2
+[preset00]
+fRating=5.000000
+fGammaAdj=1.000000
+fDecay=1.000000
+fVideoEchoZoom=1.000000
+fVideoEchoAlpha=0.000000
+nVideoEchoOrientation=0
+nWaveMode=0
+bAdditiveWaves=0
+bWaveDots=0
+bWaveThick=0
+bModWaveAlphaByVolume=0
+bMaximizeWaveColor=0
+bTexWrap=0
+bDarkenCenter=0
+bRedBlueStereo=0
+bBrighten=0
+bDarken=0
+bSolarize=0
+bInvert=0
+fWaveAlpha=0.000000
+fWaveScale=1.000000
+fWaveSmoothing=0.500000
+fWaveParam=0.000000
+fModWaveAlphaStart=0.750000
+fModWaveAlphaEnd=0.950000
+fWarpAnimSpeed=1.000000
+fWarpScale=1.000000
+fZoomExponent=1.000000
+fShader=0.000000
+zoom=1.000000
+rot=0.000000
+cx=0.500000
+cy=0.500000
+dx=0.000000
+dy=0.000000
+warp=0.000000
+sx=1.000000
+sy=1.000000
+wave_r=0.000000
+wave_g=0.000000
+wave_b=0.000000
+wave_x=0.500000
+wave_y=0.500000
+ob_size=0.000000
+ob_r=0.000000
+ob_g=0.000000
+ob_b=0.000000
+ob_a=0.000000
+ib_size=0.000000
+ib_r=0.000000
+ib_g=0.000000
+ib_b=0.000000
+ib_a=0.000000
+nMotionVectorsX=0.000000
+nMotionVectorsY=0.000000
+mv_dx=0.000000
+mv_dy=0.000000
+mv_l=0.000000
+mv_r=0.000000
+mv_g=0.000000
+mv_b=0.000000
+mv_a=0.000000
+shapecode_0_enabled=1
+shapecode_0_sides=20
+shapecode_0_additive=1
+shapecode_0_thickOutline=0
+shapecode_0_textured=0
+shapecode_0_num_inst=1
+shapecode_0_x=0.500
+shapecode_0_y=0.700
+shapecode_0_rad=0.010
+shapecode_0_ang=0.000
+shapecode_0_r=1.000
+shapecode_0_g=1.000
+shapecode_0_b=1.000
+shapecode_0_a=0.000
+shapecode_0_r2=1.000
+shapecode_0_g2=1.000
+shapecode_0_b2=1.000
+shapecode_0_a2=0.000
+shapecode_0_border_a=0.000
+shape_0_per_frame1=x = q10;
+shape_0_per_frame2=y = q11;
+shape_0_per_frame3=rad = q13;
+shape_0_per_frame4=a = q12;
+shapecode_1_enabled=1
+shapecode_1_sides=20
+shapecode_1_additive=1
+shapecode_1_thickOutline=0
+shapecode_1_textured=0
+shapecode_1_num_inst=1
+shapecode_1_x=0.300
+shapecode_1_y=0.800
+shapecode_1_rad=0.010
+shapecode_1_ang=0.000
+shapecode_1_r=1.000
+shapecode_1_g=1.000
+shapecode_1_b=1.000
+shapecode_1_a=0.000
+shapecode_1_r2=1.000
+shapecode_1_g2=1.000
+shapecode_1_b2=1.000
+shapecode_1_a2=0.000
+shapecode_1_border_a=0.000
+shape_1_per_frame1=x = q14;
+shape_1_per_frame2=y = q15;
+shape_1_per_frame3=rad = q17;
+shape_1_per_frame4=a = q16;
+shapecode_2_enabled=1
+shapecode_2_sides=20
+shapecode_2_additive=1
+shapecode_2_thickOutline=0
+shapecode_2_textured=0
+shapecode_2_num_inst=1
+shapecode_2_x=0.700
+shapecode_2_y=0.750
+shapecode_2_rad=0.010
+shapecode_2_ang=0.000
+shapecode_2_r=1.000
+shapecode_2_g=1.000
+shapecode_2_b=1.000
+shapecode_2_a=0.000
+shapecode_2_r2=1.000
+shapecode_2_g2=1.000
+shapecode_2_b2=1.000
+shapecode_2_a2=0.000
+shapecode_2_border_a=0.000
+shape_2_per_frame1=x = q18;
+shape_2_per_frame2=y = q19;
+shape_2_per_frame3=rad = q21;
+shape_2_per_frame4=a = q20;
+per_frame_init_1=pv1=0; pv2=0; pv3=0; pvc=0;
+per_frame_init_2=piv1=0.7; piv2=1.1; piv3=1.6; pdt1=0; pdt2=0.3; pdt3=0.8;
+per_frame_init_3=px1=0.5; py1=0.7; pfl1=0; prd1=0.008;
+per_frame_init_4=px2=0.3; py2=0.8; pfl2=0; prd2=0.008;
+per_frame_init_5=px3=0.7; py3=0.75; pfl3=0; prd3=0.008;
+per_frame_1=pv1 = pv1*0.95 + min(bass_att,4)*0.05;
+per_frame_2=pv2 = pv2*0.95 + min(mid_att,4)*0.05;
+per_frame_3=pv3 = pv3*0.92 + min(treb_att,4)*0.08;
+per_frame_4=dt = 1/max(fps,15);
+per_frame_5=pvc = pvc + (0.5 + 0.5*min(pv2,2))*dt;
+per_frame_6=rate = 0.6 + 0.7*min(pv3,2);
+per_frame_7=pdt1 = pdt1 + dt*rate;
+per_frame_8=trig1 = above(pdt1, piv1);
+per_frame_9=piv1 = if(trig1, 0.45 + rand(100)*0.009, piv1);
+per_frame_10=px1 = if(trig1, 0.04 + 0.0092*rand(100), px1);
+per_frame_11=py1 = if(trig1, 0.30 + 0.0066*rand(100), py1);
+per_frame_12=prd1 = if(trig1, 0.010 + 0.00010*rand(100), prd1);
+per_frame_13=pfl1 = if(trig1, 0.12, max(pfl1 - dt, 0));
+per_frame_14=pdt1 = pdt1*(1-trig1);
+per_frame_15=pdt2 = pdt2 + dt*rate;
+per_frame_16=trig2 = above(pdt2, piv2);
+per_frame_17=piv2 = if(trig2, 0.60 + rand(100)*0.011, piv2);
+per_frame_18=px2 = if(trig2, 0.04 + 0.0092*rand(100), px2);
+per_frame_19=py2 = if(trig2, 0.30 + 0.0066*rand(100), py2);
+per_frame_20=prd2 = if(trig2, 0.010 + 0.00010*rand(100), prd2);
+per_frame_21=pfl2 = if(trig2, 0.12, max(pfl2 - dt, 0));
+per_frame_22=pdt2 = pdt2*(1-trig2);
+per_frame_23=pdt3 = pdt3 + dt*rate;
+per_frame_24=trig3 = above(pdt3, piv3);
+per_frame_25=piv3 = if(trig3, 0.80 + rand(100)*0.013, piv3);
+per_frame_26=px3 = if(trig3, 0.04 + 0.0092*rand(100), px3);
+per_frame_27=py3 = if(trig3, 0.30 + 0.0066*rand(100), py3);
+per_frame_28=prd3 = if(trig3, 0.009 + 0.00011*rand(100), prd3);
+per_frame_29=pfl3 = if(trig3, 0.12, max(pfl3 - dt, 0));
+per_frame_30=pdt3 = pdt3*(1-trig3);
+per_frame_31=q1 = min(pv1,2); q2 = min(pv2,2); q3 = min(pv3,2); q4 = pvc;
+per_frame_32=q5 = 0.5 + 0.5*min(pv1,1.4);
+per_frame_33=q10 = px1; q11 = py1; q12 = min(pfl1*30,1)*0.95; q13 = prd1;
+per_frame_34=q14 = px2; q15 = py2; q16 = min(pfl2*30,1)*0.80; q17 = prd2;
+per_frame_35=q18 = px3; q19 = py3; q20 = min(pfl3*30,1)*0.75; q21 = prd3;
+warp_1=`shader_body
+warp_2=`{
+warp_3=`    float lane = tex2D(sampler_noise_lq, float2(uv.x*0.13, 0.31)).x;
+warp_4=`    float wgt = lum(GetBlur1(uv));
+warp_5=`    float spd = (0.0010 + 0.0045*lane)*(0.30 + 2.5*saturate(wgt*2.2));
+warp_6=`    float2 sp = uv;
+warp_7=`    sp.y -= spd;
+warp_8=`    sp.x += 0.0014*sin(uv.y*30.0 + q4*2.0 + lane*9.0)*saturate(wgt*2.5);
+warp_9=`    sp += (tex2D(sampler_noise_mq, uv*0.5).xy - 0.5)*0.0008;
+warp_10=`    float3 fb = tex2D(sampler_main, sp).xyz;
+warp_11=`    ret = fb*float3(0.978, 0.983, 0.990) - 0.0010;
+warp_12=`    ret = max(ret, float3(0.0, 0.0, 0.0));
+warp_13=`}
+comp_1=`float3 bokeh(float2 gc, float rscale, float2 nseed)
+comp_2=`{
+comp_3=`    float2 cell = floor(gc);
+comp_4=`    float2 fpos = gc - cell - 0.5;
+comp_5=`    float4 hsh = tex2D(sampler_pc_noise_lq, cell*float2(0.1371, 0.2917) + nseed);
+comp_6=`    float lit = step(0.60, hsh.x);
+comp_7=`    float rd = (0.11 + 0.17*hsh.y)*rscale;
+comp_8=`    float2 off = (hsh.zw - 0.5)*0.34;
+comp_9=`    float dd = length(fpos - off);
+comp_10=`    float disc = smoothstep(rd, rd*0.35, dd) + 0.30*smoothstep(rd*1.6, rd*0.7, dd);
+comp_11=`    float3 bcol = lerp(float3(1.0, 0.58, 0.20), float3(0.22, 0.56, 1.0), step(0.5, hsh.z));
+comp_12=`    bcol = lerp(bcol, float3(0.95, 0.85, 0.60), step(0.8, hsh.w)*0.7);
+comp_13=`    return bcol*disc*lit*(0.45 + 0.55*hsh.w);
+comp_14=`}
+comp_15=`shader_body
+comp_16=`{
+comp_17=`    float axy = texsize.x/texsize.y;
+comp_18=`    float2 buv = (uv - 0.5)*float2(axy, 1.0);
+comp_19=`    // refraction from the running water on the glass
+comp_20=`    float2 pxs = texsize.zw*3.0;
+comp_21=`    float wl = lum(GetBlur1(uv + float2(pxs.x, 0))) - lum(GetBlur1(uv - float2(pxs.x, 0)));
+comp_22=`    float wv = lum(GetBlur1(uv + float2(0, pxs.y))) - lum(GetBlur1(uv - float2(0, pxs.y)));
+comp_23=`    // static droplet speckle on the pane refracts too
+comp_24=`    float2 gc2 = buv*22.0;
+comp_25=`    float2 cel2 = floor(gc2);
+comp_26=`    float2 fp2 = gc2 - cel2 - 0.5;
+comp_27=`    float4 h2 = tex2D(sampler_pc_noise_lq, cel2*float2(0.1713, 0.3179) + 7.7);
+comp_28=`    float lit2 = step(0.72, h2.x);
+comp_29=`    float2 dvec = fp2 - (h2.zw - 0.5)*0.9;
+comp_30=`    float dd2 = length(dvec);
+comp_31=`    float rd2 = 0.10 + 0.16*h2.y;
+comp_32=`    float prof = smoothstep(rd2, rd2*0.2, dd2)*lit2;
+comp_33=`    float2 dropref = dvec/(dd2 + 0.001)*prof;
+comp_34=`    float2 refr = float2(wl, wv)*0.9 + dropref*0.022;
+comp_35=`    // round bokeh city lights at three depths, seen through the wet pane
+comp_36=`    float2 bv1 = buv + refr*0.35;
+comp_37=`    float2 bv2 = float2(buv.x*0.921 - buv.y*0.389, buv.x*0.389 + buv.y*0.921) + refr*0.55;
+comp_38=`    float2 bv3 = float2(buv.x*0.622 - buv.y*0.783, buv.x*0.783 + buv.y*0.622) + refr*0.80;
+comp_39=`    float3 bok = bokeh(bv1*4.2 + float2(q4*0.030, 0.0), 1.00, float2(0.37, 0.91));
+comp_40=`    bok += bokeh(bv2*6.8 + float2(q4*0.050, 0.44), 0.80, float2(0.83, 0.29))*0.7;
+comp_41=`    bok += bokeh(bv3*10.5 + float2(q4*0.075, 0.92), 0.62, float2(0.19, 0.63))*0.45;
+comp_42=`    float blocks = tex2D(sampler_noise_mq, buv*0.075 + 3.3).x;
+comp_43=`    bok *= q5*(0.25 + 0.75*smoothstep(0.35, 0.62, blocks))*(0.35 + 0.65*saturate(uv.y*1.6 + 0.1));
+comp_44=`    // night glass base with a skyline glow low in the pane
+comp_45=`    float3 col = float3(0.016, 0.021, 0.038) + float3(0.030, 0.036, 0.055)*pow(uv.y, 2.0);
+comp_46=`    col += float3(0.10, 0.07, 0.045)*pow(uv.y, 4.0)*q5;
+comp_47=`    col += bok;
+comp_48=`    // droplet glints
+comp_49=`    col += float3(0.85, 0.90, 1.0)*pow(prof, 3.0)*0.06;
+comp_50=`    // droplets and runnels: shine from the feedback buffer
+comp_51=`    float3 fbk = tex2D(sampler_main, uv).xyz;
+comp_52=`    col += fbk*float3(0.70, 0.80, 0.95)*1.0;
+comp_53=`    col += float3(0.9, 0.95, 1.0)*saturate(length(float2(wl, wv))*7.0 - 0.20)*0.45;
+comp_54=`    // fogged edges of the pane
+comp_55=`    float2 vc = buv;
+comp_56=`    float ed = saturate(length(vc)*1.05 - 0.45);
+comp_57=`    col = lerp(col, float3(0.050, 0.060, 0.085) + bok*0.35, ed*0.55);
+comp_58=`    col = 1.0 - exp(-2.1*col);
+comp_59=`    col += (tex2D(sampler_noise_lq, uv*texsize.xy*texsize_noise_lq.zw + rand_frame.zw).x - 0.5)/128.0;
+comp_60=`    ret = col;
+comp_61=`}

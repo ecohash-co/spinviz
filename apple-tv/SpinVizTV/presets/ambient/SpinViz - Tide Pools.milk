@@ -1,0 +1,182 @@
+MILKDROP_PRESET_VERSION=201
+PSVERSION=2
+PSVERSION_WARP=2
+PSVERSION_COMP=2
+[preset00]
+fRating=5.000000
+fGammaAdj=1.000000
+fDecay=1.000000
+fVideoEchoZoom=1.000000
+fVideoEchoAlpha=0.000000
+nVideoEchoOrientation=0
+nWaveMode=0
+bAdditiveWaves=0
+bWaveDots=0
+bWaveThick=0
+bModWaveAlphaByVolume=0
+bMaximizeWaveColor=0
+bTexWrap=0
+bDarkenCenter=0
+bRedBlueStereo=0
+bBrighten=0
+bDarken=0
+bSolarize=0
+bInvert=0
+fWaveAlpha=0.000000
+fWaveScale=1.000000
+fWaveSmoothing=0.500000
+fWaveParam=0.000000
+fModWaveAlphaStart=0.750000
+fModWaveAlphaEnd=0.950000
+fWarpAnimSpeed=1.000000
+fWarpScale=1.000000
+fZoomExponent=1.000000
+fShader=0.000000
+zoom=1.000000
+rot=0.000000
+cx=0.500000
+cy=0.500000
+dx=0.000000
+dy=0.000000
+warp=0.000000
+sx=1.000000
+sy=1.000000
+wave_r=0.000000
+wave_g=0.000000
+wave_b=0.000000
+wave_x=0.500000
+wave_y=0.500000
+ob_size=0.000000
+ob_r=0.000000
+ob_g=0.000000
+ob_b=0.000000
+ob_a=0.000000
+ib_size=0.000000
+ib_r=0.000000
+ib_g=0.000000
+ib_b=0.000000
+ib_a=0.000000
+nMotionVectorsX=0.000000
+nMotionVectorsY=0.000000
+mv_dx=0.000000
+mv_dy=0.000000
+mv_l=0.000000
+mv_r=0.000000
+mv_g=0.000000
+mv_b=0.000000
+mv_a=0.000000
+shapecode_0_enabled=1
+shapecode_0_sides=50
+shapecode_0_additive=1
+shapecode_0_thickOutline=0
+shapecode_0_textured=0
+shapecode_0_num_inst=1
+shapecode_0_x=0.500
+shapecode_0_y=0.500
+shapecode_0_rad=0.240
+shapecode_0_ang=0.000
+shapecode_0_r=1.000
+shapecode_0_g=0.950
+shapecode_0_b=0.800
+shapecode_0_a=0.000
+shapecode_0_r2=1.000
+shapecode_0_g2=0.950
+shapecode_0_b2=0.800
+shapecode_0_a2=0.000
+shapecode_0_border_a=0.000
+shape_0_per_frame1=x = q10;
+shape_0_per_frame2=y = q11;
+shape_0_per_frame3=a = q12;
+wavecode_0_enabled=1
+wavecode_0_samples=48
+wavecode_0_sep=0
+wavecode_0_bSpectrum=0
+wavecode_0_bUseDots=1
+wavecode_0_bDrawThick=1
+wavecode_0_bAdditive=1
+wavecode_0_scaling=1.000
+wavecode_0_smoothing=0.000
+wavecode_0_r=0.750
+wavecode_0_g=0.920
+wavecode_0_b=0.950
+wavecode_0_a=0.550
+wave_0_per_point1=hb = sin(sample*539.17)*0.5 + 0.5;
+wave_0_per_point2=x = 0.12 + 0.76*hb + 0.015*sin(q5*2.0 + sample*37.0);
+wave_0_per_point3=yy = sample*7.61 + q5*0.11 + hb*3.0;
+wave_0_per_point4=y = yy - floor(yy);
+wave_0_per_point5=a = 0.30*min(0.4 + q3, 1)*(0.5 + 0.5*sin(sample*211.0));
+wavecode_1_enabled=1
+wavecode_1_samples=40
+wavecode_1_sep=0
+wavecode_1_bSpectrum=0
+wavecode_1_bUseDots=1
+wavecode_1_bDrawThick=0
+wavecode_1_bAdditive=1
+wavecode_1_scaling=1.000
+wavecode_1_smoothing=0.000
+wavecode_1_r=0.850
+wavecode_1_g=0.950
+wavecode_1_b=0.900
+wavecode_1_a=0.450
+wave_1_per_point1=hb = sin(sample*761.33)*0.5 + 0.5;
+wave_1_per_point2=x = 0.10 + 0.80*hb + 0.012*sin(q5*1.7 + sample*53.0 + 2.0);
+wave_1_per_point3=yy = sample*5.23 + q5*0.075 + hb*7.0;
+wave_1_per_point4=y = yy - floor(yy);
+wave_1_per_point5=a = 0.25*min(0.4 + q3, 1)*(0.5 + 0.5*sin(sample*173.0 + 1.0));
+per_frame_init_1=pv1=0; pv2=0; pv3=0; pvc=0; pvw=0;
+per_frame_1=pv1 = pv1*0.95 + min(bass_att,4)*0.05;
+per_frame_2=pv2 = pv2*0.95 + min(mid_att,4)*0.05;
+per_frame_3=pv3 = pv3*0.92 + min(treb_att,4)*0.08;
+per_frame_4=pvc = pvc + (0.030 + 0.030*min(pv2,2))/max(fps,15);
+per_frame_5=pvw = pvw + (0.10 + 0.08*min(pv2,2))/max(fps,15);
+per_frame_6=q1 = min(pv1,2); q2 = min(pv2,2); q3 = min(pv3,2); q4 = pvc; q5 = pvw;
+per_frame_7=q10 = 0.5 + 0.27*sin(pvw*0.687) + 0.13*sin(pvw*0.318 + 1.0);
+per_frame_8=q11 = 0.5 + 0.24*sin(pvw*0.531 + 2.0) + 0.12*sin(pvw*0.271);
+per_frame_9=q12 = 0.04 + 0.08*min(pv2,1);
+warp_1=`shader_body
+warp_2=`{
+warp_3=`    float2 d4 = texsize.zw*3.0;
+warp_4=`    float3 gx = GetBlur1(uv + float2(d4.x, 0)) - GetBlur1(uv - float2(d4.x, 0));
+warp_5=`    float3 gy = GetBlur1(uv + float2(0, d4.y)) - GetBlur1(uv - float2(0, d4.y));
+warp_6=`    float2 sp = uv - float2(lum(gx), lum(gy))*0.030;
+warp_7=`    sp += float2(lum(gy), -lum(gx))*0.010;
+warp_8=`    float3 fb = tex2D(sampler_main, sp).xyz;
+warp_9=`    fb = fb*float3(0.955, 0.985, 0.985) - 0.0025;
+warp_10=`    float2 dth = uv*texsize.xy*texsize_noise_lq.zw + rand_frame.xy;
+warp_11=`    fb += (tex2D(sampler_noise_lq, dth).xyz - 0.5)*0.012*(0.25 + 0.6*saturate(q2 - 0.8));
+warp_12=`    ret = max(fb, float3(0.0, 0.0, 0.0));
+warp_13=`}
+comp_1=`shader_body
+comp_2=`{
+comp_3=`    float axy = texsize.x/texsize.y;
+comp_4=`    // static pool layout carved from smooth noise
+comp_5=`    float pn = tex2D(sampler_noise_hq, uv*float2(0.14, 0.10) + 7.3).x;
+comp_6=`    float pool = smoothstep(0.45, 0.54, pn);
+comp_7=`    // sun-warmed rock
+comp_8=`    float rn  = tex2D(sampler_noise_mq, uv*0.60).x;
+comp_9=`    float rn2 = tex2D(sampler_noise_hq, uv*2.60 + 4.4).x;
+comp_10=`    float rn3 = tex2D(sampler_noise_lq, uv*3.20 + 1.9).x;
+comp_11=`    float3 rock = lerp(float3(0.28, 0.215, 0.155), float3(0.50, 0.415, 0.31), rn) + (rn2 - 0.5)*0.20 + (rn3 - 0.5)*0.09;
+comp_12=`    rock *= 0.72 + 0.42*pn;
+comp_13=`    // living water: coalescing feedback + caustics
+comp_14=`    float3 fbk = tex2D(sampler_main, uv).xyz;
+comp_15=`    float3 gl1 = GetBlur1(uv);
+comp_16=`    float cn1 = tex2D(sampler_noise_mq, uv*0.15 + float2(q4*0.06, q4*0.045)).x;
+comp_17=`    float cn2 = tex2D(sampler_noise_mq, uv*0.22 - float2(q4*0.05, q4*0.07) + 2.2).x;
+comp_18=`    float caus = pow(saturate(1.0 - abs(cn1 - 0.5)*4.0), 3.0)*0.55 + pow(saturate(1.0 - abs(cn2 - 0.5)*4.0), 3.0)*0.4;
+comp_19=`    float3 wbase = lerp(float3(0.030, 0.115, 0.130), float3(0.050, 0.20, 0.21), pn);
+comp_20=`    float3 water = wbase + float3(0.10, 0.34, 0.36)*caus*(0.40 + 0.40*min(q2, 1.2));
+comp_21=`    water += fbk*float3(0.85, 1.0, 1.0)*0.75 + gl1*float3(0.30, 0.50, 0.50)*0.5;
+comp_22=`    water *= 1.0 - 0.35*smoothstep(0.62, 0.545, pn)*smoothstep(0.45, 0.54, pn);
+comp_23=`    // wet rim sheen where rock meets water
+comp_24=`    float rim = smoothstep(0.40, 0.46, pn)*smoothstep(0.62, 0.52, pn);
+comp_25=`    float3 col = lerp(rock, water, pool);
+comp_26=`    col += float3(0.11, 0.13, 0.13)*rim*caus*0.6;
+comp_27=`    // warm afternoon light grade
+comp_28=`    col *= float3(1.06, 1.00, 0.93);
+comp_29=`    col = 1.0 - exp(-2.3*col);
+comp_30=`    float2 vg = (uv - 0.5)*float2(axy, 1.0);
+comp_31=`    col *= 1.0 - 0.24*dot(vg, vg);
+comp_32=`    col += (tex2D(sampler_noise_lq, uv*texsize.xy*texsize_noise_lq.zw + rand_frame.zw).x - 0.5)/128.0;
+comp_33=`    ret = col;
+comp_34=`}

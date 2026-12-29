@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>SpinViz Vibe Classifier — Batch Render</title>
+  <style>
+    html, body { margin: 0; background: #000; overflow: hidden; }
+    canvas { display: block; }
+  </style>
+</head>
+<body>
+  <canvas id="canvas" width="512" height="288"></canvas>
+
+  <script src="../preset-eval/butterchurn.min.js"></script>
+  <script src="../preset-eval/butterchurnPresets.min.js"></script>
+
+  <script>
+    // Shared, persistent audio pipeline. One AudioContext for the whole
+    // batch — creating a fresh one per preset leaks. butterchurn just
+    // needs something with frequency data; we give it a repeatable
+    // synthetic mix (bass pulse + mid pad + sparkle) so every preset
+    // renders against the same stimulus, making visual comparison fair.
+    const canvas = document.getElementById('canvas');
+    let audioContext = null;
+    let analyser = null;
+    let visualizer = null;
+    let renderLoopHandle = null;
+
+    function initAudioOnce() {
+      if (audioContext) return analyser;
+      audioContext = new (window.AudioContext || window.webkitAudioContext)();
+      const osc1 = audioContext.createOscillator();
+      const osc2 = audioContext.createOscillator();
+      const osc3 = audioContext.createOscillator();
+      const g1 = audioContext.createGain();
+      const g2 = audioContext.createGain();
+      const g3 = audioContext.createGain();
+
+      osc1.frequency.value = 60;   osc1.type = 'sine';     g1.gain.value = 0.4;
+      osc2.frequency.value = 440;  osc2.type = 'sine';     g2.gain.value = 0.18;
+      osc3.frequency.value = 2400; osc3.type = 'triangle'; g3.gain.value = 0.07;
+
+      // Bass pulse at ~1Hz so beat-reactive presets animate.
+      const t0 = audioContext.currentTime;
+      for (let i = 0; i < 60; i++) {
+        g1.gain.setValueAtTime(0.4, t0 + i);
+        g1.gain.linearRampToValueAtTime(0.08, t0 + i + 0.4);
+      }
+
+      analyser = audioContext.createAnalyser();
+      analyser.fftSize = 2048;
+
+      [[osc1, g1], [osc2, g2], [osc3, g3]].forEach(([o, g]) => {
+        o.connect(g).connect(audioContext.destination);
+        g.connect(analyser);
+        o.start();
+      });
+      return analyser;
+    }
+
+    // Called per preset.
+    window.__loadPreset = function(presetJsonStr) {
+      window.__renderReady = false;
+      window.__renderError = null;
+
+      try {
+        const preset = JSON.parse(presetJsonStr);
+        const an = initAudioOnce();
+        if (!visualizer) {
+          visualizer = butterchurn.default.createVisualizer(audioContext, canvas, {
+            width: canvas.width, height: canvas.height, pixelRatio: 1,
+          });
+          visualizer.connectAudio(an);
+        }
+        visualizer.loadPreset(preset, 0);
+      } catch (e) {
+        window.__renderError = String(e.message || e);
+        return;
+      }
+
+      if (renderLoopHandle) cancelAnimationFrame(renderLoopHandle);
+      let frame = 0;
+      function tick() {
+        visualizer.render();
+        frame++;
+        renderLoopHandle = requestAnimationFrame(tick);
+      }
+      renderLoopHandle = requestAnimationFrame(tick);
+
+      // Let the visualizer warm up for ~30 frames before caller starts
+      // capturing — many presets clear to black on frame 0.
+      setTimeout(() => { window.__renderReady = true; }, 500);
+    };
+
+    // Autostart the audio context (browsers require a user gesture OR
+    // a headless flag). In headless mode this works immediately.
+    (async () => {
+      try {
+        initAudioOnce();
+        await audioContext.resume();
+      } catch (_) {}
+    })();
+  </script>
+</body>
+</html>

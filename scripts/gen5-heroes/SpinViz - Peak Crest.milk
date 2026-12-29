@@ -1,0 +1,382 @@
+MILKDROP_PRESET_VERSION=201
+PSVERSION=2
+PSVERSION_WARP=2
+PSVERSION_COMP=2
+[preset00]
+fRating=5.000000
+fGammaAdj=1.000000
+fDecay=1.000000
+fVideoEchoZoom=1.000000
+fVideoEchoAlpha=0.000000
+nVideoEchoOrientation=0
+nWaveMode=6
+bAdditiveWaves=0
+bWaveDots=0
+bWaveThick=0
+bModWaveAlphaByVolume=0
+bMaximizeWaveColor=0
+bTexWrap=1
+bDarkenCenter=0
+bRedBlueStereo=0
+bBrighten=0
+bDarken=0
+bSolarize=0
+bInvert=0
+fWaveAlpha=0.000000
+fWaveScale=1.000000
+fWaveSmoothing=0.750000
+fWaveParam=0.000000
+fModWaveAlphaStart=0.750000
+fModWaveAlphaEnd=0.950000
+fWarpAnimSpeed=1.000000
+fWarpScale=1.000000
+fZoomExponent=1.000000
+fShader=0.000000
+zoom=1.000000
+rot=0.000000
+cx=0.500000
+cy=0.500000
+dx=0.000000
+dy=0.000000
+warp=0.000000
+sx=1.000000
+sy=1.000000
+wave_r=1.000000
+wave_g=1.000000
+wave_b=1.000000
+wave_x=0.500000
+wave_y=0.500000
+ob_size=0.000000
+ob_r=0.000000
+ob_g=0.000000
+ob_b=0.000000
+ob_a=0.000000
+ib_size=0.000000
+ib_r=0.000000
+ib_g=0.000000
+ib_b=0.000000
+ib_a=0.000000
+nMotionVectorsX=16.000000
+nMotionVectorsY=12.000000
+mv_dx=0.000000
+mv_dy=0.000000
+mv_l=1.600000
+mv_r=1.000000
+mv_g=0.850000
+mv_b=0.600000
+mv_a=0.000000
+b1n=0.000000
+b2n=0.000000
+b3n=0.000000
+b1x=1.000000
+b2x=1.000000
+b3x=1.000000
+b1ed=0.000000
+wavecode_0_enabled=1
+wavecode_0_samples=512
+wavecode_0_sep=0
+wavecode_0_bSpectrum=1
+wavecode_0_bUseDots=0
+wavecode_0_bDrawThick=1
+wavecode_0_bAdditive=1
+wavecode_0_scaling=1.000000
+wavecode_0_smoothing=0.850000
+wavecode_0_r=1.000000
+wavecode_0_g=0.800000
+wavecode_0_b=0.420000
+wavecode_0_a=0.500000
+wave_0_per_frame1=a = (0.08 + 0.35*min(q15,1))*(0.30 + 0.70*max(q6, 1 - q16));
+wave_0_per_point1=mag = abs(value1)*(1.3 + 1.4*q2);
+wave_0_per_point2=tt3 = tt3*0.6 + mag;
+wave_0_per_point3=tt2 = tt2*0.7 + tt3*0.2;
+wave_0_per_point4=x = sample;
+wave_0_per_point5=y = 0.20 + min(tt2, 0.52);
+wave_0_per_point6=g = 0.72 + 0.18*sin(sample*4 + q5*0.13);
+wavecode_1_enabled=1
+wavecode_1_samples=300
+wavecode_1_sep=0
+wavecode_1_bSpectrum=0
+wavecode_1_bUseDots=0
+wavecode_1_bDrawThick=1
+wavecode_1_bAdditive=1
+wavecode_1_scaling=1.000000
+wavecode_1_smoothing=0.300000
+wavecode_1_r=0.300000
+wavecode_1_g=0.900000
+wavecode_1_b=1.000000
+wavecode_1_a=0.900000
+wave_1_per_point1=tm = q5 - sample*0.55;
+wave_1_per_point2=xp = 0.42*sin(tm*1.13) + 0.10*sin(tm*2.67 + 1.3);
+wave_1_per_point3=yp = 0.42*cos(tm*0.79) + 0.10*cos(tm*2.31);
+wave_1_per_point4=zp = 2.1 + 0.7*sin(tm*0.61);
+wave_1_per_point5=x = 0.5 + xp/zp;
+wave_1_per_point6=y = 0.5 + yp/zp;
+wave_1_per_point7=pflip = pflip + 1;
+wave_1_per_point8=pflip = pflip*below(pflip,2);
+wave_1_per_point9=aa = (1-sample)*(1-sample);
+wave_1_per_point10=a = a*aa*(0.18 + 0.62*min(q15,1))*(0.25 + 0.75*max(q6, 1 - q16)) + 0.01;
+wave_1_per_point11=r = 0.30 + 0.70*pflip;
+wave_1_per_point12=g = 0.90 + 0.05*pflip;
+wave_1_per_point13=b = 1.00 - 0.25*pflip;
+wavecode_2_enabled=1
+wavecode_2_samples=300
+wavecode_2_sep=0
+wavecode_2_bSpectrum=0
+wavecode_2_bUseDots=0
+wavecode_2_bDrawThick=0
+wavecode_2_bAdditive=1
+wavecode_2_scaling=1.000000
+wavecode_2_smoothing=0.300000
+wavecode_2_r=1.000000
+wavecode_2_g=0.820000
+wavecode_2_b=0.450000
+wavecode_2_a=0.450000
+wave_2_per_point1=tm = q5 - 0.35 - sample*0.55;
+wave_2_per_point2=xp = 0.42*sin(tm*1.13) + 0.10*sin(tm*2.67 + 1.3);
+wave_2_per_point3=yp = 0.42*cos(tm*0.79) + 0.10*cos(tm*2.31);
+wave_2_per_point4=zp = 2.1 + 0.7*sin(tm*0.61);
+wave_2_per_point5=x = 0.5 + xp/zp;
+wave_2_per_point6=y = 0.5 + yp/zp;
+wave_2_per_point7=aa = (1-sample)*(1-sample);
+wave_2_per_point8=a = a*aa*(0.15 + 0.55*min(q15,1))*(0.25 + 0.75*max(q6, 1 - q16)) + 0.006;
+wavecode_3_enabled=0
+wavecode_3_samples=512
+wavecode_3_sep=0
+wavecode_3_bSpectrum=0
+wavecode_3_bUseDots=0
+wavecode_3_bDrawThick=0
+wavecode_3_bAdditive=0
+wavecode_3_scaling=1.000000
+wavecode_3_smoothing=0.500000
+wavecode_3_r=1.000000
+wavecode_3_g=1.000000
+wavecode_3_b=1.000000
+wavecode_3_a=1.000000
+shapecode_0_enabled=1
+shapecode_0_sides=6
+shapecode_0_additive=1
+shapecode_0_thickOutline=1
+shapecode_0_textured=0
+shapecode_0_num_inst=5
+shapecode_0_x=0.500000
+shapecode_0_y=0.500000
+shapecode_0_rad=0.100000
+shapecode_0_ang=0.000000
+shapecode_0_tex_ang=0.000000
+shapecode_0_tex_zoom=1.000000
+shapecode_0_r=1.000000
+shapecode_0_g=0.850000
+shapecode_0_b=0.500000
+shapecode_0_a=0.000000
+shapecode_0_r2=1.000000
+shapecode_0_g2=0.600000
+shapecode_0_b2=0.200000
+shapecode_0_a2=0.000000
+shapecode_0_border_r=1.000000
+shapecode_0_border_g=0.880000
+shapecode_0_border_b=0.550000
+shapecode_0_border_a=0.000000
+shape_0_per_frame1=trg = q3;
+shape_0_per_frame2=kx = megabuf(instance);
+shape_0_per_frame3=ky = megabuf(instance + 16);
+shape_0_per_frame4=kx = if(bor(trg, below(kx, 0.01)), 0.15 + 0.70*rand(100)/100, kx);
+shape_0_per_frame5=ky = if(bor(trg, below(ky, 0.01)), 0.15 + 0.70*rand(100)/100, ky);
+shape_0_per_frame6=megabuf(instance) = kx;
+shape_0_per_frame7=megabuf(instance + 16) = ky;
+shape_0_per_frame8=x = kx;
+shape_0_per_frame9=y = ky;
+shape_0_per_frame10=rad = 0.10 + 0.40*(1 - q2);
+shape_0_per_frame11=a = q2*0.30;
+shape_0_per_frame12=a2 = q2*0.06;
+shape_0_per_frame13=border_a = min(q2*1.5, 1)*0.65;
+shape_0_per_frame14=ang = q7 + instance;
+shapecode_1_enabled=1
+shapecode_1_sides=4
+shapecode_1_additive=0
+shapecode_1_thickOutline=0
+shapecode_1_textured=1
+shapecode_1_num_inst=1
+shapecode_1_x=0.500000
+shapecode_1_y=0.500000
+shapecode_1_rad=0.620000
+shapecode_1_ang=0.000000
+shapecode_1_tex_ang=0.000000
+shapecode_1_tex_zoom=1.280000
+shapecode_1_r=1.000000
+shapecode_1_g=1.000000
+shapecode_1_b=1.000000
+shapecode_1_a=0.000000
+shapecode_1_r2=1.000000
+shapecode_1_g2=1.000000
+shapecode_1_b2=1.000000
+shapecode_1_a2=0.000000
+shapecode_1_border_r=0.000000
+shapecode_1_border_g=0.000000
+shapecode_1_border_b=0.000000
+shapecode_1_border_a=0.000000
+shape_1_per_frame1=a = 0.35*q6*q16;
+shape_1_per_frame2=a2 = 0.35*q6*q16;
+shape_1_per_frame3=rad = 0.72;
+shape_1_per_frame4=ang = q7*0.5;
+shape_1_per_frame5=tex_ang = 0.35*q9;
+shape_1_per_frame6=tex_zoom = 1.28;
+shapecode_2_enabled=1
+shapecode_2_sides=24
+shapecode_2_additive=1
+shapecode_2_thickOutline=0
+shapecode_2_textured=0
+shapecode_2_num_inst=1
+shapecode_2_x=0.500000
+shapecode_2_y=0.500000
+shapecode_2_rad=0.120000
+shapecode_2_ang=0.000000
+shapecode_2_tex_ang=0.000000
+shapecode_2_tex_zoom=1.000000
+shapecode_2_r=0.400000
+shapecode_2_g=0.550000
+shapecode_2_b=0.750000
+shapecode_2_a=0.100000
+shapecode_2_r2=0.100000
+shapecode_2_g2=0.150000
+shapecode_2_b2=0.250000
+shapecode_2_a2=0.000000
+shapecode_2_border_r=0.000000
+shapecode_2_border_g=0.000000
+shapecode_2_border_b=0.000000
+shapecode_2_border_a=0.000000
+shape_2_per_frame1=rad = 0.12 + 0.20*(1 - min(q15,1)) + 0.04*sin(time*0.4);
+shape_2_per_frame2=a = 0.10 + 0.10*(1 - min(q15,1));
+shapecode_3_enabled=0
+shapecode_3_sides=4
+shapecode_3_additive=0
+shapecode_3_thickOutline=0
+shapecode_3_textured=0
+shapecode_3_num_inst=1
+shapecode_3_x=0.500000
+shapecode_3_y=0.500000
+shapecode_3_rad=0.100000
+shapecode_3_ang=0.000000
+shapecode_3_tex_ang=0.000000
+shapecode_3_tex_zoom=1.000000
+shapecode_3_r=1.000000
+shapecode_3_g=1.000000
+shapecode_3_b=1.000000
+shapecode_3_a=1.000000
+shapecode_3_r2=0.000000
+shapecode_3_g2=0.000000
+shapecode_3_b2=0.000000
+shapecode_3_a2=0.000000
+shapecode_3_border_r=1.000000
+shapecode_3_border_g=1.000000
+shapecode_3_border_b=1.000000
+shapecode_3_border_a=0.000000
+per_frame_init_1=pv_br = 0.45; pv_lb = 0; pv_pb = 1; pv_mb = 1; pv_sdev = 0.1;
+per_frame_init_2=pv_trel = 0; pv_ti = 0; pv_en = 0; pv_bev = 0; pv_tev = 0;
+per_frame_init_3=pv_mt = 0; pv_mode = 0; pv_bc = 0;
+per_frame_init_4=pv_i1 = 0; pv_i2 = 0; pv_f1 = 1; pv_f2 = 1;
+per_frame_init_5=pv_roll = 0; pv_rolls = 0;
+per_frame_init_6=pv_bb = 1; pv_mm = 1; pv_tt = 1; pv_bm = 0;
+per_frame_1=dec_med = pow(0.9, 30/fps); dec_slow = pow(0.98, 30/fps);
+per_frame_2=// Krash/martin peak-crest beat detection (T8c)
+per_frame_3=pv_vol = 0.3*(bass + mid);
+per_frame_4=pv_mb = 0.1*(pv_mb*9 + bass_att);
+per_frame_5=pv_pb = max(bass_att, pv_pb);
+per_frame_6=ioi = time - pv_lb;
+per_frame_7=bt = above(pv_vol, 0.8) * below(pv_pb - bass_att, 0.05*pv_pb) * above(ioi, 0.1 + 0.5*(pv_br - 0.1));
+per_frame_8=pv_br = max(if(bt, if(below(ioi, 2*pv_br), 0.1*(pv_br*9 + ioi), pv_br), pv_br), 0.1);
+per_frame_9=mdv = min(min(abs(ioi - pv_br), abs(2*ioi - pv_br)), abs(ioi - 2*pv_br));
+per_frame_10=pv_sdev = if(bt, pv_sdev*0.9 + 0.1*pow(min(mdv,1) + 0.02, 2), pv_sdev);
+per_frame_11=pv_pb = bt*bass_att + (1-bt)*pv_pb*(above(ioi, 2*pv_br)*0.95 + (1-above(ioi, 2*pv_br))*0.995);
+per_frame_12=pv_pb = max(pv_pb, 1.1*pv_mb);
+per_frame_13=pv_lb = bt*time + (1-bt)*pv_lb;
+per_frame_14=// tempo-locked 8th-note tick that survives gaps (martin T8d)
+per_frame_15=pv_trel = pv_trel + 2/(fps*pv_br);
+per_frame_16=itr = int(pv_trel); tick = above(itr, pv_ti); pv_ti = itr;
+per_frame_17=pv_bev = max(pv_bev*pow(0.78, 30/fps), bt);
+per_frame_18=pv_tev = max(pv_tev*pow(0.72, 30/fps), tick);
+per_frame_19=// energy gate on bass (mid/treb idle at ~1)
+per_frame_20=pv_en = pv_en*dec_slow + (1-dec_slow)*0.5*(bass + bass_att);
+per_frame_21=mus = min(max((pv_en - 0.35)*2.2, 0), 1);
+per_frame_22=conf = below(pv_sdev, 0.045)*mus;
+per_frame_23=// commit gate: confident music advances ONLY on the beat grid
+per_frame_24=go = 1 - conf*(1 - tick);
+per_frame_25=stepz = 0.0032 + 0.016*mus*(1-conf) + (0.075 + 0.050*pv_bev)*conf;
+per_frame_26=// spectral-tilt spin direction (T10)
+per_frame_27=pv_bb = pv_bb*0.98 + bass*0.5; pv_mm = pv_mm*0.98 + mid*0.5; pv_tt = pv_tt*0.98 + treb*0.5;
+per_frame_28=mxv = max(max(pv_bb, pv_mm), pv_tt); mnv = min(min(pv_bb, pv_mm), pv_tt);
+per_frame_29=h1 = (pv_bb - mnv)/(mxv - mnv + 0.001); h3 = (pv_tt - mnv)/(mxv - mnv + 0.001);
+per_frame_30=pv_bm = pv_bm + (h1 - h3)*0.25/fps;
+per_frame_31=spin = sin(pv_bm);
+per_frame_32=stepr = spin*(0.008 + (0.060 + 0.035*pv_bev)*conf + 0.012*mus*(1-conf));
+per_frame_33=// martin base-4 odometer -> fold order + roll, always slewed
+per_frame_34=pv_i1 = (pv_i1 + bt)%4;
+per_frame_35=pv_i2 = (pv_i2 + bt*bnot(pv_i1))%4;
+per_frame_36=pv_f1 = pv_f1*dec_med + (1-dec_med)*(1 + pv_i2);
+per_frame_37=pv_f2 = pv_f2*dec_med + (1-dec_med)*pv_f1;
+per_frame_38=pv_roll = pv_roll + bt*0.3927;
+per_frame_39=pv_rolls = pv_rolls*dec_med + (1-dec_med)*pv_roll;
+per_frame_40=// trail clock, direction flips every 2nd beat (Krash)
+per_frame_41=pv_bc = pv_bc + bt;
+per_frame_42=pv_mode = if(bt*equal(pv_bc%2, 0), 1 - pv_mode, pv_mode);
+per_frame_43=vv = 0.25*(bass_att + mid_att + treb_att + bass); vv = vv*vv;
+per_frame_44=pv_mt = pv_mt + vv*0.055*(30/fps)*(0.05 + 0.95*mus)*(2*pv_mode - 1);
+per_frame_45=mv_a = 0.45*pv_bev*mus;
+per_frame_46=q1 = go;
+per_frame_47=q2 = pv_bev;
+per_frame_48=q3 = bt;
+per_frame_49=q4 = stepz;
+per_frame_50=q5 = pv_mt;
+per_frame_51=q6 = pv_tev;
+per_frame_52=q7 = pv_rolls;
+per_frame_53=q8 = stepr;
+per_frame_54=q9 = spin;
+per_frame_55=q10 = 0.25 + 0.75*mus;
+per_frame_56=q11 = min(max(treb_att - 1, 0), 1);
+per_frame_57=q12 = pv_f2;
+per_frame_58=q13 = 0.45*pv_bev*conf;
+per_frame_59=q14 = 0.18*pv_tev*conf;
+per_frame_60=q15 = pv_en;
+per_frame_61=q16 = conf;
+per_pixel_1=zoom = 1 + q4*(0.55 + 0.85*rad);
+per_pixel_2=rot = q8*(1 - rad*rad*1.4);
+warp_1=`shader_body {
+warp_2=`float2 htex = 0.5*texsize.zw;
+warp_3=`float2 uvA = uv - htex;
+warp_4=`float2 uvF = uv_orig - htex;
+warp_5=`float3 adv = tex2D(sampler_main, uvA).xyz;
+warp_6=`float3 kb = GetBlur1(uvA);
+warp_7=`adv = lerp(adv, kb*float3(0.62, 0.78, 1.05)*0.92, 0.10);
+warp_8=`adv += (adv - kb)*0.14;
+warp_9=`adv = lerp(adv, float3(1,1,1)*lum(adv), 0.025);
+warp_10=`adv = min(adv*float3(0.945, 0.948, 0.954) - (0.0022 + 0.0038*min(q15, 1)), float3(1.4, 1.4, 1.4));
+warp_11=`float2 nuv = uv_orig*texsize.xy*texsize_noise_lq.zw + rand_frame.xy;
+warp_12=`float4 nz = tex2D(sampler_noise_lq, nuv);
+warp_13=`float3 ncol = lerp(float3(1.0, 0.80, 0.42), float3(0.35, 0.85, 1.0), q9*0.5 + 0.5);
+warp_14=`adv += step(0.996, nz.x)*(0.30*q2 + 0.10*q11)*ncol;
+warp_15=`float3 frz = tex2D(sampler_main, uvF).xyz*0.978 - 0.0020;
+warp_16=`ret = q1*adv + (1 - q1)*frz;
+warp_17=`}
+comp_1=`float3 kTap(float2 kp) { return tex2D(sampler_main, kp + 0.5).xyz; }
+comp_2=`shader_body {
+comp_3=`float2 kuv = (uv - 0.5)*aspect.xy;
+comp_4=`float krad = length(kuv);
+comp_5=`kuv /= 1 + 0.15*krad*krad;
+comp_6=`float3 acc = 0;
+comp_7=`for (int kn = 1; kn <= 4; kn++) {
+comp_8=`  float ka = 6.28319*kn*0.25*q12 + q7;
+comp_9=`  float kc = cos(ka);
+comp_10=`  float ks = sin(ka);
+comp_11=`  float2 tuv = float2(kuv.x*kc - kuv.y*ks, kuv.x*ks + kuv.y*kc);
+comp_12=`  int km = kn % 2;
+comp_13=`  tuv /= 1 + q13*krad*km;
+comp_14=`  tuv *= 1 + (km - 0.5)*q14;
+comp_15=`  float3 ktint = lerp(float3(1.12, 1.0, 0.82), float3(0.82, 0.95, 1.15), km*1.0);
+comp_16=`  acc = max(acc, kTap(tuv)*ktint);
+comp_17=`}
+comp_18=`float3 kg = 1 - exp(-acc*float3(1.45, 1.50, 1.62));
+comp_19=`kg = pow(kg, float3(0.88, 1.0, 1.18));
+comp_20=`float klu = lum(kg);
+comp_21=`kg = lerp(float3(klu*0.50, klu*0.72, klu*0.95), kg, q10);
+comp_22=`kg *= 1 - 0.45*smoothstep(0.55, 1.15, krad);
+comp_23=`ret = kg;
+comp_24=`}

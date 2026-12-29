@@ -1,0 +1,138 @@
+MILKDROP_PRESET_VERSION=201
+PSVERSION=2
+PSVERSION_WARP=2
+PSVERSION_COMP=2
+[preset00]
+fRating=5.000000
+fGammaAdj=1.000000
+fDecay=0.960000
+fVideoEchoZoom=1.000000
+fVideoEchoAlpha=0.000000
+nVideoEchoOrientation=0
+nWaveMode=0
+bAdditiveWaves=0
+bWaveDots=0
+bWaveThick=0
+bModWaveAlphaByVolume=0
+bMaximizeWaveColor=0
+bTexWrap=0
+bDarkenCenter=0
+bRedBlueStereo=0
+bBrighten=0
+bDarken=0
+bSolarize=0
+bInvert=0
+fWaveAlpha=0.000000
+fWaveScale=0.000000
+fWaveSmoothing=0.000000
+fWaveParam=0.000000
+fModWaveAlphaStart=0.000000
+fModWaveAlphaEnd=0.000000
+fWarpAnimSpeed=1.000000
+fWarpScale=1.000000
+fZoomExponent=1.000000
+fShader=0.000000
+zoom=1.020000
+rot=0.000000
+cx=0.500000
+cy=0.500000
+dx=0.000000
+dy=0.000000
+warp=1.000000
+sx=1.000000
+sy=1.000000
+wave_r=0.000000
+wave_g=0.000000
+wave_b=0.000000
+wave_x=0.500000
+wave_y=0.500000
+ob_size=0.000000
+ob_r=0.000000
+ob_g=0.000000
+ob_b=0.000000
+ob_a=0.000000
+ib_size=0.000000
+ib_r=0.000000
+ib_g=0.000000
+ib_b=0.000000
+ib_a=0.000000
+nMotionVectorsX=0.000000
+nMotionVectorsY=0.000000
+mv_dx=0.000000
+mv_dy=0.000000
+mv_l=0.000000
+mv_r=0.000000
+mv_g=0.000000
+mv_b=0.000000
+mv_a=0.000000
+per_frame_1=q1 = q1*0.96 + bass*0.04;
+per_frame_2=q2 = q2 + 0.003 * (1.0 + q1*0.5);
+per_frame_3=q3 = q3*0.95 + treb*0.05;
+per_frame_4=q4 = q4*0.90 + mid*0.10;
+per_frame_5=q5 = sin(q2) * 0.5 + 0.5;
+warp_1=`shader_body
+warp_2=`{
+warp_3=`    float2 p = uv;
+warp_4=`    // Slow zoom and rotation drift driven by smoothed bass
+warp_5=`    float zoom = 0.98 + q1 * 0.02;
+warp_6=`    float angle = sin(q2) * 0.1;
+warp_7=`    float cs = cos(angle); float sn = sin(angle);
+warp_8=`    p = p - 0.5;
+warp_9=`    p = float2(dot(p, float2(cs, -sn)), dot(p, float2(sn, cs)));
+warp_10=`    p = p * zoom + 0.5;
+warp_11=`    // Noise-driven smear
+warp_12=`    float noiseVal = tex2D(sampler_noise_lq, uv*2.0 + q5).x;
+warp_13=`    p += (noiseVal - 0.5) * 0.005 * q4;
+warp_14=`    // Sample previous frame
+warp_15=`    float3 col = tex2D(sampler_main, p).xyz;
+warp_16=`    // Decay
+warp_17=`    ret = col * 0.97; 
+warp_18=`}
+comp_1=`shader_body
+comp_2=`{
+comp_3=`    float t = frac(q2);
+comp_4=`    float2 p_uv = uv;
+comp_5=`    float2 p = p_uv - 0.5;
+comp_6=`    // Organic Cell Logic (Distorted Hex)
+comp_7=`    float scale = 6.0 + q4*1.0;
+comp_8=`    float2 cell = frac(p * scale);
+comp_9=`    float2 id = floor(p * scale);
+comp_10=`    float2 c = cell - 0.5;
+comp_11=`    // Perturb cell position with audio
+comp_12=`    float2 shift = (tex2D(sampler_noise_lq, id*0.3 + t*0.1).xy - 0.5) * 0.2;
+comp_13=`    c += shift;
+comp_14=`    // Soft Hex Distance
+comp_15=`    float dist = length(c * float2(1.0, 1.732) * 0.5); // Elongated for organic feel
+comp_16=`    float lead = smoothstep(0.45, 0.40, dist);
+comp_17=`    // Base Colors (Deep Tints)
+comp_18=`    float hue = id.x * 0.5 + id.y * 0.3 + t*0.2;
+comp_19=`    float3 col = float3(
+comp_20=`        sin(hue)*0.3 + 0.1,
+comp_21=`        sin(hue*1.2 + 2.0)*0.3 + 0.1,
+comp_22=`        sin(hue*1.5 + 4.0)*0.3 + 0.1
+comp_23=`    );
+comp_24=`    // React to Smoothed Audio (Q-Vars)
+comp_25=`    // Bass expands light
+comp_26=`    float glow = exp(-dist * 3.0) * (0.5 + q1*1.5);
+comp_27=`    col += glow * float3(0.8, 0.6, 0.4);
+comp_28=`    // Treb adds sparkle/detail (noise)
+comp_29=`    float sparkle = pow(tex2D(sampler_noise_hq, p_uv*10.0 + t*2.0).x, 8.0) * q3 * 2.0;
+comp_30=`    col += sparkle * float3(1.0, 1.0, 0.9);
+comp_31=`    // Blend Lead (Dark lines)
+comp_32=`    float3 leadColor = float3(0.02, 0.01, 0.02);
+comp_33=`    col = lerp(col, leadColor, lead);
+comp_34=`    // Center Vignette (Light source simulation)
+comp_35=`    float centerGlow = exp(-length(p*2.0));
+comp_36=`    col += centerGlow * 0.1 * float3(1.0, 0.9, 0.8);
+comp_37=`    // Post-process Blur (simulate glass diffusion)
+comp_38=`    float3 finalColor = col;
+comp_39=`    if (frame % 2 == 0) { // Every 2nd frame to save perf, or just blur small amount
+comp_40=`        // Simple approximation: sample slightly offset
+comp_41=`        float3 blur = (col + tex2D(sampler_blur1, p_uv*1.0 + 0.002).xyz + tex2D(sampler_blur1, p_uv*1.0 - 0.002).xyz) / 3.0;
+comp_42=`        finalColor = lerp(col, blur, 0.3);
+comp_43=`    }
+comp_44=`    ret = finalColor;
+comp_45=`    // Dithering to prevent banding on TV
+comp_46=`    float dither = (tex2D(sampler_noise_lq, p_uv*texsize.xy/256.0).x - 0.5) / 100.0;
+comp_47=`    ret += dither;
+comp_48=`}

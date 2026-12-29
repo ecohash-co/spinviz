@@ -1,0 +1,17 @@
+{
+  "device": "192.168.1.21:5555",
+  "model": "BRAVIA 4K UR3",
+  "android": "10",
+  "package": "co.ecohash.spinviz",
+  "versionCode": 431,
+  "versionName": "0.2.0+git.1a8d9c4",
+  "state": "visualizer-playing",
+  "delay_s": 18.0,
+  "captured_at": "2026-12-28T18:41:40-0600",
+  "launch": "## Network stats: elapsed time=29ms (0ms mobile, 0ms wifi, 29ms not connected)",
+  "playback_service_foreground": true,
+  "raw_png": "scripts/gen5-native/harness/device_cert/captures/20261228-mbr-visualizer-playing/raw.png",
+  "golden_png": "scripts/gen5-native/harness/device_cert/captures/20261228-mbr-visualizer-playing/visualizer-playing.png",
+  "golden_bytes": 707647,
+  "raw_bytes": 2516280
+}

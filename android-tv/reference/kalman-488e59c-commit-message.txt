@@ -1,0 +1,29 @@
+feat(time-sync): port the companion app's 2-D Kalman filter to SpinViz
+
+Replaces the EMA in TimeSyncManager with a 2-D Kalman filter tracking offset
+and drift in the local monotonic clock domain (System.nanoTime). Adds the
+spec-recommended drift compensation that EMA was missing — between sync
+samples, the offset is projected forward via the drift estimate instead of
+held static. RTT-scaled measurement noise, normalized-innovation outlier
+rejection at 4σ, isSynchronized flips when σ(offset) < 2ms.
+
+Preserves the existing offsetUs/rttUs StateFlow API so SendspinClient doesn't
+need to change to keep working. New serverToLocalTime(serverTsUs) is the
+preferred read for playback timing — drift-projected to *now* rather than
+relative to the last sync sample.
+
+Algorithm + tuning table documented in internal docs's ARCHITECTURE.md (one
+shared doc across the android-tv / apple-tv / future-quest targets). Tests
+assert filter invariants rather than exact values, given that update() reads
+the system clock internally.
+
+NOTE: Three small supporting edits remain unstaged in SendspinProtocol.kt
+(buildClientTime → nanoTime), SendspinClient.kt (use serverToLocalTime +
+nanoTime), and AudioPlayer.kt (nowUs → nanoTime). They're entangled with
+pre-existing WIP across many other hunks in those files; apply them once
+the surrounding work is committed. Without these, the Kalman's RTT math
+mixes wall-clock send timestamps with monotonic receive timestamps and
+produces garbage offset values.
+
+Co-Authored-By: Claude Opus 4.7 (1M context) <noreply@anthropic.com>
+

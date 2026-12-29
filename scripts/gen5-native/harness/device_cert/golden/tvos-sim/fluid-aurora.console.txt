@@ -1,0 +1,49 @@
+2026-12-28 14:02:30.863 Df SpinVizTV[4068:2bb7b84] (Foundation) [FluidGLView] fluid hitch dt=4251ms prevCpu=4245 audio=11 sim=4228 present=5
+2026-12-28 14:02:35.002 Df SpinVizTV[4068:2bb7b84] (Foundation) [FluidGLView] fluid fps=0.2 drawable=3840x2160 tier=tvos_4k rung=f16 degrade=3
+2026-12-28 14:02:35.002 Df SpinVizTV[4068:2bb7b84] [co.ecohash.spinviz:remote] [info/visuals] fluid fps=0.2 drawable=3840x2160 tier=tvos_4k rung=f16 degrade=3
+2026-12-28 14:02:35.013 Df SpinVizTV[4068:2bb7b84] (Foundation) [FluidGLView] fluid hitch dt=4143ms prevCpu=4138 audio=12 sim=4121 present=5
+2026-12-28 14:02:37.502 Df SpinVizTV[4225:2bb8216] (Foundation) [ShaderPost] compiled post_bright / post_blur / post_composite
+2026-12-28 14:02:37.505 Df SpinVizTV[4225:2bb8216] (Foundation) [ShaderPost] FBO graph 3840x2160 (half 1920x1080)
+2026-12-28 14:02:41.580 Df SpinVizTV[4225:2bb8216] (Foundation) [FluidGLView] fluid engine up tier=tvos_4k material=aurora rung=f16 drawable=3840x2160 sim=341x192 dye=2133x1200 jacobi=26
+2026-12-28 14:02:42.847 Df SpinVizTV[4225:2bb8216] (Foundation) [FluidGLView] fluid hitch dt=1264ms prevCpu=1242 audio=0 sim=1233 present=9
+2026-12-28 14:02:44.147 Df SpinVizTV[4225:2bb8216] (Foundation) [FluidGLView] fluid hitch dt=627ms prevCpu=625 audio=11 sim=608 present=6
+2026-12-28 14:02:45.297 Df SpinVizTV[4225:2bb8216] (Foundation) [FluidGLView] fluid hitch dt=575ms prevCpu=568 audio=11 sim=551 present=5
+2026-12-28 14:02:46.463 Df SpinVizTV[4225:2bb8216] (Foundation) [FluidGLView] fluid hitch dt=581ms prevCpu=579 audio=12 sim=562 present=5
+2026-12-28 14:02:47.619 Df SpinVizTV[4225:2bb8216] (Foundation) [FluidGLView] fluid degrade level=1 jacobi=8 blur=[1, 2, 3] simScale=1.0
+2026-12-28 14:02:47.620 Df SpinVizTV[4225:2bb8216] [co.ecohash.spinviz:remote] [info/visuals] fluid degrade level=1 jacobi=8 blur=[1, 2, 3] simScale=1.0
+2026-12-28 14:02:47.620 Df SpinVizTV[4225:2bb8216] (Foundation) [FluidGLView] fluid fps=1.5 drawable=3840x2160 tier=tvos_4k rung=f16 degrade=1
+2026-12-28 14:02:47.620 Df SpinVizTV[4225:2bb8216] [co.ecohash.spinviz:remote] [info/visuals] fluid fps=1.5 drawable=3840x2160 tier=tvos_4k rung=f16 degrade=1
+2026-12-28 14:02:47.630 Df SpinVizTV[4225:2bb8216] (Foundation) [FluidGLView] fluid hitch dt=578ms prevCpu=572 audio=12 sim=555 present=5
+2026-12-28 14:02:48.780 Df SpinVizTV[4225:2bb8216] (Foundation) [FluidGLView] fluid hitch dt=572ms prevCpu=570 audio=12 sim=553 present=5
+2026-12-28 14:02:49.947 Df SpinVizTV[4225:2bb8216] (Foundation) [FluidGLView] fluid hitch dt=585ms prevCpu=572 audio=12 sim=555 present=5
+2026-12-28 14:02:51.080 Df SpinVizTV[4225:2bb8216] (Foundation) [FluidGLView] fluid hitch dt=566ms prevCpu=566 audio=12 sim=549 present=5
+2026-12-28 14:02:52.247 Df SpinVizTV[4225:2bb8216] (Foundation) [FluidGLView] fluid hitch dt=581ms prevCpu=568 audio=12 sim=551 present=5
+2026-12-28 14:02:52.812 Df SpinVizTV[4225:2bb8216] (Foundation) [FluidGLView] fluid degrade level=2 jacobi=8 blur=[1] simScale=1.0
+2026-12-28 14:02:52.812 Df SpinVizTV[4225:2bb8216] [co.ecohash.spinviz:remote] [info/visuals] fluid degrade level=2 jacobi=8 blur=[1] simScale=1.0
+2026-12-28 14:02:52.812 Df SpinVizTV[4225:2bb8216] (Foundation) [FluidGLView] fluid fps=1.7 drawable=3840x2160 tier=tvos_4k rung=f16 degrade=2
+2026-12-28 14:02:52.812 Df SpinVizTV[4225:2bb8216] [co.ecohash.spinviz:remote] [info/visuals] fluid fps=1.7 drawable=3840x2160 tier=tvos_4k rung=f16 degrade=2
+2026-12-28 14:02:53.380 Df SpinVizTV[4225:2bb8216] (Foundation) [FluidGLView] fluid hitch dt=566ms prevCpu=565 audio=11 sim=548 present=5
+2026-12-28 14:02:54.530 Df SpinVizTV[4225:2bb8216] (Foundation) [FluidGLView] fluid hitch dt=571ms prevCpu=568 audio=11 sim=552 present=5
+2026-12-28 14:02:55.663 Df SpinVizTV[4225:2bb8216] (Foundation) [FluidGLView] fluid hitch dt=565ms prevCpu=562 audio=11 sim=545 present=5
+2026-12-28 14:02:56.813 Df SpinVizTV[4225:2bb8216] (Foundation) [FluidGLView] fluid hitch dt=572ms prevCpu=560 audio=11 sim=543 present=5
+2026-12-28 14:02:57.959 Df SpinVizTV[4225:2bb8216] (Foundation) [FluidGLView] fluid degrade level=3 jacobi=8 blur=[1] simScale=0.75
+2026-12-28 14:02:57.959 Df SpinVizTV[4225:2bb8216] [co.ecohash.spinviz:remote] [info/visuals] fluid degrade level=3 jacobi=8 blur=[1] simScale=0.75
+2026-12-28 14:02:57.964 Df SpinVizTV[4225:2bb8216] (Foundation) [FluidGLView] fluid fps=1.7 drawable=3840x2160 tier=tvos_4k rung=f16 degrade=3
+2026-12-28 14:02:57.964 Df SpinVizTV[4225:2bb8216] [co.ecohash.spinviz:remote] [info/visuals] fluid fps=1.7 drawable=3840x2160 tier=tvos_4k rung=f16 degrade=3
+2026-12-28 14:02:57.980 Df SpinVizTV[4225:2bb8216] (Foundation) [FluidGLView] fluid hitch dt=584ms prevCpu=562 audio=12 sim=545 present=5
+2026-12-28 14:02:59.313 Df SpinVizTV[4225:2bb8216] (Foundation) [FluidGLView] fluid hitch dt=1345ms prevCpu=1330 audio=12 sim=1313 present=5
+2026-12-28 14:03:01.430 Df SpinVizTV[4225:2bb8216] (Foundation) [FluidGLView] fluid hitch dt=1408ms prevCpu=1408 audio=12 sim=1391 present=5
+2026-12-28 14:03:02.714 Df SpinVizTV[4225:2bb8216] (Foundation) [FluidGLView] fluid hitch dt=634ms prevCpu=634 audio=11 sim=617 present=5
+2026-12-28 14:03:03.324 Df SpinVizTV[4225:2bb8216] (Foundation) [FluidGLView] fluid fps=1.1 drawable=3840x2160 tier=tvos_4k rung=f16 degrade=3
+2026-12-28 14:03:03.324 Df SpinVizTV[4225:2bb8216] [co.ecohash.spinviz:remote] [info/visuals] fluid fps=1.1 drawable=3840x2160 tier=tvos_4k rung=f16 degrade=3
+2026-12-28 14:03:03.897 Df SpinVizTV[4225:2bb8216] (Foundation) [FluidGLView] fluid hitch dt=566ms prevCpu=559 audio=11 sim=543 present=5
+2026-12-28 14:03:05.013 Df SpinVizTV[4225:2bb8216] (Foundation) [FluidGLView] fluid hitch dt=561ms prevCpu=547 audio=12 sim=530 present=5
+2026-12-28 14:03:06.130 Df SpinVizTV[4225:2bb8216] (Foundation) [FluidGLView] fluid hitch dt=560ms prevCpu=558 audio=13 sim=540 present=6
+2026-12-28 14:03:07.263 Df SpinVizTV[4225:2bb8216] (Foundation) [FluidGLView] fluid hitch dt=567ms prevCpu=556 audio=12 sim=538 present=5
+2026-12-28 14:03:08.368 Df SpinVizTV[4225:2bb8216] (Foundation) [FluidGLView] fluid fps=1.8 drawable=3840x2160 tier=tvos_4k rung=f16 degrade=3
+2026-12-28 14:03:08.368 Df SpinVizTV[4225:2bb8216] [co.ecohash.spinviz:remote] [info/visuals] fluid fps=1.8 drawable=3840x2160 tier=tvos_4k rung=f16 degrade=3
+2026-12-28 14:03:08.380 Df SpinVizTV[4225:2bb8216] (Foundation) [FluidGLView] fluid hitch dt=556ms prevCpu=554 audio=11 sim=538 present=5
+2026-12-28 14:03:09.497 Df SpinVizTV[4225:2bb8216] (Foundation) [FluidGLView] fluid hitch dt=560ms prevCpu=556 audio=11 sim=539 present=5
+2026-12-28 14:03:10.630 Df SpinVizTV[4225:2bb8216] (Foundation) [FluidGLView] fluid hitch dt=564ms prevCpu=553 audio=11 sim=536 present=5
+2026-12-28 14:03:11.763 Df SpinVizTV[4225:2bb8216] (Foundation) [FluidGLView] fluid hitch dt=573ms prevCpu=563 audio=11 sim=546 present=5
+2026-12-28 14:03:12.897 Df SpinVizTV[4225:2bb8216] (Foundation) [FluidGLView] fluid hitch dt=553ms prevCpu=553 audio=12 sim=536 present=5

@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>SpinViz Preset Evaluator</title>
+  <style>
+    body { margin: 0; background: #000; }
+    canvas { display: block; }
+    #info { position: fixed; top: 10px; left: 10px; color: #fff; font: 14px monospace; z-index: 10; }
+  </style>
+</head>
+<body>
+  <div id="info">Loading...</div>
+  <canvas id="canvas" width="800" height="600"></canvas>
+
+  <script src="butterchurn.min.js"></script>
+  <script src="butterchurnPresets.min.js"></script>
+
+  <script>
+    const canvas = document.getElementById('canvas');
+    const info = document.getElementById('info');
+
+    // Audio context with synthetic audio for testing
+    const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+
+    // Create test audio: bass sweep + mids + ambient pad
+    function createTestAudio() {
+      const osc1 = audioContext.createOscillator();
+      const osc2 = audioContext.createOscillator();
+      const osc3 = audioContext.createOscillator();
+      const gain1 = audioContext.createGain();
+      const gain2 = audioContext.createGain();
+      const gain3 = audioContext.createGain();
+
+      // Bass (60Hz, pulsing)
+      osc1.frequency.value = 60;
+      osc1.type = 'sine';
+      gain1.gain.value = 0.4;
+
+      // Mid (440Hz, gentle)
+      osc2.frequency.value = 440;
+      osc2.type = 'sine';
+      gain2.gain.value = 0.15;
+
+      // High pad (2000Hz, very quiet)
+      osc3.frequency.value = 2000;
+      osc3.type = 'sine';
+      gain3.gain.value = 0.05;
+
+      // Pulse the bass
+      const now = audioContext.currentTime;
+      for (let i = 0; i < 10; i++) {
+        gain1.gain.setValueAtTime(0.4, now + i);
+        gain1.gain.linearRampToValueAtTime(0.1, now + i + 0.5);
+      }
+
+      osc1.connect(gain1).connect(audioContext.destination);
+      osc2.connect(gain2).connect(audioContext.destination);
+      osc3.connect(gain3).connect(audioContext.destination);
+
+      osc1.start();
+      osc2.start();
+      osc3.start();
+
+      // Create analyser for butterchurn
+      const analyser = audioContext.createAnalyser();
+      analyser.fftSize = 2048;
+      gain1.connect(analyser);
+      gain2.connect(analyser);
+      gain3.connect(analyser);
+
+      return analyser;
+    }
+
+    async function init() {
+      const analyser = createTestAudio();
+
+      // Initialize butterchurn
+      const visualizer = butterchurn.default.createVisualizer(audioContext, canvas, {
+        width: 800,
+        height: 600,
+        pixelRatio: 1,
+      });
+      visualizer.connectAudio(analyser);
+
+      // Load preset from URL param or use default
+      const params = new URLSearchParams(window.location.search);
+      const presetName = params.get('preset');
+      const presetJson = params.get('json');
+
+      if (presetJson) {
+        // Load preset from JSON string (for custom presets)
+        try {
+          const preset = JSON.parse(decodeURIComponent(presetJson));
+          visualizer.loadPreset(preset, 0);
+          info.textContent = 'Custom preset loaded';
+        } catch(e) {
+          info.textContent = 'Error loading custom preset: ' + e.message;
+        }
+      } else {
+        // Load from built-in presets
+        const presets = butterchurnPresets.getPresets();
+        const keys = Object.keys(presets);
+        const idx = presetName ? keys.indexOf(presetName) : 0;
+        const key = keys[Math.max(0, idx)];
+        visualizer.loadPreset(presets[key], 0);
+        info.textContent = 'Preset: ' + key;
+      }
+
+      // Render loop
+      let frame = 0;
+      function render() {
+        visualizer.render();
+        frame++;
+        if (frame % 60 === 0) {
+          info.textContent = `Frame: ${frame} | ${(frame/60).toFixed(1)}s`;
+        }
+        requestAnimationFrame(render);
+      }
+      render();
+
+      // Mark ready for screenshot capture
+      window.__presetReady = true;
+      window.__startTime = Date.now();
+    }
+
+    // Auto-start
+    document.addEventListener('click', () => {
+      audioContext.resume().then(init);
+    });
+
+    // Load preset from window.__PRESET_JSON (injected by Playwright)
+    window.__loadPresetFromJSON = function(jsonStr) {
+      audioContext.resume().then(() => {
+        const analyser = createTestAudio();
+        const visualizer = butterchurn.default.createVisualizer(audioContext, canvas, {
+          width: 800, height: 600, pixelRatio: 1
+        });
+        visualizer.connectAudio(analyser);
+
+        try {
+          const preset = JSON.parse(jsonStr);
+          visualizer.loadPreset(preset, 0);
+          info.textContent = 'Custom preset loaded';
+        } catch(e) {
+          info.textContent = 'Error: ' + e.message;
+          window.__presetError = e.message;
+          return;
+        }
+
+        let frame = 0;
+        function render() {
+          visualizer.render();
+          frame++;
+          if (frame % 60 === 0) {
+            info.textContent = 'Frame: ' + frame + ' | ' + (frame/60).toFixed(1) + 's';
+          }
+          requestAnimationFrame(render);
+        }
+        render();
+        window.__presetReady = true;
+        window.__startTime = Date.now();
+      });
+    };
+
+    // Auto-init for headless (Playwright)
+    if (navigator.userAgent.includes('Headless') || window.location.search.includes('autostart=1')) {
+      audioContext.resume().then(init);
+    }
+  </script>
+</body>
+</html>

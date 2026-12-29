@@ -1,0 +1,12 @@
+// tvOS integration (mechanical):
+// 1. Copy incense.glsl (verbatim, byte-identical to the canonical file) to:
+//    apple-tv/SpinVizTV/Shaders/incense.glsl
+//    (folder reference — bundled automatically, no project.yml change needed)
+// 2. Add to CinematicCatalog.scenes in
+//    apple-tv/SpinVizTV/Sources/CinematicCatalog.swift
+//    (catalog knobs from the gen-5 dossier wave-1 table):
+CinematicScene(id: "ambient/Incense", displayName: "Incense", filename: "incense.glsl", bloomAmount: 0.45, feedbackAmount: 0.10),
+// tvOS v2 feeds u_slowEnergy (EMA .015 of energy) and u_phrase (EMA .002 of
+// 0.6*energy + 0.4*bass) — the haze bank and exposure ride them. The ember
+// core crosses the 0.55 bright-pass threshold only on beats (flare luma
+// ~1.1 at u_beat=1, ~0.46 at rest), so bloom halos the flare, per spec.

@@ -1,0 +1,112 @@
+MILKDROP_PRESET_VERSION=201
+PSVERSION=2
+PSVERSION_WARP=2
+PSVERSION_COMP=0
+[preset00]
+fRating=5.000000
+fGammaAdj=2.000000
+fDecay=0.975000
+fVideoEchoZoom=1.000000
+fVideoEchoAlpha=0.000000
+nVideoEchoOrientation=1
+nWaveMode=0
+bAdditiveWaves=0
+bWaveDots=0
+bWaveThick=0
+bModWaveAlphaByVolume=0
+bMaximizeWaveColor=0
+bTexWrap=1
+bDarkenCenter=0
+fWaveAlpha=0.250000
+fWaveScale=1.000000
+fWaveSmoothing=0.500000
+fWarpAnimSpeed=1.000000
+fWarpScale=1.250000
+fZoomExponent=1.000000
+fShader=0.000000
+zoom=1.002000
+rot=0.000000
+cx=0.500000
+cy=0.500000
+dx=0.000000
+dy=0.000000
+warp=0.020000
+sx=1.000000
+sy=1.000000
+wave_r=0.400000
+wave_g=0.500000
+wave_b=0.800000
+wave_x=0.500000
+wave_y=0.500000
+ob_size=0.005000
+ob_r=0.000000
+ob_g=0.000000
+ob_b=0.000000
+ob_a=0.000000
+ib_size=0.000000
+ib_r=0.000000
+ib_g=0.000000
+ib_b=0.000000
+ib_a=0.000000
+nMotionVectorsX=0.000000
+nMotionVectorsY=0.000000
+mv_dx=0.000000
+mv_dy=0.000000
+mv_l=0.000000
+mv_r=0.000000
+mv_g=0.000000
+mv_b=0.000000
+mv_a=0.000000
+per_frame_init_1=q1=0; q2=0; q3=0; q4=0; q5=0;
+per_frame_1=q1 = q1*0.94 + bass*0.06;
+per_frame_2=q2 = q2*0.94 + mid*0.06;
+per_frame_3=q3 = q3 + 0.001*(0.5+q1);
+per_frame_4=q4 = q4 + 0.0005*(0.5+q2);
+per_frame_5=q5 = q5 + 0.0002;
+per_pixel_1=zoom = zoom + 0.01*sin(6*ang + time*0.5)*(1-rad);
+per_pixel_2=rot = rot + 0.003*sin(3*ang - time*0.3)*rad;
+
+float2 p = uv;
+float2 center = float2(0.5, 0.5);
+p -= center;
+float angle = q3 * 0.5;
+float s = sin(angle);
+float c = cos(angle);
+float2x2 rotMat = float2x2(c, -s, s, c);
+p = mul(p, rotMat);
+p += center;
+float noiseVal = tex2D(sampler_noise_mq, uv * 2.0).x;
+p += noiseVal - 0.5;
+p *= 0.99 + q1 * 0.01;
+ret = tex2D(sampler_main, p);
+ret *= 0.98;
+`
+
+float2 uv = fragCoord.xy / texsize.xy;
+float4 prev = tex2D(sampler_main, uv);
+
+float2 center = float2(0.5, 0.5);
+float dist = length(uv - center);
+
+float wave = sin(dist * 10.0 - q3 * 3.0) * 0.5 + 0.5;
+float noise = tex2D(sampler_noise_lq, uv * 8.0).x;
+float sparkle = pow(noise, 20.0) * q2 * 5.0;
+
+float2 polarUV = uv - 0.5;
+float angle = atan2(polarUV.y, polarUV.x);
+float freq = 10.0 + q1 * 2.0;
+float ring = sin(angle * freq + q4 * 2.0 + dist * 5.0) * 0.5 + 0.5;
+
+float3 col = prev.rgb;
+
+col = lerp(col, float3(0.1, 0.2, 0.5), wave * 0.15);
+col += float3(0.0, 0.1, 0.3) * ring * 0.1;
+col += float3(sparkle, sparkle * 0.5, sparkle) * 0.1;
+
+float vignette = 1.0 - dist * 0.8;
+col *= vignette;
+
+col += (tex2D(sampler_noise_lq, uv * texsize.xy / 256.0).x - 0.5) / 128.0;
+
+ret = float4(col, 1.0);
+`

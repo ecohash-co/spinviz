@@ -1,0 +1,137 @@
+MILKDROP_PRESET_VERSION=201
+PSVERSION=2
+PSVERSION_WARP=2
+PSVERSION_COMP=2
+[preset00]
+fRating=5.000000
+fGammaAdj=1.000000
+fDecay=0.950000
+fVideoEchoZoom=1.000000
+fVideoEchoAlpha=0.000000
+nVideoEchoOrientation=0
+nWaveMode=0
+bAdditiveWaves=0
+bWaveDots=0
+bWaveThick=0
+bModWaveAlphaByVolume=0
+bMaximizeWaveColor=0
+bTexWrap=0
+bDarkenCenter=0
+bRedBlueStereo=0
+bBrighten=0
+bDarken=0
+bSolarize=0
+bInvert=0
+fWaveAlpha=0.000000
+fWaveScale=0.000000
+fWaveSmoothing=0.000000
+fWaveParam=0.000000
+fModWaveAlphaStart=0.000000
+fModWaveAlphaEnd=0.000000
+fWarpAnimSpeed=1.000000
+fWarpScale=1.000000
+fZoomExponent=1.000000
+fShader=0.000000
+zoom=1.000000
+rot=0.000000
+cx=0.500000
+cy=0.500000
+dx=0.000000
+dy=0.000000
+warp=0.000000
+sx=1.000000
+sy=1.000000
+wave_r=0.000000
+wave_g=0.000000
+wave_b=0.000000
+wave_x=0.500000
+wave_y=0.500000
+ob_size=0.000000
+ob_r=0.000000
+ob_g=0.000000
+ob_b=0.000000
+ob_a=0.000000
+ib_size=0.000000
+ib_r=0.000000
+ib_g=0.000000
+ib_b=0.000000
+ib_a=0.000000
+nMotionVectorsX=0.000000
+nMotionVectorsY=0.000000
+mv_dx=0.000000
+mv_dy=0.000000
+mv_l=0.000000
+mv_r=0.000000
+mv_g=0.000000
+mv_b=0.000000
+mv_a=0.000000
+per_frame_1=q1 = q1*0.96 + bass*0.04;
+per_frame_2=q2 = q2*0.94 + mid*0.06;
+per_frame_3=q3 = q3*0.90 + treb*0.10;
+per_frame_4=q4 = q4 + 0.002*(0.5 + q1);
+warp_1=`shader_body
+warp_2=`{
+warp_3=`    float2 p = uv - 0.5;
+warp_4=`    // Audio-driven distortion
+warp_5=`    float distort = q1 * 0.15;
+warp_6=`    // Rotate and scale based on slow phase and bass
+warp_7=`    float t = q4;
+warp_8=`    float s = 1.0 + distort * 0.05;
+warp_9=`    float c = cos(t + distort);
+warp_10=`    float si = sin(t + distort);
+warp_11=`    p = mul(p, float2x2(c, si, -si, c)) * s;
+warp_12=`    // Add noise swirl
+warp_13=`    float2 noise = (tex2D(sampler_noise_lq, uv * 10.0 + t).xy - 0.5) * distort * 0.1;
+warp_14=`    p += noise;
+warp_15=`    p = p * 0.5 + 0.5;
+warp_16=`    ret = tex2D(sampler_main, p);
+warp_17=`}
+comp_1=`shader_body
+comp_2=`{
+comp_3=`    // Feedback sampling with subtle blur for bloom
+comp_4=`    float2 p = uv - 0.5;
+comp_5=`    float aspect = texsize.x / texsize.y;
+comp_6=`    p.x *= aspect;
+comp_7=`    // Background Gradient (Twilight Sakura Sky)
+comp_8=`    float3 bg = float3(0.15, 0.05, 0.1); // Deep purple/dark pink
+comp_9=`    bg = lerp(bg, float3(0.25, 0.1, 0.2), p.y * 0.5 + 0.5);
+comp_10=`    bg = lerp(bg, float3(0.4, 0.2, 0.3), pow(abs(p.x), 2.0) * 0.5);
+comp_11=`    // Organic Petal Shapes via Noise Field
+comp_12=`    float t = q4 * 0.5;
+comp_13=`    float2 uvNoise = uv * 2.0 + t;
+comp_14=`    float n = tex2D(sampler_noise_hq, uvNoise).x;
+comp_15=`    // Distort noise coordinates to create "swooshes"
+comp_16=`    float2 nPos = uvNoise * (1.0 + q1 * 0.2);
+comp_17=`    nPos.x += sin(nPos.y * 3.0 + t) * 0.2;
+comp_18=`    nPos.y += cos(nPos.x * 2.0 - t) * 0.1;
+comp_19=`    float swirl = tex2D(sampler_noise_lq, nPos).x;
+comp_20=`    // "Petal" mask: Soft, organic blobs
+comp_21=`    float petalMask = 0.0;
+comp_22=`    petalMask += smoothstep(0.6, 0.7, n) * 0.6;
+comp_23=`    petalMask += smoothstep(0.7, 0.8, swirl) * 0.4 * q1;
+comp_24=`    // Color Palette: Sakura Pink & White
+comp_25=`    float3 colPink = float3(1.0, 0.6, 0.7); // Sakura pink
+comp_26=`    float3 colWhite = float3(1.0, 0.95, 0.98);
+comp_27=`    float3 colMid = float3(0.8, 0.3, 0.5);  // Darker accent
+comp_28=`    // Mix colors based on audio energy
+comp_29=`    float intensity = petalMask * (0.5 + q1 * 0.8);
+comp_30=`    intensity = saturate(intensity);
+comp_31=`    float3 color = bg;
+comp_32=`    // Add the "petals"
+comp_33=`    float3 petalCol = lerp(colMid, colPink, sin(t * 2.0) * 0.5 + 0.5);
+comp_34=`    petalCol = lerp(petalCol, colWhite, pow(n, 2.0) * 0.5);
+comp_35=`    // Additive layering for bloom effect
+comp_36=`    color += petalCol * intensity * 0.6;
+comp_37=`    // Feedback interaction (smearing)
+comp_38=`    float2 blurUV = uv + (uv - 0.5) * q2 * 0.02;
+comp_39=`    float3 fb = tex2D(sampler_main, blurUV).xyz;
+comp_40=`    color = lerp(color, fb, 0.3 + q1 * 0.4);
+comp_41=`    // Vignette
+comp_42=`    float vignette = 1.0 - dot((uv - 0.5) * 1.5, (uv - 0.5) * 1.5);
+comp_43=`    vignette = saturate(vignette);
+comp_44=`    color *= vignette;
+comp_45=`    // Dithering for TV bands
+comp_46=`    float dither = (tex2D(sampler_noise_lq_lite, uv * texsize.xy / 256.0).x - 0.5) / 100.0;
+comp_47=`    color += dither;
+comp_48=`    ret = saturate(color);
+comp_49=`}

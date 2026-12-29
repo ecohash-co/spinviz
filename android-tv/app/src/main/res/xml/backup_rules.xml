@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Auto Backup rules, API <= 30 (android:fullBackupContent).
+
+     The whole point of enabling backup is client-id reinstall stability:
+     sendspin_core.xml holds the persisted Sendspin client_id (plus the
+     server-calibrated static delay), so a reinstall on the same Google
+     account restores the same Music Assistant player instead of minting a
+     duplicate. spinviz_viz_prefs.xml carries the user-chosen player name +
+     visual tuning. Everything else (log prefs, caches, extracted preset
+     packs) is deliberately NOT backed up — with include rules present, only
+     included paths are transferred. Nothing sensitive is stored anywhere. -->
+<full-backup-content>
+    <include domain="sharedpref" path="sendspin_core.xml" />
+    <include domain="sharedpref" path="spinviz_viz_prefs.xml" />
+</full-backup-content>

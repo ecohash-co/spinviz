@@ -1,0 +1,7 @@
+// Clang module exposing the libprojectM C API to Swift as `import CProjectM`.
+// The shim pulls in the public C headers that ship under
+// ../projectm-tvos/include/projectM-4/ (added to HEADER_SEARCH_PATHS in project.yml).
+module CProjectM {
+    header "shim.h"
+    export *
+}

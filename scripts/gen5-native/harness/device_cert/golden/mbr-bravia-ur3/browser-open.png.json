@@ -1,0 +1,15 @@
+{
+  "device": "192.168.1.21:5555",
+  "model": "BRAVIA 4K UR3",
+  "android": "10",
+  "package": "co.ecohash.spinviz",
+  "versionCode": 431,
+  "versionName": "0.2.0+git.1a8d9c4",
+  "state": "browser-open",
+  "delay_s": 2.0,
+  "captured_at": "2026-12-28T18:42:11-0600",
+  "raw_png": "scripts/gen5-native/harness/device_cert/captures/20261228-mbr-browser-open/raw.png",
+  "golden_png": "scripts/gen5-native/harness/device_cert/captures/20261228-mbr-browser-open/browser-open.png",
+  "golden_bytes": 779222,
+  "raw_bytes": 2692704
+}

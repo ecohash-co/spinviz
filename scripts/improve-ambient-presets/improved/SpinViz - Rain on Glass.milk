@@ -1,0 +1,130 @@
+MILKDROP_PRESET_VERSION=201
+PSVERSION=3
+PSVERSION_WARP=3
+PSVERSION_COMP=3
+[preset00]
+fRating=5.000000
+fGammaAdj=1.050000
+fDecay=0.880000
+fVideoEchoZoom=1.000000
+fVideoEchoAlpha=0.000000
+nVideoEchoOrientation=0
+nWaveMode=1
+bAdditiveWaves=0
+bWaveDots=0
+bWaveThick=0
+bModWaveAlphaByVolume=0
+bMaximizeWaveColor=1
+bTexWrap=0
+bDarkenCenter=0
+bRedBlueStereo=0
+bBrighten=0
+bDarken=0
+bSolarize=0
+bInvert=0
+fWaveAlpha=0.500000
+fWaveScale=1.500000
+fWaveSmoothing=0.500000
+fWaveParam=0.000000
+fModWaveAlphaStart=0.750000
+fModWaveAlphaEnd=0.950000
+fWarpAnimSpeed=1.000000
+fWarpScale=1.100000
+fZoomExponent=1.000000
+fShader=0.000000
+zoom=1.000000
+rot=0.000000
+cx=0.500000
+cy=0.500000
+dx=0.000000
+dy=0.000000
+warp=1.000000
+sx=1.000000
+sy=1.000000
+wave_r=0.500000
+wave_g=0.600000
+wave_b=0.700000
+wave_x=0.500000
+wave_y=0.500000
+ob_size=0.000000
+ob_r=0.000000
+ob_g=0.000000
+ob_b=0.000000
+ob_a=0.000000
+ib_size=0.000000
+ib_r=0.000000
+ib_g=0.000000
+ib_b=0.000000
+ib_a=0.000000
+nMotionVectorsX=0.000000
+nMotionVectorsY=0.000000
+mv_dx=0.000000
+mv_dy=0.000000
+mv_l=0.000000
+mv_r=0.000000
+mv_g=0.000000
+mv_b=0.000000
+mv_a=0.000000
+per_frame_1=q1 = q1*0.95 + bass*0.05;
+per_frame_2=q2 = q2*0.93 + mid*0.07;
+per_frame_3=q3 = q3*0.97 + treb*0.03;
+per_frame_4=q4 = q4 + 0.001 + q2*0.002;
+per_frame_5=rand_preset = rand(1000.0)*0.01;
+warp_1=`float2 p = uv;
+warp_2=`// Create a subtle breathing effect and drift
+warp_3=`float zoom = 1.05 + sin(q4)*0.03;
+warp_4=`p = (p - 0.5) * zoom + 0.5;
+warp_5=`// Simulate rain streaks dragging vertically
+warp_6=`float rainOffset = sin(p.y*20.0 + q4)*0.002;
+warp_7=`p.x += rainOffset + (sin(q4*1.5 + p.y*10.0)*0.005);
+warp_8=`p.y += (q1*0.02) * sin(p.x*30.0 + q4);
+warp_9=`// Soften warp with noise displacement for glass distortion
+warp_10=`float2 noise = (tex2D(sampler_noise_lq, p + q4).xy - 0.5) * 0.01;
+warp_11=`p += noise;
+warp_12=`ret = tex2D(sampler_main, p).xyz;
+comp_1=`shader_body
+comp_2=`{
+comp_3=`// 1. The Scene: Accumulated feedback (the wet glass)
+comp_4=`float2 p = uv;
+comp_5=`float aspectRatio = texsize.x/texsize.y;
+comp_6=`p.x *= aspectRatio;
+comp_7=`float3 prev = tex2D(sampler_main, uv).xyz;
+comp_8=`// 2. Generate fresh rain drops on top of feedback
+comp_9=`// Use multiple octaves of noise to simulate depth
+comp_10=`float t = q4;
+comp_11=`// Static drops
+comp_12=`float2 dropUV = p * 15.0;
+comp_13=`float dropNoise = tex2D(sampler_noise_mq, dropUV).x;
+comp_14=`dropNoise = smoothstep(0.75, 0.95, dropNoise);
+comp_15=`// Vertical streaks (rain falling)
+comp_16=`float streakSpeed = 0.5 + q1*0.2; // Speed influenced by bass
+comp_17=`float2 streakUV = float2(p.x*2.0, p.y*8.0 + t*streakSpeed);
+comp_18=`float streak = tex2D(sampler_noise_lq, streakUV).x;
+comp_19=`streak = smoothstep(0.6, 0.9, streak);
+comp_20=`// Combine rain layer
+comp_21=`// Rain is subtle, mostly modifying the existing wet glass look
+comp_22=`float3 rainColor = float3(0.7, 0.8, 0.9); // Blue-white rain
+comp_23=`// Highlights on drops
+comp_24=`float highlight = pow(dropNoise, 8.0);
+comp_25=`rainColor += highlight * float3(0.9, 0.95, 1.0) * (0.5 + q2*0.5);
+comp_26=`// Streaks fade quickly or streak down
+comp_27=`float streakAlpha = streak * (0.3 + q1*0.2);
+comp_28=`rainColor += float3(0.5, 0.6, 0.8) * streakAlpha;
+comp_29=`// 3. Blend new rain into old wet glass
+comp_30=`// Keep the old glass (prev) as the dominant layer for trails
+comp_31=`float blendFactor = 0.15 + q2*0.1; // Soft blend
+comp_32=`float3 scene = lerp(prev, rainColor, blendFactor);
+comp_33=`// 4. Subtle Bloom/Glow on bright spots
+comp_34=`// Use sampler_blur1 for cheap glow
+comp_35=`float3 blur = tex2D(sampler_blur1, uv).xyz;
+comp_36=`float brightness = dot(scene, float3(0.3, 0.5, 0.2)); // Luma approx
+comp_37=`scene += blur * brightness * (0.2 + q3*0.3); // Treb adds sparkle
+comp_38=`// 5. Vignette to focus attention
+comp_39=`float vignette = 1.0 - dot((uv-0.5)*1.2, (uv-0.5)*1.2);
+comp_40=`vignette = saturate(vignette);
+comp_41=`scene *= vignette;
+comp_42=`// 6. Dithering to prevent TV banding
+comp_43=`float dither = (tex2D(sampler_noise_lq_lite, uv*texsize.xy/256.0).x - 0.5) / 128.0;
+comp_44=`scene += dither;
+comp_45=`ret = scene;
+comp_46=`}

@@ -1,0 +1,129 @@
+MILKDROP_PRESET_VERSION=201
+PSVERSION=2
+PSVERSION_WARP=2
+PSVERSION_COMP=2
+[preset00]
+fRating=5.000000
+fGammaAdj=1.000000
+fDecay=1.000000
+fVideoEchoZoom=1.000000
+fVideoEchoAlpha=0.000000
+nVideoEchoOrientation=0
+nWaveMode=0
+bAdditiveWaves=0
+bWaveDots=0
+bWaveThick=0
+bModWaveAlphaByVolume=0
+bMaximizeWaveColor=0
+bTexWrap=0
+bDarkenCenter=0
+bRedBlueStereo=0
+bBrighten=0
+bDarken=0
+bSolarize=0
+bInvert=0
+fWaveAlpha=0.000000
+fWaveScale=1.000000
+fWaveSmoothing=0.500000
+fWaveParam=0.000000
+fModWaveAlphaStart=0.750000
+fModWaveAlphaEnd=0.950000
+fWarpAnimSpeed=1.000000
+fWarpScale=1.000000
+fZoomExponent=1.000000
+fShader=0.000000
+zoom=1.000000
+rot=0.000000
+cx=0.500000
+cy=0.500000
+dx=0.000000
+dy=0.000000
+warp=0.000000
+sx=1.000000
+sy=1.000000
+wave_r=0.500000
+wave_g=0.500000
+wave_b=0.500000
+wave_x=0.500000
+wave_y=0.500000
+ob_size=0.000000
+ob_r=0.000000
+ob_g=0.000000
+ob_b=0.000000
+ob_a=0.000000
+ib_size=0.000000
+ib_r=0.000000
+ib_g=0.000000
+ib_b=0.000000
+ib_a=0.000000
+nMotionVectorsX=0.000000
+nMotionVectorsY=0.000000
+mv_dx=0.000000
+mv_dy=0.000000
+mv_l=0.000000
+mv_r=0.000000
+mv_g=0.000000
+mv_b=0.000000
+mv_a=0.000000
+per_frame_1=dt = 1/max(fps,15);
+per_frame_2=sb = sb*0.97 + bass_att*0.03; sm = sm*0.97 + mid_att*0.03; st = st*0.96 + treb_att*0.04;
+per_frame_3=en = (sb+sm+st)*0.3333;
+per_frame_4=clk = clk + dt*(0.30 + 0.55*min(en,2));
+per_frame_5=q1=sb; q2=sm; q3=st; q4=en; q5=clk; q6=min(progress,1);
+warp_1=`shader_body
+warp_2=`{
+warp_3=`    ret = tex2D(sampler_main, uv).xyz*0.90;
+warp_4=`}
+comp_1=`shader_body
+comp_2=`{
+comp_3=`    float aR = texsize.x/texsize.y;
+comp_4=`    float vy = uv.y;
+comp_5=`    // the mist thins as the preset runs, and breathes slowly with the music
+comp_6=`    float thin = saturate(1.0 - 0.60*saturate(q6*1.15));
+comp_7=`    float dens = saturate(thin*(0.90 + 0.10*sin(q5*0.35)) + 0.05);
+comp_8=`    float clear = 1.0 - dens;
+comp_9=`    // pale dawn sky, clearing and warming as mist lifts
+comp_10=`    float3 skyTop = lerp(float3(0.42,0.48,0.58), float3(0.50,0.60,0.74), clear);
+comp_11=`    float3 skyLow = lerp(float3(0.72,0.70,0.66), float3(0.88,0.79,0.60), clear);
+comp_12=`    float3 col = lerp(skyTop, skyLow, smoothstep(0.0, 0.8, vy));
+comp_13=`    // low sun, veiled at first
+comp_14=`    float2 sunv = (uv - float2(0.30, 0.50))*float2(aR, 1.0);
+comp_15=`    float sdst = length(sunv);
+comp_16=`    float3 sunw = lerp(float3(0.90,0.82,0.68), float3(1.00,0.80,0.52), clear);
+comp_17=`    col += sunw*(1.0/(1.0 + sdst*sdst*34.0))*(0.35 + 0.45*clear + 0.10*saturate(q1 - 0.85));
+comp_18=`    col = lerp(col, float3(1.0,0.92,0.76), (1.0 - smoothstep(0.028, 0.036, sdst))*(0.45 + 0.4*clear));
+comp_19=`    // far hill: smooth low-frequency ridge (two soft octaves, no raw noise)
+comp_20=`    float h1n = (tex2D(sampler_noise_hq, float2(uv.x*0.14*aR + 1.7, 0.30)).x - 0.5)*0.20
+comp_21=`              + (tex2D(sampler_noise_hq, float2(uv.x*0.42*aR + 4.1, 0.55)).x - 0.5)*0.05;
+comp_22=`    float h1 = 0.54 + h1n;
+comp_23=`    float3 hill1 = lerp(float3(0.36,0.42,0.50), col, dens*0.75);
+comp_24=`    col = lerp(col, hill1, smoothstep(h1 - 0.008, h1 + 0.008, vy));
+comp_25=`    // drifting fog bank between far and mid hills
+comp_26=`    float f1 = tex2D(sampler_noise_mq, float2(uv.x*0.085*aR + q5*0.011, vy*1.6)).x;
+comp_27=`    float fog1 = smoothstep(0.34, 0.72, f1)*smoothstep(h1 - 0.05, h1 + 0.12, vy)*dens;
+comp_28=`    col = lerp(col, float3(0.78,0.79,0.80), fog1*0.60);
+comp_29=`    // mid hill
+comp_30=`    float h2n = (tex2D(sampler_noise_hq, float2(uv.x*0.19*aR + 5.2, 0.62)).x - 0.5)*0.20
+comp_31=`              + (tex2D(sampler_noise_hq, float2(uv.x*0.55*aR + 7.9, 0.24)).x - 0.5)*0.05;
+comp_32=`    float h2 = 0.70 + h2n;
+comp_33=`    float3 hill2 = lerp(float3(0.22,0.28,0.33), col, dens*0.45);
+comp_34=`    col = lerp(col, hill2, smoothstep(h2 - 0.008, h2 + 0.008, vy));
+comp_35=`    // denser counter-drifting fog bank
+comp_36=`    float f2 = tex2D(sampler_noise_mq, float2(uv.x*0.13*aR - q5*0.017 + 4.4, vy*2.2)).x;
+comp_37=`    float fog2 = smoothstep(0.33, 0.70, f2)*smoothstep(h2 - 0.04, h2 + 0.14, vy)*dens;
+comp_38=`    col = lerp(col, float3(0.82,0.82,0.82), fog2*0.65);
+comp_39=`    // near hill, dark and smooth
+comp_40=`    float h3n = (tex2D(sampler_noise_hq, float2(uv.x*0.24*aR + 9.3, 0.80)).x - 0.5)*0.16
+comp_41=`              + (tex2D(sampler_noise_hq, float2(uv.x*0.70*aR + 2.6, 0.44)).x - 0.5)*0.04;
+comp_42=`    float h3 = 0.87 + h3n;
+comp_43=`    float3 hill3 = lerp(float3(0.10,0.14,0.16), col, dens*0.25);
+comp_44=`    col = lerp(col, hill3, smoothstep(h3 - 0.008, h3 + 0.008, vy));
+comp_45=`    // ground mist creeping over the near slope
+comp_46=`    float f3 = tex2D(sampler_noise_mq, float2(uv.x*0.18*aR + q5*0.009 + 8.0, vy*2.6)).x;
+comp_47=`    col = lerp(col, float3(0.80,0.81,0.83), smoothstep(0.36, 0.72, f3)*smoothstep(h3 - 0.02, 1.0, vy)*dens*0.55);
+comp_48=`    // soft vignette + dither
+comp_49=`    float2 vc = uv - 0.5;
+comp_50=`    col *= 1.0 - dot(vc, vc)*0.30;
+comp_51=`    col += (tex2D(sampler_noise_lq, uv*texsize.xy/256.0).x - 0.5)/128.0;
+comp_52=`    ret = col;
+comp_53=`}

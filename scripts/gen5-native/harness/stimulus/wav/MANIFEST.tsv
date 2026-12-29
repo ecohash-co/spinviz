@@ -1,0 +1,16 @@
+name	sha256	bytes	peak	rms	description
+silence_digital	b223e7f3b714f555eec503c9943563fbb9e9ce693747f4ad24927c67dac8a66d	10584044	0.000000	0.000000	all-zero PCM; rest-state baseline. Ideal: delta -> 0, lum steady
+silence_near	76043cf066d6d2f2e968378661f028e0ac13427f8552e5303aa29ba9907b076c	10584044	0.001587	0.000317	white dither at -70 dBFS RMS; checks the analyser floor does not pump the scene
+bass_only_events	a299713514966b574ff5c150aef54949d643f9cc150b9760bb0815e9edcc4f2b	10584044	0.501160	0.065206	0.5 s 40-120 Hz band-noise bursts every 3 s, -6 dBFS peak, silence between
+mid_only_events	768cbdfc0e9ad84a131e5abe024a1c4dc6bde1566b4a53ab182982e1b53b4e72	10584044	0.501160	0.053068	0.5 s 200-800 Hz band-noise bursts every 3 s, -6 dBFS peak, silence between
+treble_only_events	90acc00076dd2c7f5d0809311dc9958f473f7cbfdedabade50645b3700eb4a56	10584044	0.403320	0.009554	0.25 s decaying 4-12 kHz band-noise bursts every 3 s, -6 dBFS peak
+onsets_sparse	ebdd6166e1f9fc4d1bdfedb20ba48a2cf98a121f509dcb2b3d6459d106338280	10584044	0.650452	0.015584	broadband percussive events every 2 s (30-59 s); sparse onset train
+onsets_dense	35a5b5492989dcced256ae456be6768da38121daaae70e3a33e52884b00ad8db	10584044	0.300446	0.013300	broadband events every 0.25 s (4 Hz), lower level (-9 dBFS); dense onset train
+gain_3db	bf79b42306719a0e8446f7cc50c836789f0562793347617d733ed0eb88afaa5e	10584044	0.707916	0.108798	same 1 s pulse pattern, peak -3 dBFS (loud master)
+gain_10db	7bfa95d7ffa9446599251e7e7139477701b539870a5437cfa573f28290a122a8	10584044	0.316223	0.048598	same 1 s pulse pattern, peak -10 dBFS
+gain_20db	61348c54b920c179ca34f678a7e6cdd85f6b3d0d9ad1a1b77539f4558dd6f58a	10584044	0.100006	0.015368	same 1 s pulse pattern, peak -20 dBFS (quiet master)
+crescendo_decrescendo	ed404185c0e3b4425f4914cb44a1770d972f6444984327b9a97a915af1a42a0b	10584044	0.627197	0.048971	0-10 s silence, 10-20 s linear ramp 0->-3 dBFS, 20-30 s ramp down, 30-60 s silence (40-8000 Hz noise)
+same_energy_steady	729ba1e4e04bf1bfe013935aa2e899d9f8efa2abfc121375f1ce5ea2ff7174de	10584044	0.522491	0.125889	continuous broadband material, -18 dBFS RMS, whole 60 s
+same_energy_gapped	ce09f9003cc52390207468f798de66316a1f7c0e6cc79b48f9369b6998c8c908	10584044	0.583923	0.125968	same material in 3 x 16 s sections with 4 s digital gaps; mean energy equal to steady
+track_transition	f53278b58c8d232bd84d74a4d72a8a7389888a1c1a2aca0605d64f720e7e2231	10584044	0.501160	0.094653	bass pulses 0-26.5 s, 1.5 s digital silence, mid/treble pulses 28-60 s
+recovery_after_silence	4b2cb1ce47f200cb0002a840a14610f1c292bd9ea02e616ab084d0242b830d67	10584044	0.999969	0.125636	same material 0-20 s, 20 s digital silence, same material 40-60 s

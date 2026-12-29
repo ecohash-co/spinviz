@@ -1,0 +1,172 @@
+MILKDROP_PRESET_VERSION=201
+PSVERSION=2
+PSVERSION_WARP=2
+PSVERSION_COMP=2
+[preset00]
+fRating=5.000000
+fGammaAdj=1.000000
+fDecay=1.000000
+fVideoEchoZoom=1.000000
+fVideoEchoAlpha=0.000000
+nVideoEchoOrientation=0
+nWaveMode=0
+bAdditiveWaves=0
+bWaveDots=0
+bWaveThick=0
+bModWaveAlphaByVolume=0
+bMaximizeWaveColor=0
+bTexWrap=0
+bDarkenCenter=0
+bRedBlueStereo=0
+bBrighten=0
+bDarken=0
+bSolarize=0
+bInvert=0
+fWaveAlpha=0.000000
+fWaveScale=1.000000
+fWaveSmoothing=0.500000
+fWaveParam=0.000000
+fModWaveAlphaStart=0.750000
+fModWaveAlphaEnd=0.950000
+fWarpAnimSpeed=1.000000
+fWarpScale=1.000000
+fZoomExponent=1.000000
+fShader=0.000000
+zoom=1.000000
+rot=0.000000
+cx=0.500000
+cy=0.500000
+dx=0.000000
+dy=0.000000
+warp=0.000000
+sx=1.000000
+sy=1.000000
+wave_r=0.500000
+wave_g=0.500000
+wave_b=0.500000
+wave_x=0.500000
+wave_y=0.500000
+ob_size=0.000000
+ob_r=0.000000
+ob_g=0.000000
+ob_b=0.000000
+ob_a=0.000000
+ib_size=0.000000
+ib_r=0.000000
+ib_g=0.000000
+ib_b=0.000000
+ib_a=0.000000
+nMotionVectorsX=0.000000
+nMotionVectorsY=0.000000
+mv_dx=0.000000
+mv_dy=0.000000
+mv_l=0.000000
+mv_r=0.000000
+mv_g=0.000000
+mv_b=0.000000
+mv_a=0.000000
+per_frame_1=dt = 1/max(fps,15);
+per_frame_2=sb = sb*0.96 + bass_att*0.04; sm = sm*0.96 + mid_att*0.04; st = st*0.94 + treb_att*0.06;
+per_frame_3=en = (sb+sm+st)*0.3333;
+per_frame_4=clk = clk + dt*(0.30 + 0.70*min(en,2));
+per_frame_5=rph = rph + dt*(0.045 + 0.055*min(en,2));
+per_frame_6=q1=sb; q2=sm; q3=st; q4=en; q5=clk; q6=rph; q7=min(en,2);
+per_pixel_1=rot = (0.005 + 0.005*min(q4,1.5))*(1.3 - rad);
+per_pixel_2=zoom = 1.0 + 0.006*(0.45 - rad);
+shapecode_0_enabled=1
+shapecode_0_sides=24
+shapecode_0_additive=1
+shapecode_0_thickOutline=0
+shapecode_0_textured=0
+shapecode_0_num_inst=1
+shapecode_0_x=0.500000
+shapecode_0_y=0.500000
+shapecode_0_rad=0.140000
+shapecode_0_ang=0.000000
+shapecode_0_r=1.000000
+shapecode_0_g=0.500000
+shapecode_0_b=0.300000
+shapecode_0_a=0.400000
+shapecode_0_r2=0.500000
+shapecode_0_g2=0.200000
+shapecode_0_b2=0.600000
+shapecode_0_a2=0.000000
+shapecode_0_border_a=0.000000
+shape_0_per_frame1=orb = 0.19 + 0.08*sin(q5*0.41);
+shape_0_per_frame2=x = 0.5 + orb*sin(q5*1.30); y = 0.5 + orb*cos(q5*1.30 + 0.4);
+shape_0_per_frame3=hue = q5*0.35;
+shape_0_per_frame4=r = 0.5 + 0.5*sin(hue); g = 0.5 + 0.5*sin(hue + 2.094); b = 0.5 + 0.5*sin(hue + 4.189);
+shape_0_per_frame5=rad = 0.14 + 0.03*sin(q5*0.23);
+shape_0_per_frame6=a = 0.50 + 0.20*min(max(q1 - 0.8, 0), 1);
+shapecode_1_enabled=1
+shapecode_1_sides=24
+shapecode_1_additive=1
+shapecode_1_thickOutline=0
+shapecode_1_textured=0
+shapecode_1_num_inst=1
+shapecode_1_x=0.500000
+shapecode_1_y=0.500000
+shapecode_1_rad=0.100000
+shapecode_1_ang=0.000000
+shapecode_1_r=0.300000
+shapecode_1_g=0.600000
+shapecode_1_b=1.000000
+shapecode_1_a=0.350000
+shapecode_1_r2=0.200000
+shapecode_1_g2=0.300000
+shapecode_1_b2=0.700000
+shapecode_1_a2=0.000000
+shapecode_1_border_a=0.000000
+shape_1_per_frame1=orb = 0.13 + 0.06*sin(q5*0.53 + 2.2);
+shape_1_per_frame2=x = 0.5 + orb*sin(-q5*0.94 + 3.3); y = 0.5 + orb*cos(-q5*0.94 + 3.7);
+shape_1_per_frame3=hue = q5*0.35 + 1.0;
+shape_1_per_frame4=r = 0.5 + 0.5*sin(hue); g = 0.5 + 0.5*sin(hue + 2.094); b = 0.5 + 0.5*sin(hue + 4.189);
+shape_1_per_frame5=rad = 0.10 + 0.025*sin(q5*0.31 + 1.0);
+shape_1_per_frame6=a = 0.45 + 0.15*min(max(q3 - 0.9, 0), 1);
+warp_1=`shader_body
+warp_2=`{
+warp_3=`    // the medium: mesh swirl carries the paint; long persistence keeps it filled
+warp_4=`    float3 smp = tex2D(sampler_main, uv).xyz;
+warp_5=`    // sub-LSB dither so the slow fade works below 8-bit quantization
+warp_6=`    float dnz = tex2D(sampler_noise_lq, uv*texsize.xy/256.0 + rand_frame.xy).x;
+warp_7=`    ret = max(smp*0.994 + (dnz - 0.5)*0.006, 0.0);
+warp_8=`}
+comp_1=`shader_body
+comp_2=`{
+comp_3=`    float aR = texsize.x/texsize.y;
+comp_4=`    float2 pp = (uv - 0.5)*float2(aR, 1.0);
+comp_5=`    float rr = length(pp) + 0.00001;
+comp_6=`    // continuously rotating six-fold mirror fold - fluid, never stepping
+comp_7=`    float th = atan2(pp.y, pp.x) + q6;
+comp_8=`    float sec6 = 1.0471976;
+comp_9=`    float mfold = abs(frac(th/sec6) - 0.5)*sec6;
+comp_10=`    float th2 = mfold - q6*0.55;
+comp_11=`    float2 sv1 = float2(0.5, 0.5) + float2(cos(th2), sin(th2))*rr/float2(aR, 1.0);
+comp_12=`    float3 tap1 = GetPixel(sv1);
+comp_13=`    // second tap: doubled fold, counter-rotating, closer in - parallax depth
+comp_14=`    float th3 = mfold*2.0 + q6*0.30;
+comp_15=`    float2 sv2 = float2(0.5, 0.5) + float2(cos(th3), sin(th3))*(rr*0.55)/float2(aR, 1.0);
+comp_16=`    float3 tap2 = GetPixel(sv2);
+comp_17=`    // third tap reaches outward so every radius finds paint
+comp_18=`    float th4 = mfold - q6*0.85 + 0.52;
+comp_19=`    float2 sv3 = float2(0.5, 0.5) + float2(cos(th4), sin(th4))*(rr*1.60)/float2(aR, 1.0);
+comp_20=`    float3 tap3 = GetPixel(sv3);
+comp_21=`    float3 col = max(tap1, max(tap2*0.80, tap3*0.70));
+comp_22=`    // wide soft wash of the folded medium fills the spaces between spokes
+comp_23=`    float ctr = 0.15 + 0.85*saturate(rr*3.5);
+comp_24=`    col += (GetBlur3(sv1)*0.50 + GetBlur2(sv2)*0.22)*ctr;
+comp_25=`    // soft breathing base so the mandala floats on a deep violet ground
+comp_26=`    col += float3(0.07, 0.06, 0.13)*(1.0 - rr)*1.5;
+comp_27=`    col += float3(0.10, 0.08, 0.14)*(0.10 + 0.04*sin(q5*0.4));
+comp_28=`    // unfolded bloom for depth
+comp_29=`    col += GetBlur1(uv)*0.35*ctr;
+comp_30=`    // filmic + over-unity vibrance so the mandala stays richly colored
+comp_31=`    col = 1.0 - exp(-2.1*col);
+comp_32=`    float lm = lum(col);
+comp_33=`    col = lerp(float3(lm, lm, lm), col, 1.15 + 0.25*min(q7, 1.0));
+comp_34=`    col = max(col, 0.0);
+comp_35=`    float2 vc = uv - 0.5;
+comp_36=`    col *= 1.0 - dot(vc, vc)*0.6;
+comp_37=`    col += (tex2D(sampler_noise_lq, uv*texsize.xy/256.0).x - 0.5)/128.0;
+comp_38=`    ret = col;
+comp_39=`}

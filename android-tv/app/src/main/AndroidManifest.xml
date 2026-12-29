@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <uses-feature android:name="android.software.leanback" android:required="true" />
+    <uses-feature android:name="android.hardware.touchscreen" android:required="false" />
+    <uses-feature android:glEsVersion="0x00020000" android:required="true" />
+
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
+    <uses-permission android:name="android.permission.CHANGE_WIFI_MULTICAST_STATE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK" />
+    <!-- Required by WifiManager.createWifiLock (LowLatencyWifiLock). -->
+    <uses-permission android:name="android.permission.WAKE_LOCK" />
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+
+    <!-- allowBackup is ON deliberately: Auto Backup of the sendspin_core prefs
+         (see backup_rules / data_extraction_rules) is what makes the random
+         Sendspin client id survive uninstall/reinstall WITHOUT any hardware
+         identifier — the Play data-safety story is "no data collected". -->
+    <!-- largeHeap: DemoAudioEngine decodes the bundled AAC to ~109 MB of PCM.
+         Stock Android TV heapgrowthlimit is often 192 MB; without this, Demo
+         Mode (what Play review exercises) OOMs with only a toast. -->
+    <application
+        android:name=".SpinVizApp"
+        android:allowBackup="true"
+        android:fullBackupContent="@xml/backup_rules"
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        android:icon="@mipmap/ic_launcher"
+        android:banner="@drawable/tv_banner"
+        android:label="@string/app_name"
+        android:supportsRtl="true"
+        android:networkSecurityConfig="@xml/network_security_config"
+        android:largeHeap="true"
+        android:theme="@style/Theme.SendSpinTV">
+
+        <activity
+            android:name=".SettingsActivity"
+            android:exported="false"
+            android:label="SpinViz Settings" />
+
+        <!-- Dev-only: iterates every preset, captures thumbnails, writes to the
+             app's external files dir. Launch via ADB:
+               adb shell am start -n co.ecohash.spinviz/com.sendspin.tv.capture.ThumbnailCaptureActivity
+             Not reachable from any launcher. No intent-filter on MAIN/LAUNCHER. -->
+        <activity
+            android:name=".capture.ThumbnailCaptureActivity"
+            android:exported="false"
+            android:label="SpinViz Thumbnail Capture" />
+
+        <activity
+            android:name=".MainActivity"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LEANBACK_LAUNCHER" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <service
+            android:name=".PlaybackService"
+            android:foregroundServiceType="mediaPlayback"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.media.browse.MediaBrowserService" />
+            </intent-filter>
+        </service>
+
+        <receiver
+            android:name=".BootReceiver"
+            android:enabled="true"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+            </intent-filter>
+        </receiver>
+
+        <service
+            android:name=".SendspinDreamService"
+            android:exported="true"
+            android:permission="android.permission.BIND_DREAM_SERVICE">
+            <intent-filter>
+                <action android:name="android.service.dreams.DreamService" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+            <meta-data
+                android:name="android.service.dream"
+                android:resource="@xml/dream_metadata" />
+        </service>
+    </application>
+</manifest>

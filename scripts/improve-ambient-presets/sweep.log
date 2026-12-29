@@ -1,0 +1,57 @@
+28 preset(s) queued.
+=== SpinViz - Calligraphy
+  OK: 3394 bytes  (completion_tokens=2074)
+=== SpinViz - Chalk
+  OK: 4939 bytes  (completion_tokens=2659)
+=== SpinViz - Cherry Blossoms
+  OK: 4672 bytes  (completion_tokens=2820)
+=== SpinViz - Desert Sunset
+  OK: 2844 bytes  (completion_tokens=2015)
+=== SpinViz - Fireflies
+  OK: 5061 bytes  (completion_tokens=2908)
+=== SpinViz - Forest Canopy
+  OK: 4356 bytes  (completion_tokens=2333)
+=== SpinViz - Glacier
+  OK: 3021 bytes  (completion_tokens=2146)
+=== SpinViz - Great Wave
+  OK: 6157 bytes  (completion_tokens=3302)
+=== SpinViz - Kaleidoscope
+  OK: 5239 bytes  (completion_tokens=3057)
+=== SpinViz - Kandinsky
+  OK: 3560 bytes  (completion_tokens=8189)
+=== SpinViz - Lava Lamp
+  OK: 6231 bytes  (completion_tokens=3591)
+=== SpinViz - Liquid Crystal
+  OK: 3323 bytes  (completion_tokens=9874)
+=== SpinViz - Monet
+  OK: 4002 bytes  (completion_tokens=2400)
+=== SpinViz - Moonlit Ocean
+  OK: 2486 bytes  (completion_tokens=1612)
+=== SpinViz - Morning Mist
+  OK: 4949 bytes  (completion_tokens=2662)
+SKIP (exists): SpinViz - Nebula
+=== SpinViz - Northern Lights
+  OK: 5094 bytes  (completion_tokens=9366)
+=== SpinViz - Oil Slick
+  OK: 4458 bytes  (completion_tokens=9574)
+=== SpinViz - Paint Strokes
+  OK: 4122 bytes  (completion_tokens=2381)
+=== SpinViz - Rain on Glass
+  OK: 4309 bytes  (completion_tokens=2756)
+=== SpinViz - Ripple Pool
+  OK: 5439 bytes  (completion_tokens=9248)
+=== SpinViz - Rothko
+  OK: 4256 bytes  (completion_tokens=2228)
+=== SpinViz - Stained Glass
+  OK: 4526 bytes  (completion_tokens=2606)
+=== SpinViz - Starfield
+  OK: 4780 bytes  (completion_tokens=8938)
+=== SpinViz - Sumi-e
+  OK: 6952 bytes  (completion_tokens=3666)
+=== SpinViz - Tide Pools
+  OK: 3661 bytes  (completion_tokens=2411)
+=== SpinViz - Waveform Pool
+  OK: 4332 bytes  (completion_tokens=2728)
+=== SpinViz - Zen Garden
+  OK: 2712 bytes  (completion_tokens=2151)
+Done. Review improved/ + critiques/, then copy keepers into BOTH preset dirs (apple-tv and android-tv).
